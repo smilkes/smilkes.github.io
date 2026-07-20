@@ -41,10 +41,11 @@
 
   /* ---------- layout ---------- */
   section{
-    min-height:100vh;
-    padding:6rem 1.5rem 4rem;
-    display:flex;align-items:center;justify-content:center;
+    padding:6rem 1.5rem;
+    display:flex;justify-content:center;
   }
+  section + section{border-top:none;}
+  #hero{min-height:76vh;align-items:center;padding-top:6rem;padding-bottom:6rem;}
   .inner{max-width:var(--max);width:100%;}
   section + section{background-repeat:repeat-x;background-position:top center;background-size:20px 7px;}
 
@@ -86,7 +87,7 @@
     color:var(--accent);margin-bottom:.9rem;
   }
   h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.12;font-weight:750;letter-spacing:-.02em;}
-  h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.2;font-weight:700;letter-spacing:-.015em;margin-bottom:1.4rem;}
+  h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.2;font-weight:700;letter-spacing:-.015em;margin-bottom:2.9rem;}
   h3{font-size:1rem;font-weight:700;margin-bottom:.35rem;}
   .lede{font-size:1.15rem;color:var(--ink-soft);max-width:42rem;}
   p{margin-bottom:1rem;}
@@ -97,6 +98,23 @@
   #hero .lede{margin-top:1.4rem;}
   .hero-meta{margin-top:2.2rem;display:flex;gap:1.8rem;flex-wrap:wrap;font-size:.88rem;color:var(--ink-faint);}
   .hero-meta strong{color:var(--ink);font-weight:600;display:block;font-size:1rem;}
+  .hero-textlinks{margin-top:1.4rem;font-size:.95rem;font-weight:600;display:flex;flex-wrap:wrap;gap:1.3rem;}
+  .hero-textlinks a{color:var(--accent);border:none;display:inline-flex;align-items:center;gap:.35rem;}
+  .hero-textlinks a:hover{border-bottom:2px dashed #f5c7b8;}
+  .hero-textlinks svg{width:17px;height:17px;}
+  .skills{margin-top:1rem;display:flex;gap:.6rem;}
+  .skilltoggle{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px;border:2px dashed;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;transition:background .15s;}
+  .skilltoggle .cx{font-weight:700;transition:transform .2s;display:inline-block;}
+  .skilltoggle[aria-expanded="true"] .cx{transform:rotate(45deg);}
+  .skilltoggle.m{color:#d63a17;border-color:#d63a17;}
+  .skilltoggle.m:hover,.skilltoggle.m[aria-expanded="true"]{background:#fbe4dc;}
+  .skilltoggle.t{color:#96705f;border-color:#2a2626;}
+  .skilltoggle.t:hover,.skilltoggle.t[aria-expanded="true"]{background:#f3ede7;}
+  .skilllist{display:flex;flex-wrap:wrap;gap:.3rem;max-width:44rem;margin-top:.7rem;}
+  .skilllist[hidden]{display:none;}
+  .mchip,.tchip{font-size:.72rem;padding:.16rem .55rem;border-radius:999px;border:1.5px dashed;font-weight:600;line-height:1.6;}
+  .mchip{color:#d63a17;border-color:#d63a17;}
+  .tchip{color:#96705f;border-color:#2a2626;}
 
   /* ---------- chips ---------- */
   .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.2rem;}
@@ -204,7 +222,7 @@
   #millipore,#capabilities{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%233f7a33' stroke-width='1.2'/%3E%3C/svg%3E");}
   #gatech{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%2396705f' stroke-width='1.2'/%3E%3C/svg%3E");}
   #ska{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%2310618a' stroke-width='1.2'/%3E%3C/svg%3E");}
-  #contact{background-color:#121010;background-image:none;position:relative;overflow:visible;}
+  #contact{background-color:#121010;background-image:none;position:relative;overflow:visible;padding:7.5rem 1.5rem;}
   #contact::before{content:'';position:absolute;top:-7px;left:0;right:0;height:7px;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 7 L10 2.5 L20 7 Z' fill='%23121010'/%3E%3C/svg%3E");
     background-repeat:repeat-x;background-position:bottom center;background-size:20px 7px;}
@@ -222,13 +240,10 @@
   <div class="bar">
     <a class="name" href="#hero">Sara Milkes Espinosa, PhD</a>
     <ul>
-      <li><a href="#about">Approach</a></li>
-      <li><a href="#meta">Meta</a></li>
-      <li><a href="#millipore">MilliporeSigma</a></li>
-      <li><a href="#gatech">Georgia Tech</a></li>
+      <li><a href="#meta">Case studies</a></li>
       <li><a href="#dissertation">Doctoral research</a></li>
-      <li><a href="#ska">SKA Labs</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="assets/resume.pdf">Résumé</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button id="presentBtn" aria-pressed="false" title="Toggle presentation mode (P)">Present ▸</button>
@@ -236,70 +251,62 @@
 </nav>
 <div class="present-hint" aria-hidden="true">↑ ↓ arrow keys ∗ Esc to exit</div>
 
-<!-- ================= HERO ================= -->
 <section id="hero" aria-label="Introduction">
   <div class="inner hero-flex">
     <div>
     <p class="kicker">Mixed-Methods UX Research &amp; Insights</p>
-    <h1>I build research practice <span>from the ground up.</span></h1>
-    <p class="lede">Mixed-methods UX researcher with 6+ years designing and leading user-centered research across product, enterprise, higher-education, and startup settings. I work from intake, scoping, and research repositories to translating qualitative and quantitative findings into design and leadership decisions.</p>
+    <h1>I study how people work with, <span>and around, complex systems.</span></h1>
+    <p class="lede">Mixed-methods UX researcher with 6+ years clarifying users, workflows, and product direction where the problem isn't yet defined. I combine interviews, ethnography, surveys, usability research, and behavioral data across internal AI tooling, marketplace platforms, enterprise analytics, and early-stage health technology.</p>
     <div class="hero-meta">
       <div><strong>PhD, Digital Media</strong>Georgia Tech ∗ HCI, STS, Automation &amp; Labor</div>
       <div><strong>MFA, Art Theory &amp; Practice</strong>Northwestern University</div>
       <div><strong>Industry</strong>Meta ∗ MilliporeSigma ∗ SKA Labs</div>
-      <div><strong>Recognition</strong>CHIWORK Best Paper ∗ Google Award for Inclusion Research ∗ Beca Quiero Estudiar</div>
+    </div>
+        <p class="hero-textlinks"><a href="assets/resume.pdf"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 2h9l5 5v13.5A1.5 1.5 0 0118.5 22h-13A1.5 1.5 0 014 20.5v-17A1.5 1.5 0 015.5 2H6zm8 1.5V8h4.5L14 3.5zM7 12h10v1.6H7V12zm0 3.4h10V17H7v-1.6zM7 8.6h5v1.6H7V8.6z"/></svg> Résumé</a><a href="https://www.linkedin.com/in/sara-milkes/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3a2 2 0 100 4 2 2 0 000-4zM2.8 8.7h2.5V21H2.8V8.7zm5 0h2.4v1.7h.1c.3-.6 1.2-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V21h-2.5v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H7.8V8.7z"/></svg> LinkedIn</a><a href="https://scholar.google.com/citations?user=Q3S-cNwAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l4.5 2.45v4.1c0 .6.3 1.15.8 1.5C7.9 18.15 9.9 19 12 19s4.1-.85 5.7-1.95c.5-.35.8-.9.8-1.5v-4.1L21 9.75V15h1.5V9L12 3zm4.9 12.4c-1.35.9-3.05 1.6-4.9 1.6s-3.55-.7-4.9-1.6v-2.9L12 15l4.9-2.5v2.9z"/></svg> Google Scholar</a><a href="mailto:smilkes3@gatech.edu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 013.5 4h17A1.5 1.5 0 0122 5.5v13a1.5 1.5 0 01-1.5 1.5h-17A1.5 1.5 0 012 18.5v-13zm2 .9v.2l8 5.3 8-5.3v-.2H4zm16 2.6l-7.4 4.9a1.2 1.2 0 01-1.2 0L4 9v9h16V9z"/></svg> Email</a></p>
+        <div class="skills">
+      <button type="button" class="skilltoggle m" aria-expanded="false" aria-controls="m-list">Methods <span class="cx">+</span></button>
+      <button type="button" class="skilltoggle t" aria-expanded="false" aria-controls="t-list">Tools <span class="cx">+</span></button>
+    </div>
+    <div class="skilllist" id="m-list" hidden>
+      <span class="mchip">Interviews</span><span class="mchip">Ethnography</span><span class="mchip">Surveys &amp; segmentation</span><span class="mchip">Usability &amp; concept testing</span><span class="mchip">Jobs-to-be-Done</span><span class="mchip">Participatory design</span><span class="mchip">Behavioral analytics</span><span class="mchip">Data analysis &amp; visualization</span><span class="mchip">Inferential statistics</span>
+    </div>
+    <div class="skilllist" id="t-list" hidden>
+      <span class="tchip">SQL</span><span class="tchip">Python</span><span class="tchip">R</span><span class="tchip">Qualtrics</span><span class="tchip">Tableau</span><span class="tchip">Figma</span><span class="tchip">Adobe Suite</span><span class="tchip">STATA</span><span class="tchip">HTML + CSS</span><span class="tchip">Google Analytics</span>
     </div>
     </div>
     <div class="hero-side">
     <img class="hero-img" src="assets/avatar.jpg" alt="Illustrated self-portrait of Sara Milkes Espinosa">
-    <div class="hero-links">
-      <a href="mailto:smilkes3@gatech.edu" aria-label="Email Sara"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 013.5 4h17A1.5 1.5 0 0122 5.5v13a1.5 1.5 0 01-1.5 1.5h-17A1.5 1.5 0 012 18.5v-13zm2 .9v.2l8 5.3 8-5.3v-.2H4zm16 2.6l-7.4 4.9a1.2 1.2 0 01-1.2 0L4 9v9h16V9z"/></svg></a>
-      <a href="https://www.linkedin.com/in/sara-milkes/" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3a2 2 0 100 4 2 2 0 000-4zM2.8 8.7h2.5V21H2.8V8.7zm5 0h2.4v1.7h.1c.3-.6 1.2-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V21h-2.5v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H7.8V8.7z"/></svg></a>
-      <a href="https://scholar.google.com/citations?user=Q3S-cNwAAAAJ&amp;hl=en" aria-label="Google Scholar profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l4.5 2.45v4.1c0 .6.3 1.15.8 1.5C7.9 18.15 9.9 19 12 19s4.1-.85 5.7-1.95c.5-.35.8-.9.8-1.5v-4.1L21 9.75V15h1.5V9L12 3zm4.9 12.4c-1.35.9-3.05 1.6-4.9 1.6s-3.55-.7-4.9-1.6v-2.9L12 15l4.9-2.5v2.9z"/></svg></a>
-    </div>
   </div>
   </div>
 </section>
 
-<!-- ================= ABOUT ================= -->
-<section id="about" aria-label="Approach and methods">
-  <div class="inner">
-    <p class="kicker">How I work</p>
-    <h2>Mixed methods, end to end.</h2>
-    <p>I lead end-to-end mixed-methods research: scoping strategically meaningful questions, thoughtfully choosing methods that answer them, and delivering findings through their implementation. I employ mixed-methods approaches, combining qualitative depth and quantitative precision for triangulating efficiently without compromising on nuance. I've built research operations from zero twice, and I supervise and mentor researchers as part of the research and design practice.</p>
-    <div class="chips" aria-label="Methods">
-      <span class="chip">Ethnography &amp; interviews</span>
-      <span class="chip">Surveys &amp; segmentation</span>
-      <span class="chip">Usability &amp; concept testing</span>
-      <span class="chip">Jobs-to-be-Done</span>
-      <span class="chip">Participatory &amp; co-design</span>
-      <span class="chip">Usage &amp; behavioral analytics</span>
-      <span class="chip">Data analysis &amp; visualization</span>
-      <span class="chip">Inferential statistics</span>
-    </div>
-    <div class="chips" aria-label="Tools">
-      <span class="chip plain">Qualtrics (advanced)</span>
-      <span class="chip plain">Tableau (advanced)</span>
-      <span class="chip plain">SQL</span>
-      <span class="chip plain">Python ∗ PySpark</span>
-      <span class="chip plain">R ∗ STATA</span>
-      <span class="chip plain">Google Analytics</span>
-      <span class="chip plain">Figma</span>
-      <span class="chip plain">Adobe Suite</span>
-    </div>
-  </div>
-</section>
 
-<!-- ================= META ================= -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <section id="meta" aria-label="Case study: Meta">
   <div class="inner">
     <p class="kicker">Case study ∗ Meta, Integrity Org</p>
-    <h2>Making human-in-the-loop AI tooling legible to the teams that owned it</h2>
+    <h2>Untangling who used the human-in-the-loop AI tooling, and how</h2>
     <div class="beats">
       <div class="beat"><h3>Context &amp; role</h3>
         <p>UX Researcher on internal integrity tooling. I scoped and led a foundational mixed-methods study spanning four engineering, data-science, and product teams.</p></div>
       <div class="beat"><h3>The challenge</h3>
-        <p>Dislocated definitions of a key internal user, and of what the human-in-the-loop moderation tooling did for whom, were blocking a tooling-consolidation effort.</p></div>
+        <p>Four teams used different definitions of the same internal customer, and of what the moderation tooling automated, stalling a consolidation effort.</p></div>
       <div class="beat"><h3>Approach &amp; methods</h3>
         <p>26 stakeholder interviews, Jobs-to-be-Done workshops, focus groups with graphic elicitation, and document review across cross-functional experts in design, engineering, and operations, all triangulated with usage-log analysis in SQL and Tableau.</p></div>
       <div class="beat"><h3>Process highlight</h3>
@@ -309,40 +316,42 @@
     <p class="reflection">What I'd tell a new researcher: your best data source may already exist: unowned, unqueried, waiting to be joined with what people tell you.</p>
     <figure class="cs-figure">
       <svg viewBox="0 0 760 310" role="img" aria-labelledby="metaFigTitle" font-family="inherit">
-        <title id="metaFigTitle">Study structure: qualitative and quantitative streams in parallel, a mid-study data discovery, a consensus-building loop, and convergence into triangulated outputs</title>
+        <title id="metaFigTitle">Study structure: qualitative streams and a quantitative usage-log stream running in parallel, a mid-study data discovery, a consensus-building loop, and convergence into triangulated outputs</title>
         <g font-size="11">
           <text x="10" y="30" fill="#8d8580" font-weight="700" font-size="9" letter-spacing="2">QUALITATIVE</text>
-          <rect x="10" y="40" width="105" height="34" rx="8" fill="#e7e3fc"/><text x="62" y="61" text-anchor="middle" fill="#4b2fe0" font-weight="600">26 interviews</text>
-          <rect x="125" y="40" width="110" height="34" rx="8" fill="#e7e3fc"/><text x="180" y="56" text-anchor="middle" fill="#4b2fe0" font-weight="600">JTBD</text><text x="180" y="68" text-anchor="middle" fill="#4b2fe0" font-size="9">workshops</text>
-          <rect x="245" y="40" width="145" height="34" rx="8" fill="#e7e3fc"/><text x="317" y="56" text-anchor="middle" fill="#4b2fe0" font-weight="600">focus groups</text><text x="317" y="68" text-anchor="middle" fill="#4b2fe0" font-size="9">+ graphic elicitation</text>
+          <rect x="10" y="40" width="89" height="38" rx="8" fill="#e7e3fc"/><text x="54" y="56" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="9.5">26</text><text x="54" y="68" text-anchor="middle" fill="#4b2fe0" font-size="9">interviews</text>
+          <rect x="107" y="40" width="89" height="38" rx="8" fill="#e7e3fc"/><text x="151" y="56" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="9.5">JTBD</text><text x="151" y="68" text-anchor="middle" fill="#4b2fe0" font-size="9">workshops</text>
+          <rect x="204" y="40" width="89" height="38" rx="8" fill="#e7e3fc"/><text x="248" y="56" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="9.5">focus groups</text><text x="248" y="68" text-anchor="middle" fill="#4b2fe0" font-size="9">+ elicitation</text>
+          <rect x="301" y="40" width="89" height="38" rx="8" fill="#e7e3fc"/><text x="345" y="56" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="9.5">12 XFN experts</text><text x="345" y="68" text-anchor="middle" fill="#4b2fe0" font-size="9">+ doc review</text>
 
-          <text x="10" y="122" fill="#8d8580" font-weight="700" font-size="9" letter-spacing="2">QUANTITATIVE</text>
-          <rect x="10" y="132" width="118" height="36" rx="8" fill="#e7e3fc"/><text x="69" y="147" text-anchor="middle" fill="#4b2fe0" font-weight="600">docs review +</text><text x="69" y="160" text-anchor="middle" fill="#4b2fe0" font-size="9">12 XFN experts</text>
-          <rect x="140" y="132" width="120" height="36" rx="10" fill="#fff" stroke="#d63a17" stroke-width="1.8" stroke-dasharray="5 4"/>
-          <text x="200" y="147" text-anchor="middle" fill="#d63a17" font-weight="700" font-size="9.5">found unowned</text>
-          <text x="200" y="160" text-anchor="middle" fill="#d63a17" font-weight="700" font-size="9.5">usage logs</text>
-          <rect x="272" y="132" width="118" height="36" rx="8" fill="#e7e3fc"/><text x="331" y="147" text-anchor="middle" fill="#4b2fe0" font-weight="600">SQL + Tableau</text><text x="331" y="160" text-anchor="middle" fill="#4b2fe0" font-size="9">log analysis</text>
-          <path d="M128 150 L138 150 M260 150 L270 150" stroke="#8d8580" stroke-width="1.3"/>
-          <path d="M200 130 C 200 105, 130 100, 90 78" stroke="#d63a17" stroke-width="1.4" fill="none" stroke-dasharray="4 3" marker-end="url(#mArrR)"/>
-          <text x="208" y="103" fill="#d63a17" font-size="9" font-style="italic">sharpened recruitment</text>
+          <text x="10" y="126" fill="#8d8580" font-weight="700" font-size="9" letter-spacing="2">QUANTITATIVE</text>
+          <rect x="10" y="136" width="175" height="40" rx="10" fill="#fff" stroke="#d63a17" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="97" y="152" text-anchor="middle" fill="#d63a17" font-weight="700" font-size="9.5">found unowned</text>
+          <text x="97" y="166" text-anchor="middle" fill="#d63a17" font-weight="700" font-size="9.5">usage logs</text>
+          <path d="M185 156 L212 156" stroke="#8d8580" stroke-width="1.4" marker-end="url(#mArr)"/>
+          <rect x="214" y="136" width="175" height="40" rx="8" fill="#e7e3fc"/>
+          <text x="301" y="152" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="9.5">SQL + Tableau</text>
+          <text x="301" y="166" text-anchor="middle" fill="#4b2fe0" font-size="9">log analysis</text>
+          <path d="M97 134 C 97 108, 200 104, 260 80" stroke="#d63a17" stroke-width="1.4" fill="none" stroke-dasharray="4 3" marker-end="url(#mArrR)"/>
+          <text x="120" y="104" fill="#d63a17" font-size="9" font-style="italic">sharpened recruitment</text>
 
-          <text x="10" y="212" fill="#8d8580" font-weight="700" font-size="9" letter-spacing="2">ALIGNMENT</text>
-          <rect x="10" y="222" width="94" height="30" rx="15" fill="none" stroke="#4b2fe0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="57" y="241" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="10">draft definitions</text>
-          <rect x="124" y="222" width="76" height="30" rx="15" fill="none" stroke="#4b2fe0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="162" y="241" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="10">socialize</text>
-          <rect x="220" y="222" width="76" height="30" rx="15" fill="none" stroke="#4b2fe0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="258" y="241" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="10">feedback</text>
-          <path d="M104 237 L122 237 M200 237 L218 237" stroke="#4b2fe0" stroke-width="1.4" marker-end="url(#mArr)"/>
-          <path d="M258 254 C 258 285, 57 285, 57 254" stroke="#4b2fe0" stroke-width="1.4" fill="none" stroke-dasharray="4 3" marker-end="url(#mArr)"/>
-          <text x="157" y="299" text-anchor="middle" fill="#8d8580" font-size="9" font-style="italic">iterated until teams agreed</text>
-          <rect x="316" y="222" width="108" height="30" rx="15" fill="#4b2fe0"/><text x="370" y="241" text-anchor="middle" fill="#fff" font-weight="600" font-size="10">definition adopted</text>
-          <path d="M296 237 L314 237" stroke="#4b2fe0" stroke-width="1.4" marker-end="url(#mArr)"/>
+          <text x="10" y="214" fill="#8d8580" font-weight="700" font-size="9" letter-spacing="2">ALIGNMENT</text>
+          <rect x="10" y="224" width="94" height="30" rx="15" fill="none" stroke="#4b2fe0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="57" y="243" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="10">draft definitions</text>
+          <rect x="124" y="224" width="76" height="30" rx="15" fill="none" stroke="#4b2fe0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="162" y="243" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="10">socialize</text>
+          <rect x="220" y="224" width="76" height="30" rx="15" fill="none" stroke="#4b2fe0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="258" y="243" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="10">feedback</text>
+          <path d="M104 239 L122 239 M200 239 L218 239" stroke="#4b2fe0" stroke-width="1.4" marker-end="url(#mArr)"/>
+          <path d="M258 256 C 258 287, 57 287, 57 256" stroke="#4b2fe0" stroke-width="1.4" fill="none" stroke-dasharray="4 3" marker-end="url(#mArr)"/>
+          <text x="157" y="301" text-anchor="middle" fill="#8d8580" font-size="9" font-style="italic">iterated until teams agreed</text>
+          <rect x="316" y="224" width="108" height="30" rx="15" fill="#4b2fe0"/><text x="370" y="243" text-anchor="middle" fill="#fff" font-weight="600" font-size="10">definition adopted</text>
+          <path d="M296 239 L314 239" stroke="#4b2fe0" stroke-width="1.4" marker-end="url(#mArr)"/>
 
-          <path d="M390 57 C 470 57, 470 145, 505 145 M390 150 L505 150 M424 237 C 480 237, 480 155, 505 155" stroke="#8d8580" stroke-width="1.5" fill="none"/>
-          <rect x="507" y="120" width="105" height="60" rx="10" fill="#2a2626"/><text x="559" y="155" text-anchor="middle" fill="#fff" font-weight="700">Triangulation</text>
-          <path d="M612 150 L634 150" stroke="#8d8580" stroke-width="1.5"/>
+          <path d="M390 59 C 470 59, 470 145, 505 145 M389 156 L505 152 M424 239 C 480 239, 480 158, 505 158" stroke="#8d8580" stroke-width="1.5" fill="none"/>
+          <rect x="507" y="122" width="105" height="60" rx="10" fill="#2a2626"/><text x="559" y="157" text-anchor="middle" fill="#fff" font-weight="700">Triangulation</text>
+          <path d="M612 152 L634 152" stroke="#8d8580" stroke-width="1.5"/>
           <g font-size="10" font-weight="600">
-            <rect x="637" y="90" width="115" height="30" rx="8" fill="#e7e3fc"/><text x="694" y="109" text-anchor="middle" fill="#4b2fe0">power-user segments</text>
-            <rect x="637" y="135" width="115" height="30" rx="8" fill="#e7e3fc"/><text x="694" y="154" text-anchor="middle" fill="#4b2fe0">service blueprints</text>
-            <rect x="637" y="180" width="115" height="30" rx="8" fill="#e7e3fc"/><text x="694" y="199" text-anchor="middle" fill="#4b2fe0">Tableau dashboards</text>
+            <rect x="637" y="92" width="115" height="30" rx="8" fill="#e7e3fc"/><text x="694" y="111" text-anchor="middle" fill="#4b2fe0">power-user segments</text>
+            <rect x="637" y="137" width="115" height="30" rx="8" fill="#e7e3fc"/><text x="694" y="156" text-anchor="middle" fill="#4b2fe0">service blueprints</text>
+            <rect x="637" y="182" width="115" height="30" rx="8" fill="#e7e3fc"/><text x="694" y="201" text-anchor="middle" fill="#4b2fe0">Tableau dashboards</text>
           </g>
         </g>
         <defs>
@@ -350,7 +359,7 @@
           <marker id="mArrR" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#d63a17"/></marker>
         </defs>
       </svg>
-      <figcaption>How the study actually ran: parallel qual and quant streams, a mid-study discovery that reshaped recruitment, and a consensus loop that ended the definitional stalemate. Redrawn and sanitized.</figcaption>
+      <figcaption>How the study actually ran: qualitative streams (interviews, workshops, focus groups, expert and document review) alongside a quantitative usage-log stream, a mid-study discovery that reshaped recruitment, and a consensus loop that ended the definitional stalemate. Redrawn and sanitized.</figcaption>
     </figure>
     <figure class="cs-figure photo-figure">
       <img src="assets/meta_sketch.jpg" alt="Hand-drawn sensemaking sketch mapping request managers, requestors, and operations escalation in the tooling workflow">
@@ -359,23 +368,72 @@
   </div>
 </section>
 
-<!-- ================= MILLIPORE ================= -->
+<section id="dissertation" aria-label="Case study: Doctoral research">
+  <div class="inner">
+    <p class="kicker">Case study ∗ Doctoral research, Georgia Tech</p>
+    <h2>A six-year mixed-methods program on platform labor and AI tools</h2>
+    <div class="beats">
+      <div class="beat"><h3>Context &amp; role</h3>
+        <p>Designed and led a six-year applied research program studying how independent sellers on resale platforms (Poshmark, Mercari, eBay) navigate business decisions and AI-driven features. Funded by the Google Award for Inclusion Research and the Mellon Foundation / AIAI Network.</p></div>
+      <div class="beat"><h3>The challenge</h3>
+        <p>Resale platforms treated independent sellers as a relatively uniform user group, obscuring the different labor, risks, workarounds, and uses of automation that shaped how people actually participated.</p></div>
+      <div class="beat"><h3>Approach &amp; methods</h3>
+        <p>Longitudinal ethnography, in-depth interviews, a Qualtrics survey (n=98), analysis of large-scale survey data to triangulate with it, design fiction, and participatory and arts-based methods.</p></div>
+      <div class="beat"><h3>Process highlight</h3>
+        <p>Designed and ran the <a href="https://secondhandfutures.cargo.site/reseller-immersion-syllabus">Reseller Immersion</a>: a two-month participatory study centered on a month-long diary phase, with daily reflective and creative prompts, weekly coffee hours, and two closing thematic workshops, while supervising a student research assistant.</p></div>
+    </div>
+    <div class="impact"><strong>Impact.</strong> Three first-author peer-reviewed papers (CHI 2026, CHIWORK 2026, and CHIWORK 2022, the last a Best Paper Award for <a href="https://dl.acm.org/doi/fullHtml/10.1145/3533406.3533422">Trash Work Futures: A Design Fiction</a>), one manuscript under review, plus co-authored work in CSCW and DIS. Findings presented to industry and policy audiences including Data &amp; Society. Public research hub: <a href="https://secondhandfutures.cargo.site/">Secondhand Futures</a> and its <a href="https://secondhandfutures.cargo.site/glossary-1">community glossary</a>.</div>
+
+    <h3 class="pubs-title">Papers</h3>
+    <div class="pubs">
+      <p><a href="https://dl.acm.org/doi/full/10.1145/3772318.3791594">"I Am My Own Bot": Everyday Resistance in Online Fashion Resale</a> · CHI 2026</p>
+      <p><a href="https://doi.org/10.1145/3808045.3808060">Working Through Things: Materials, Affects and Refracted Collectivities in Secondhand Platform Labor</a> · CHIWORK 2026</p>
+      <p><a href="https://www.researchsquare.com/article/rs-4224069/v1">Exploring Platformic Torque in Secondhand Market Platform Work</a> · CSCW journal (under review)</p>
+      <p><a href="https://dl.acm.org/doi/abs/10.1145/3533406.3533422">Trash Work Futures: A Design Fiction</a> · CHIWORK 2022, Best Paper Award</p>
+    </div>
+    <p class="reflection">This work started long before the PhD: in the Sunday flea markets of Bogotá, where the first thing I ever sold on eBay, a 1960s collectible Barbie shipped from Colombia, paid for my first laptop.</p>
+    <figure class="cs-figure">
+      <div class="trio">
+        <img src="assets/goodwill.jpg" alt="A Goodwill storefront at night, from ethnographic fieldwork">
+        <img src="assets/workshop_stickies.jpg" alt="Participatory workshop table covered in yellow sticky notes">
+        <img src="assets/barbie.jpg" alt="The 1960s American Girl Barbie, the first item Sara ever sold on eBay">
+      </div>
+      <figcaption>Fieldwork, participatory workshops, and the 1960s Barbie that started it all.</figcaption>
+    </figure>
+    <figure class="cs-figure photo-figure">
+      <img src="assets/diss_methods_timeline.jpg" alt="Dissertation methods timeline, 2017 to 2025: reselling practice running throughout; D1 participant observation (~100 threads, fieldnotes) with observation continuing informally; D2 online survey (n=98); D3 semi-structured interviews (23 resellers, 4 tool-makers); D4 autoethnographic engagement (600+ fieldnotes, memos, walkthroughs); D5 Reseller Immersion (2 months, 5 participants); D6 autohistoria-teoria (4+ projects)" loading="lazy">
+      <figcaption>The six data streams of the dissertation (D1&#8211;D6), from the thesis: participant observation, survey, interviews, autoethnography, the Reseller Immersion, and autohistoria-teoria, all grounded in ongoing reselling practice.</figcaption>
+    </figure>
+    
+    <figure class="cs-figure photo-figure">
+      <img src="assets/motivation_heatmap.svg" alt="Heatmap analysis of EIWA microdata: reseller motivation, primary income versus hobby, across income brackets, race, and gender" loading="lazy" style="max-width:640px;margin:0 auto;">
+      <figcaption>My analysis of EIWA microdata: reseller motivation (primary income vs. hobby) across income brackets, race, and gender.</figcaption>
+    </figure>
+    <figure class="cs-figure">
+      <div class="duo">
+        <img src="assets/immersion_workbook.jpg" alt="Reseller Immersion workbook spreads: Intersectionality and Time Poverty, in the project&#39;s coral, pink, and purple">
+        <img src="assets/instruments.jpg" alt="Research instruments: the Daily Activity Clock and Reselling Wellbeing Scorecard">
+      </div>
+      <figcaption>Reseller Immersion workbook and study instruments (Daily Activity Clock, Reselling Wellbeing Scorecard).</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section id="millipore" aria-label="Case study: MilliporeSigma">
   <div class="inner">
     <p class="kicker">Case study ∗ MilliporeSigma</p>
-    <h2>Centralized reporting that could be trusted, by fixing the foundations first</h2>
+    <h2>Making centralized reporting trustworthy by fixing the data foundations</h2>
     <div class="beats">
       <div class="beat"><h3>Context &amp; role</h3>
         <p>Marketing analytics intern working across UX research and data strategy, embedded with the analytics and data-science teams.</p></div>
       <div class="beat"><h3>The challenge</h3>
-        <p>Marketing needed centralized, automated multichannel reporting, a system that was very much needed. But persistent data-quality issues meant new tooling alone couldn’t deliver it until the pipeline feeding it changed too.</p></div>
+        <p>Marketing needed centralized, automated multichannel reporting, but persistent data-quality issues meant new tooling alone couldn’t deliver it until the pipeline feeding it changed too.</p></div>
       <div class="beat"><h3>Approach &amp; methods</h3>
         <p>Heuristic evaluation and task analysis of existing dashboards; Jobs-to-be-Done interviews with project managers and marketing stakeholders; data-quality analysis across the ecosystem of 6 source platforms and 29+ dashboards. Led consolidation of 18 datasets in Python/PySpark.</p></div>
       <div class="beat"><h3>Process highlight</h3>
         <p>Traced the analytics friction upstream to process: inconsistent campaign naming and no shared coding system. I re-scoped mid-stream so the centralized system design and the operational fixes would land together, not one without the other.</p></div>
     </div>
     <div class="impact"><strong>Impact.</strong> Delivered the centralized dashboard design and the consolidated data behind it (18 datasets, Python/PySpark), plus a new ID-management recommendation and process standards so the system could be trusted at scale. Leadership adopted the future-state design and organizational recommendation, presented to stakeholders up to the C-suite, along with guidelines aligning the digital org around customer personas and CX.</div>
-    <p class="reflection">A reporting system is only as good as the operations feeding it. The design work was sequencing both.</p>
     <figure class="cs-figure">
       <svg viewBox="0 0 760 310" role="img" aria-labelledby="mFigTitle" font-family="inherit">
         <title id="mFigTitle">Process pivot: the original centralized-dashboard goal met evidence of an upstream root cause, and the project re-scoped into parallel operational fixes and system design that leadership adopted</title>
@@ -468,79 +526,6 @@
   </div>
 </section>
 
-<!-- ================= GATECH ================= -->
-<section id="gatech" aria-label="Case study: Georgia Tech">
-  <div class="inner">
-    <p class="kicker">Case study ∗ Georgia Tech</p>
-    <h2>Analytics-led IA redesign for a 400+ person academic community</h2>
-    <div class="beats">
-      <div class="beat"><h3>Context &amp; role</h3>
-        <p>UX researcher and digital strategist (graduate research assistant) for the Digital Media graduate program, 2021–2023.</p></div>
-      <div class="beat"><h3>The challenge</h3>
-        <p>The program website's navigation wasn't serving the tasks prospective students, current students, and faculty actually came to do.</p></div>
-      <div class="beat"><h3>Approach &amp; methods</h3>
-        <p>Analyzed all-time Google Analytics data to identify navigation funnels and pain points; ran a competitive-landscape review; researched needs across a 400+ person stakeholder community.</p></div>
-      <div class="beat"><h3>Process highlight</h3>
-        <p>Turned funnel evidence into an information-architecture redesign restructuring 5+ top-level sections around prioritized user tasks, then built the operational playbooks so successor RAs could run the system without me.</p></div>
-    </div>
-    <div class="impact"><strong>Impact.</strong> Led the IA redesign; launched the program's social channels and alumni network with KPIs to track engagement; built durable documentation and onboarding playbooks handed to a successor team; re-established Demo Day's web and print presence after a multi-year pause.</div>
-    <p class="reflection">Infrastructure that survives your departure is the difference between a project and a practice.</p>
-  </div>
-</section>
-
-<!-- ================= DISSERTATION ================= -->
-<section id="dissertation" aria-label="Case study: Doctoral research">
-  <div class="inner">
-    <p class="kicker">Case study ∗ Doctoral research, Georgia Tech</p>
-    <h2>A six-year mixed-methods program on platform labor and AI tools</h2>
-    <div class="beats">
-      <div class="beat"><h3>Context &amp; role</h3>
-        <p>Designed and led a six-year applied research program studying how independent sellers on resale platforms (Poshmark, Mercari, eBay) navigate business decisions and AI-driven features. Funded by the Google Award for Inclusion Research and the Mellon Foundation / AIAI Network.</p></div>
-      <div class="beat"><h3>The challenge</h3>
-        <p>Platform workers' practices, workarounds, and infrastructure-building were invisibilized in research literature and patched over by platforms.</p></div>
-      <div class="beat"><h3>Approach &amp; methods</h3>
-        <p>Longitudinal ethnography, in-depth interviews, a Qualtrics survey I ran with 100 participants, analysis of large-scale survey data to triangulate with my findings, design fiction, and participatory and arts-based methods.</p></div>
-      <div class="beat"><h3>Process highlight</h3>
-        <p>Designed and ran the <a href="https://secondhandfutures.cargo.site/reseller-immersion-syllabus">Reseller Immersion</a>: a month-long participatory diary study with daily reflective and creative prompts, weekly coffee hours, and two closing thematic workshops, while supervising a student research assistant.</p></div>
-    </div>
-    <div class="impact"><strong>Impact.</strong> Four first-author peer-reviewed publications in CHI, CSCW, and CHIWORK, including a CHIWORK Best Paper Award for <a href="https://dl.acm.org/doi/fullHtml/10.1145/3533406.3533422">Trash Work Futures: A Design Fiction</a>, plus co-authored work in DIS and CSCW. Findings presented to industry and policy audiences including Data &amp; Society. Public research hub: <a href="https://secondhandfutures.cargo.site/">Secondhand Futures</a> and its <a href="https://secondhandfutures.cargo.site/glossary-1">community glossary</a>.</div>
-
-    <h3 class="pubs-title">Papers</h3>
-    <div class="pubs">
-      <p><a href="https://dl.acm.org/doi/full/10.1145/3772318.3791594">"I Am My Own Bot": Everyday Resistance in Online Fashion Resale</a> · CHI 2026</p>
-      <p><a href="https://doi.org/10.1145/3808045.3808060">Working Through Things: Materials, Affects and Refracted Collectivities in Secondhand Platform Labor</a> · CHIWORK 2026</p>
-      <p><a href="https://www.researchsquare.com/article/rs-4224069/v1">Exploring Platformic Torque in Secondhand Market Platform Work</a> · preprint</p>
-      <p><a href="https://dl.acm.org/doi/abs/10.1145/3533406.3533422">Trash Work Futures: A Design Fiction</a> · CHIWORK 2022, Best Paper Award</p>
-    </div>
-    <p class="reflection">This work started long before the PhD: in the Sunday flea markets of Bogotá, where the first thing I ever sold on eBay, a 1960s collectible Barbie shipped from Colombia, paid for my first laptop. Six years with one community teaches you what no single study can: how trust, method, and time compound.</p>
-    <figure class="cs-figure">
-      <div class="trio">
-        <img src="assets/goodwill.jpg" alt="A Goodwill storefront at night, from ethnographic fieldwork">
-        <img src="assets/workshop_stickies.jpg" alt="Participatory workshop table covered in yellow sticky notes">
-        <img src="assets/barbie.jpg" alt="The 1960s American Girl Barbie, the first item Sara ever sold on eBay">
-      </div>
-      <figcaption>Fieldwork, participatory workshops, and the 1960s Barbie that started it all.</figcaption>
-    </figure>
-    <figure class="cs-figure photo-figure">
-      <img src="assets/diss_methods_timeline.jpg" alt="Dissertation methods timeline, 2017 to 2025: reselling practice running throughout; D1 participant observation (~100 threads, fieldnotes) with observation continuing informally; D2 online survey (n=98); D3 semi-structured interviews (23 resellers, 4 tool-makers); D4 autoethnographic engagement (600+ fieldnotes, memos, walkthroughs); D5 Reseller Immersion (2 months, 5 participants); D6 autohistoria-teoria (4+ projects)" loading="lazy">
-      <figcaption>The six data streams of the dissertation (D1&#8211;D6), from the thesis: participant observation, survey, interviews, autoethnography, the Reseller Immersion, and autohistoria-teoria, all grounded in ongoing reselling practice.</figcaption>
-    </figure>
-    
-    <figure class="cs-figure photo-figure">
-      <img src="assets/motivation_heatmap.svg" alt="Heatmap of reseller motivations, primary income versus hobby, across income brackets and demographic groups, with sample sizes from the survey" loading="lazy" style="max-width:640px;margin:0 auto;">
-      <figcaption>Survey analysis (n=98): who resells for income and who for hobby, across income brackets and demographic groups.</figcaption>
-    </figure>
-    <figure class="cs-figure">
-      <div class="duo">
-        <img src="assets/immersion_workbook.jpg" alt="Reseller Immersion workbook spreads: Intersectionality and Time Poverty, in the project&#39;s coral, pink, and purple">
-        <img src="assets/instruments.jpg" alt="Research instruments: the Daily Activity Clock and Reselling Wellbeing Scorecard">
-      </div>
-      <figcaption>Reseller Immersion workbook and study instruments (Daily Activity Clock, Reselling Wellbeing Scorecard).</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ================= SKA LABS ================= -->
 <section id="ska" aria-label="Case study: SKA Labs">
   <div class="inner">
     <p class="kicker">Case study ∗ SKA Labs (pre-seed)</p>
@@ -555,7 +540,7 @@
       <div class="beat"><h3>Process highlight</h3>
         <p>Ran market and competitive-landscape research across target verticals, turning it into decision-ready materials the founding team actually uses to choose direction.</p></div>
     </div>
-    <div class="impact"><strong>Impact.</strong> Driving product strategy through design: created the product prototype, built durable research infrastructure, and kept human-centered approaches at the core of the venture's decisions, from problem framing to product direction.</div>
+    <div class="impact"><strong>Current contribution.</strong> Built the research operation from zero: the product prototype, a research repository, an expert-interview program with clinicians and engineers, and market and competitive analysis, all keeping human-centered framing at the core of the venture's direction.</div>
     <figure class="cs-figure photo-figure">
       <img src="assets/ska_journey.jpg" alt="SKA Labs slide: the patient journey, two different paths after heart-failure discharge">
       <figcaption>The patient journey: two different paths after discharge.</figcaption>
@@ -564,21 +549,24 @@
       <img src="assets/ska_solution.jpg" alt="SKA Labs solution slide: an AI-powered continuous surveillance system built on a commercial PPG wearable">
       <figcaption>The solution: AI-powered continuous surveillance on commercial wearable hardware.</figcaption>
     </figure>
-    <p class="reflection">Building the function twice, once in a Fortune-500 context and once at a pre-seed startup, is the fastest education in what research operations are actually <em>for</em>.</p>
   </div>
 </section>
 
-<!-- ================= PROJECTS ================= -->
 <section id="projects" aria-label="Selected projects">
   <div class="inner">
     <p class="kicker">Selected projects</p>
     <h2>Range: research systems, data visualization, and embodied computing</h2>
     <div class="cap-grid">
-      <div class="cap"><img src="https://static.wixstatic.com/media/ca28c0_59fce2d933ae411da2f38236e81992c7f002.jpg/v1/fill/w_1544,h_938,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/ca28c0_59fce2d933ae411da2f38236e81992c7f002.jpg" alt="Xylocode web interface: ball emitters and geometric constructions make music, with conditional-logic code boxes on the left"><h3><a href="xylocode.html">Xylocode</a></h3>
+      <div class="cap"><h3><a href="xylocode.html">Xylocode</a></h3>
         <p>Lead PhD researcher on a tangible + web system teaching computational concepts through music. Full research-through-design cycle: expert interviews, paper and agile prototyping, alpha/beta testing with children, pre/post surveys and interaction logging. Deployed in schools via Amazon Future Engineer, reaching 150+ students; preliminary results suggest positive interest formation, especially among girls. <a href="xylocode.html">Full case study</a>.</p></div>
+      <div class="cap"><h3>Georgia Tech: analytics-led IA redesign</h3>
+        <p>UX researcher and digital strategist for the Digital Media graduate program. Analyzed all-time Google Analytics to drive an information-architecture redesign around prioritized user tasks for a 400+ person community, launched program channels with engagement KPIs, and built onboarding playbooks so successor RAs could run the system.</p></div>
+      <div class="cap"><h3>Teaching</h3>
+        <p>Instructor of record for three undergraduate sections at Georgia Tech (Principles of Interaction Design, Principles of Visual Design), teaching project-based, participatory, and critical approaches to design and emerging technology, including hands-on, reflective use of AI tools. Led graduate workshops on research methods and academic publishing. Best Online TA Award (2021).</p></div>
+
       <div class="cap"><h3><a href="autism.html">Autism: It's Not Just for Boys</a></h3>
         <p>Interactive data-visualization site analyzing a CDC meta-review of 192 autism studies (1966–2020) to surface how research has under-sampled girls and women. Data analysis and visualization in Tableau, HTML, and JavaScript; built for families, advocates, and researchers. The dashboards drew hundreds of visits. <a href="autism.html">Explore the full project and live dashboards</a>.</p></div>
-      <div class="cap"><h3><a href="https://dl.acm.org/doi/10.1145/3411763.3450371">What The Flock?</a></h3>
+      <div class="cap"><h3><a href="https://dl.acm.org/doi/abs/10.1145/3411763.3451849">What The Flock?</a></h3>
         <p>Online multiplayer game promoting collaborative active breaks in virtual classrooms, where players fly bird avatars via webcam-captured movement (p5.js, ml5.js, Node.js). Published as a CHI '21 Extended Abstract; selected for the CHI PLAY 2021 student game competition.</p></div>
       <div class="cap"><h3><a href="borderland.html">Borderland Sensorium</a></h3>
         <p>AR and sound installation exploring how bees and flowers co-evolved electromagnetic signaling, translating scientific research into multisensory interaction design (bee-vision AR, an interactive flower-shaped sensory mat, data sonification). Ongoing collaboration with composer Lauren McCall. <a href="borderland.html">Full project</a>.</p></div>
@@ -586,21 +574,6 @@
   </div>
 </section>
 
-<!-- ================= CAPABILITIES ================= -->
-<section id="capabilities" aria-label="Capabilities summary">
-  <div class="inner">
-    <p class="kicker">At a glance</p>
-    <h2>What I bring to a research team</h2>
-    <div class="cap-grid">
-      <div class="cap"><h3>Research operations</h3><p>Built research practice from zero twice: intake and scoping processes, repositories, documentation, reporting, and tooling-stack decisions.</p></div>
-      <div class="cap"><h3>Mixed methods, genuinely</h3><p>Ethnography to inferential statistics in the same study (SQL, Python, R, Qualtrics, Tableau), triangulating what people say with what systems record.</p></div>
-      <div class="cap"><h3>Supervision &amp; mentorship</h3><p>Supervised three student researchers; taught three undergraduate sections as instructor of record; led graduate methods workshops.</p></div>
-      <div class="cap"><h3>AI &amp; complex systems</h3><p>Six years studying how real people work with and around AI and algorithmic systems: at Meta, in doctoral research, and at an AI startup.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
 <section id="contact" aria-label="Contact">
   <div class="inner">
     <p class="kicker">Contact</p>
@@ -692,6 +665,18 @@ figure img,.cap img,.photo-figure img,.duo img,.trio img{cursor:zoom-in;}
   });
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape'&&lb.classList.contains('open')){lb.classList.remove('open');lbi.src='';document.body.style.overflow='';}
+  });
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.skilltoggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var list=document.getElementById(btn.getAttribute('aria-controls'));
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',String(!open));
+      if(list) list.hidden=open;
+    });
   });
 })();
 </script>
