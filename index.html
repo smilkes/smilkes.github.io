@@ -72,7 +72,8 @@
 
   /* ---------- typography ---------- */
   h1,h2,.big{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;}
-  .pubs{margin-top:1.2rem;border-left:3px dashed #d63a17;padding:.4rem 0 .4rem 1.1rem;}
+  .pubs-title{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:#d63a17;margin:1.4rem 0 .5rem;}
+  .pubs{margin-top:.2rem;border-left:3px dashed #d63a17;padding:.4rem 0 .4rem 1.1rem;}
   .pubs p{font-size:.92rem;margin-bottom:.45rem;color:var(--ink-soft);}
   .reflection,.lede em,figcaption{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}
   .beat h3{color:#5037de !important;}
@@ -204,9 +205,12 @@
   #gatech{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%2396705f' stroke-width='1.2'/%3E%3C/svg%3E");}
   #ska{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%2310618a' stroke-width='1.2'/%3E%3C/svg%3E");}
   #contact{background-color:#121010;background-image:none;position:relative;overflow:visible;}
-  #contact::before{content:'';position:absolute;top:-10px;left:0;right:0;height:11px;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='11' viewBox='0 0 20 11'%3E%3Cpath d='M0 11 L10 0 L20 11 Z' fill='%23121010'/%3E%3C/svg%3E");
-    background-repeat:repeat-x;background-size:20px 11px;}
+  #contact::before{content:'';position:absolute;top:-7px;left:0;right:0;height:7px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 7 L10 2.5 L20 7 Z' fill='%23121010'/%3E%3C/svg%3E");
+    background-repeat:repeat-x;background-position:bottom center;background-size:20px 7px;}
+  #contact::after{content:'';position:absolute;bottom:-7px;left:0;right:0;height:7px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 0 L10 4.5 L20 0 Z' fill='%23121010'/%3E%3C/svg%3E");
+    background-repeat:repeat-x;background-position:top center;background-size:20px 7px;}
   #contact::after{content:'';position:absolute;bottom:-10px;left:0;right:0;height:11px;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='11' viewBox='0 0 20 11'%3E%3Cpath d='M0 0 L10 11 L20 0 Z' fill='%23121010'/%3E%3C/svg%3E");
     background-repeat:repeat-x;background-size:20px 11px;}
@@ -238,9 +242,10 @@
     <div>
     <p class="kicker">Mixed-Methods UX Research &amp; Insights</p>
     <h1>I build research practice <span>from the ground up.</span></h1>
-    <p class="lede">Mixed-methods UX researcher with 6+ years designing and leading user-centered research across product, enterprise, higher-education, and startup settings: from intake, scoping, and research repositories to translating qualitative and quantitative findings into design and leadership decisions.</p>
+    <p class="lede">Mixed-methods UX researcher with 6+ years designing and leading user-centered research across product, enterprise, higher-education, and startup settings. I work from intake, scoping, and research repositories to translating qualitative and quantitative findings into design and leadership decisions.</p>
     <div class="hero-meta">
-      <div><strong>PhD, Digital Media</strong>Georgia Tech ∗ HCI, STS &amp; automation research</div>
+      <div><strong>PhD, Digital Media</strong>Georgia Tech ∗ HCI, STS, Automation &amp; Labor</div>
+      <div><strong>MFA, Art Theory &amp; Practice</strong>Northwestern University</div>
       <div><strong>Industry</strong>Meta ∗ MilliporeSigma ∗ SKA Labs</div>
       <div><strong>Recognition</strong>CHIWORK Best Paper ∗ Google Award for Inclusion Research ∗ Beca Quiero Estudiar</div>
     </div>
@@ -261,7 +266,7 @@
   <div class="inner">
     <p class="kicker">How I work</p>
     <h2>Mixed methods, end to end.</h2>
-    <p>I lead end-to-end mixed-methods research: scoping the real question, choosing methods that fit it, triangulating qualitative depth with behavioral and usage data, and delivering findings in the form the decision actually needs: a service blueprint, a segmentation, a future-state recommendation. I've built research operations from zero twice, and I supervise and mentor researchers as part of the practice, not apart from it.</p>
+    <p>I lead end-to-end mixed-methods research: scoping strategically meaningful questions, thoughtfully choosing methods that answer them, and delivering findings through their implementation. I employ mixed-methods approaches, combining qualitative depth and quantitative precision for triangulating efficiently without compromising on nuance. I've built research operations from zero twice, and I supervise and mentor researchers as part of the research and design practice.</p>
     <div class="chips" aria-label="Methods">
       <span class="chip">Ethnography &amp; interviews</span>
       <span class="chip">Surveys &amp; segmentation</span>
@@ -294,11 +299,11 @@
       <div class="beat"><h3>Context &amp; role</h3>
         <p>UX Researcher on internal integrity tooling. I scoped and led a foundational mixed-methods study spanning four engineering, data-science, and product teams.</p></div>
       <div class="beat"><h3>The challenge</h3>
-        <p>The teams didn't know who used their human-in-the-loop moderation tooling or how, and that ambiguity was blocking a tooling-consolidation effort.</p></div>
+        <p>Dislocated definitions of a key internal user, and of what the human-in-the-loop moderation tooling did for whom, were blocking a tooling-consolidation effort.</p></div>
       <div class="beat"><h3>Approach &amp; methods</h3>
         <p>26 stakeholder interviews, Jobs-to-be-Done workshops, focus groups with graphic elicitation, and document review across cross-functional experts in design, engineering, and operations, all triangulated with usage-log analysis in SQL and Tableau.</p></div>
       <div class="beat"><h3>Process highlight</h3>
-        <p>I found usage logs and data tables nobody was analyzing. Combining them with the qualitative data revealed power-user segments and workflow bottlenecks that interviews alone couldn't confirm. It also sharpened recruitment, treating multifunctional teams as a user spanning multiple roles.</p></div>
+        <p>I found usage logs and data tables nobody on my team was analyzing. Combining them with the qualitative data revealed power-user segments and workflow bottlenecks that interviews alone couldn't confirm. It also sharpened recruitment, treating multifunctional teams as a user spanning multiple roles.</p></div>
     </div>
     <div class="impact"><strong>Impact.</strong> Resolved a cross-team definitional gap around "automation" that had blocked roadmap alignment by crafting and socializing a shared customer definition across teams. Delivered journey maps, behavioral archetypes, service blueprints, and Tableau dashboards that informed tooling-consolidation decisions and a segmentation framework for a previously ill-defined internal user group.</div>
     <p class="reflection">What I'd tell a new researcher: your best data source may already exist: unowned, unqueried, waiting to be joined with what people tell you.</p>
@@ -492,14 +497,15 @@
       <div class="beat"><h3>Context &amp; role</h3>
         <p>Designed and led a six-year applied research program studying how independent sellers on resale platforms (Poshmark, Mercari, eBay) navigate business decisions and AI-driven features. Funded by the Google Award for Inclusion Research and the Mellon Foundation / AIAI Network.</p></div>
       <div class="beat"><h3>The challenge</h3>
-        <p>Platform workers' real practices, and their workarounds with automation and AI, were invisible to both platforms and research literature.</p></div>
+        <p>Platform workers' practices, workarounds, and infrastructure-building were invisibilized in research literature and patched over by platforms.</p></div>
       <div class="beat"><h3>Approach &amp; methods</h3>
-        <p>Longitudinal ethnography, in-depth interviews, a large-scale Qualtrics survey (branching logic, managed contact lists, raw-data export for statistical analysis), design fiction, and participatory and arts-based methods.</p></div>
+        <p>Longitudinal ethnography, in-depth interviews, a Qualtrics survey I ran with 100 participants, analysis of large-scale survey data to triangulate with my findings, design fiction, and participatory and arts-based methods.</p></div>
       <div class="beat"><h3>Process highlight</h3>
-        <p>Designed and ran the <a href="https://secondhandfutures.cargo.site/reseller-immersion-syllabus">Reseller Immersion</a>: a month-long participatory diary study with daily reflective and creative prompts, weekly coffee hours, and two closing thematic workshops, all while supervising three student research assistants across studies and two interactive research systems.</p></div>
+        <p>Designed and ran the <a href="https://secondhandfutures.cargo.site/reseller-immersion-syllabus">Reseller Immersion</a>: a month-long participatory diary study with daily reflective and creative prompts, weekly coffee hours, and two closing thematic workshops, while supervising a student research assistant.</p></div>
     </div>
     <div class="impact"><strong>Impact.</strong> Four first-author peer-reviewed publications in CHI, CSCW, and CHIWORK, including a CHIWORK Best Paper Award for <a href="https://dl.acm.org/doi/fullHtml/10.1145/3533406.3533422">Trash Work Futures: A Design Fiction</a>, plus co-authored work in DIS and CSCW. Findings presented to industry and policy audiences including Data &amp; Society. Public research hub: <a href="https://secondhandfutures.cargo.site/">Secondhand Futures</a> and its <a href="https://secondhandfutures.cargo.site/glossary-1">community glossary</a>.</div>
 
+    <h3 class="pubs-title">Papers</h3>
     <div class="pubs">
       <p><a href="https://dl.acm.org/doi/full/10.1145/3772318.3791594">"I Am My Own Bot": Everyday Resistance in Online Fashion Resale</a> · CHI 2026</p>
       <p><a href="https://doi.org/10.1145/3808045.3808060">Working Through Things: Materials, Affects and Refracted Collectivities in Secondhand Platform Labor</a> · CHIWORK 2026</p>
@@ -519,13 +525,7 @@
       <img src="assets/diss_methods_timeline.jpg" alt="Dissertation methods timeline, 2017 to 2025: reselling practice running throughout; D1 participant observation (~100 threads, fieldnotes) with observation continuing informally; D2 online survey (n=98); D3 semi-structured interviews (23 resellers, 4 tool-makers); D4 autoethnographic engagement (600+ fieldnotes, memos, walkthroughs); D5 Reseller Immersion (2 months, 5 participants); D6 autohistoria-teoria (4+ projects)" loading="lazy">
       <figcaption>The six data streams of the dissertation (D1&#8211;D6), from the thesis: participant observation, survey, interviews, autoethnography, the Reseller Immersion, and autohistoria-teoria, all grounded in ongoing reselling practice.</figcaption>
     </figure>
-    <figure class="cs-figure photo-figure">
-      <div class="duo">
-        <img src="assets/diss_torque.jpg" alt="Platformic torque diagram: platform mediation channels, shapes, amplifies and distorts; torque felt as aesthetic, temporal, and regulatory tensions; everyday resistance tactics below, from aesthetic refusal to metric inflation" loading="lazy">
-        <img src="assets/diss_ecosystem.jpg" alt="Algorithmic ecosystem map of individual marketplace platforms, paraplatforms like sharing bots, virtual assistants and cross-listing tools, resellers, and reseller communities" loading="lazy">
-      </div>
-      <figcaption>Two theoretical contributions from the thesis: platformic torque and everyday resistance (left; the framework behind the CHI &#39;26 paper), and the algorithmic-ecosystem map of reselling (right).</figcaption>
-    </figure>
+    
     <figure class="cs-figure photo-figure">
       <img src="assets/motivation_heatmap.svg" alt="Heatmap of reseller motivations, primary income versus hobby, across income brackets and demographic groups, with sample sizes from the survey" loading="lazy" style="max-width:640px;margin:0 auto;">
       <figcaption>Survey analysis (n=98): who resells for income and who for hobby, across income brackets and demographic groups.</figcaption>
