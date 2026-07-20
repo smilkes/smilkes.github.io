@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sara Milkes Espinosa, PhD ∗ Mixed-Methods UX Research</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+
+<meta property="og:title" content="Sara Milkes Espinosa, PhD ∗ Mixed-Methods UX Research">
+<meta property="og:description" content="Portfolio of Sara Milkes Espinosa, PhD, mixed-methods UX researcher. Case studies from Meta, MilliporeSigma, Georgia Tech, doctoral research, and SKA Labs.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://smilkes.github.io/assets/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sara Milkes Espinosa, PhD ∗ Mixed-Methods UX Research">
+<meta name="twitter:description" content="Portfolio of Sara Milkes Espinosa, PhD, mixed-methods UX researcher. Case studies from Meta, MilliporeSigma, Georgia Tech, doctoral research, and SKA Labs.">
+<meta name="description" content="Portfolio of Sara Milkes Espinosa, PhD, mixed-methods UX researcher. Case studies from Meta, MilliporeSigma, Georgia Tech, doctoral research, and SKA Labs.">
+<style>
+  :root{
+    --ink:#2a2626;
+    --ink-soft:#5b5450;
+    --ink-faint:#8d8580;
+    --paper:#ffffff;
+    --paper-alt:#ffffff;
+    --accent:#d63a17;
+    --accent-soft:#fbe4dc;
+    --rule:#e9e3dd;
+    --max:880px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--paper);
+    line-height:1.65;font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent-soft);}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);}
+  a:hover,a:focus{border-bottom-color:var(--accent);}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* ---------- layout ---------- */
+  section{
+    min-height:100vh;
+    padding:6rem 1.5rem 4rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .inner{max-width:var(--max);width:100%;}
+  section + section{background-repeat:repeat-x;background-position:top center;background-size:20px 7px;}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(255,255,255,.93);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav .bar{
+    width:80%;max-width:none;margin:0 auto;padding:.65rem 1rem;
+    display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  }
+  nav .name{font-weight:700;font-size:.95rem;letter-spacing:.01em;color:var(--ink);border:none;}
+  nav ul{display:flex;gap:1.4rem;list-style:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}
+  nav ul::-webkit-scrollbar{display:none;}
+  nav ul a{white-space:nowrap;}
+  nav ul a{font-size:.82rem;color:var(--ink-soft);border:none;letter-spacing:.02em;}
+  nav ul a:hover{color:var(--accent);}
+  #presentBtn{
+    font-size:.78rem;padding:.3rem .7rem;border:1px solid var(--rule);border-radius:99px;
+    background:transparent;color:var(--ink-soft);cursor:pointer;white-space:nowrap;
+  }
+  #presentBtn:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* ---------- typography ---------- */
+  h1,h2,.big{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;}
+  .pubs{margin-top:1.2rem;border-left:3px dashed #d63a17;padding:.4rem 0 .4rem 1.1rem;}
+  .pubs p{font-size:.92rem;margin-bottom:.45rem;color:var(--ink-soft);}
+  .reflection,.lede em,figcaption{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}
+  .beat h3{color:#5037de !important;}
+  .chip{background:#eae6fb;color:#4030b8;}
+  .trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.9rem;}
+  .trio img{width:100%;height:190px;object-fit:cover;border-radius:10px;}
+  @media (max-width:640px){.trio{grid-template-columns:1fr;}}
+  .kicker{
+    font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:.9rem;
+  }
+  h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.12;font-weight:750;letter-spacing:-.02em;}
+  h2{font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.2;font-weight:700;letter-spacing:-.015em;margin-bottom:1.4rem;}
+  h3{font-size:1rem;font-weight:700;margin-bottom:.35rem;}
+  .lede{font-size:1.15rem;color:var(--ink-soft);max-width:42rem;}
+  p{margin-bottom:1rem;}
+
+  /* ---------- hero ---------- */
+  #hero .inner{max-width:var(--max);}
+  #hero h1 span{color:var(--accent);}
+  #hero .lede{margin-top:1.4rem;}
+  .hero-meta{margin-top:2.2rem;display:flex;gap:1.8rem;flex-wrap:wrap;font-size:.88rem;color:var(--ink-faint);}
+  .hero-meta strong{color:var(--ink);font-weight:600;display:block;font-size:1rem;}
+
+  /* ---------- chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.2rem;}
+  .chip{
+    font-size:.78rem;padding:.28rem .7rem;border-radius:99px;
+    background:var(--accent-soft);color:var(--accent);font-weight:600;letter-spacing:.01em;
+  }
+  .chip.plain{background:#ece3d9;color:var(--ink-soft);}
+
+  /* ---------- case study grid ---------- */
+  .beats{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2.2rem;margin-top:1.6rem;}
+  .beat h3{color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.11em;}
+  .beat p{font-size:.95rem;color:var(--ink-soft);margin-bottom:0;}
+  .impact{
+    margin-top:1.8rem;padding:1.1rem 1.3rem;border-left:3px solid var(--accent);
+    background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:.98rem;
+  }
+  .impact strong{color:var(--accent);}
+  .reflection{margin-top:1rem;font-size:.9rem;color:var(--ink-faint);font-style:italic;}
+  .cs-figure{margin:1.8rem 0 0;}
+  .cs-figure svg{width:100%;height:auto;display:block;}
+  .cs-figure figcaption{font-size:.78rem;color:var(--ink-faint);margin-top:.5rem;}
+
+  /* ---------- capabilities ---------- */
+  .cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;margin-top:1.6rem;}
+  .cap{background:#fff;border:2px dashed;border-radius:14px;padding:1.2rem 1.3rem;}
+  .cap-grid .cap:nth-child(4n+1){border-color:#d63a17;}
+  .cap-grid .cap:nth-child(4n+2){border-color:#efa0c4;}
+  .cap-grid .cap:nth-child(4n+3){border-color:#4b2fe0;}
+  .cap-grid .cap:nth-child(4n+4){border-color:#3f7a33;}
+  .cap{background:#fff;}
+  .cap h3{font-size:.95rem;}
+  .cap p{font-size:.88rem;color:var(--ink-soft);margin:0;}
+
+  /* ---------- contact ---------- */
+  #contact .inner{text-align:center;}
+  .bubble{position:relative;display:inline-block;background:#fff;color:#2a2626;border-radius:20px;padding:1.2rem 2.4rem 1.4rem;margin:.8rem 0 2.4rem;}
+  .bubble .big{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:900;margin:0;color:#2a2626;letter-spacing:-.01em;}
+  .bubble::after{content:'';position:absolute;bottom:-18px;left:24%;border:11px solid transparent;border-top-color:#fff;border-left-color:#fff;}
+  .bubble .mailin{font-size:.95rem;font-weight:600;display:block;margin-top:.45rem;}
+  .bubble .mailin a{color:#d63a17;border-bottom:2px dashed #f5c7b8;}
+  .contact-links{display:flex;justify-content:center;align-items:center;gap:2rem;flex-wrap:wrap;margin-top:.6rem;}
+  .contact-links a{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;}
+  .contact-links svg,.contact-links img{width:26px;height:26px;border-radius:6px;display:block;}
+  #contact{--sec:#ff6a48;}
+  #contact p{color:#cfc8c4;}
+  #contact a{color:#ff8b6e;border-bottom-color:rgba(255,139,110,.35);}
+  #contact a:hover{border-bottom-color:#ff8b6e;}
+
+  footer{padding:1.9rem 1.2rem 1.2rem;text-align:center;font-size:.75rem;color:var(--ink-faint);border-top:none;}
+
+  /* ---------- presentation mode ---------- */
+  body.present{scroll-snap-type:y mandatory;overflow-y:scroll;height:100vh;}
+  body.present section{scroll-snap-align:start;scroll-snap-stop:always;}
+  body.present nav ul{display:none;}
+  .present-hint{
+    display:none;position:fixed;bottom:1rem;right:1.2rem;z-index:60;
+    font-size:.72rem;color:var(--ink-faint);background:var(--paper);
+    border:1px solid var(--rule);border-radius:8px;padding:.35rem .7rem;
+  }
+  body.present .present-hint{display:block;}
+
+  .hero-flex{display:flex;gap:3.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap-reverse;}
+  .hero-flex > div:first-child{flex:1 1 420px;}
+  .hero-side{display:flex;flex-direction:column;align-items:center;gap:1rem;flex:0 0 auto;}
+  .hero-links{display:flex;gap:1.2rem;align-items:center;}
+  .hero-links a{color:var(--ink-soft);border:none;display:inline-flex;}
+  .hero-links a:hover{color:#d63a17;}
+  .hero-links svg{width:23px;height:23px;display:block;}
+  .hero-img{width:clamp(220px,24vw,300px);height:clamp(220px,24vw,300px);border-radius:50%;object-fit:cover;flex:0 0 auto;border:3px dashed #d63a17;padding:10px;background:#fff;align-self:center;}
+  .photo-figure img{width:100%;border-radius:10px;display:block;}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+  .duo img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
+  .cap img{width:100%;border-radius:8px;margin-bottom:.8rem;display:block;}
+  @media (max-width:640px){.duo{grid-template-columns:1fr;}}
+  @media (max-width:640px){
+    .beats{grid-template-columns:1fr;}
+    section{padding-top:5.5rem;}
+    nav .bar{width:100%;flex-wrap:wrap;gap:.4rem;padding:.5rem .8rem;}
+    nav ul{width:100%;gap:1rem;}
+    nav ul a{font-size:.78rem;}
+  }
+  @media print{
+    nav,.present-hint,#presentBtn{display:none;}
+    section{min-height:0;padding:1.5rem 0;page-break-inside:avoid;}
+    body{font-size:12px;}
+  }
+
+  /* glossary palette: per-section accents + dashed pills */
+  #hero,#about,#dissertation,#contact{--sec:#d63a17;}
+  #meta,#projects{--sec:#4b2fe0;}
+  #millipore,#capabilities{--sec:#3f7a33;}
+  #gatech{--sec:#96705f;}
+  #ska{--sec:#10618a;}
+  .kicker{color:var(--sec,#d63a17);}
+  .beat h3{color:var(--sec,#d63a17) !important;}
+  .impact{border-left:3px dashed var(--sec);background:color-mix(in srgb,var(--sec) 8%,#fff);border-radius:0 10px 10px 0;}
+  .impact strong{color:var(--sec);}
+  .chip,.chip.plain{background:transparent;border:2px dashed;border-radius:999px;font-weight:600;}
+  .chips[aria-label="Methods"] .chip{color:#d63a17;border-color:#d63a17;}
+  .chips[aria-label="Tools"] .chip{color:#96705f;border-color:#2a2626;}
+
+  #about,#dissertation{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%23d63a17' stroke-width='1.2'/%3E%3C/svg%3E");}
+  #meta,#projects{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%234b2fe0' stroke-width='1.2'/%3E%3C/svg%3E");}
+  #millipore,#capabilities{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%233f7a33' stroke-width='1.2'/%3E%3C/svg%3E");}
+  #gatech{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%2396705f' stroke-width='1.2'/%3E%3C/svg%3E");}
+  #ska{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%2310618a' stroke-width='1.2'/%3E%3C/svg%3E");}
+  #contact{background-color:#121010;background-image:none;position:relative;overflow:visible;}
+  #contact::before{content:'';position:absolute;top:-10px;left:0;right:0;height:11px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='11' viewBox='0 0 20 11'%3E%3Cpath d='M0 11 L10 0 L20 11 Z' fill='%23121010'/%3E%3C/svg%3E");
+    background-repeat:repeat-x;background-size:20px 11px;}
+  #contact::after{content:'';position:absolute;bottom:-10px;left:0;right:0;height:11px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='11' viewBox='0 0 20 11'%3E%3Cpath d='M0 0 L10 11 L20 0 Z' fill='%23121010'/%3E%3C/svg%3E");
+    background-repeat:repeat-x;background-size:20px 11px;}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main navigation">
+  <div class="bar">
+    <a class="name" href="#hero">Sara Milkes Espinosa, PhD</a>
+    <ul>
+      <li><a href="#about">Approach</a></li>
+      <li><a href="#meta">Meta</a></li>
+      <li><a href="#millipore">MilliporeSigma</a></li>
+      <li><a href="#gatech">Georgia Tech</a></li>
+      <li><a href="#dissertation">Doctoral research</a></li>
+      <li><a href="#ska">SKA Labs</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="presentBtn" aria-pressed="false" title="Toggle presentation mode (P)">Present ▸</button>
+  </div>
+</nav>
+<div class="present-hint" aria-hidden="true">↑ ↓ arrow keys ∗ Esc to exit</div>
+
+<!-- ================= HERO ================= -->
+<section id="hero" aria-label="Introduction">
+  <div class="inner hero-flex">
+    <div>
+    <p class="kicker">Mixed-Methods UX Research &amp; Insights</p>
+    <h1>I build research practice <span>from the ground up.</span></h1>
+    <p class="lede">Mixed-methods UX researcher with 6+ years designing and leading user-centered research across product, enterprise, higher-education, and startup settings: from intake, scoping, and research repositories to translating qualitative and quantitative findings into design and leadership decisions.</p>
+    <div class="hero-meta">
+      <div><strong>PhD, Digital Media</strong>Georgia Tech ∗ HCI, STS &amp; automation research</div>
+      <div><strong>Industry</strong>Meta ∗ MilliporeSigma ∗ SKA Labs</div>
+      <div><strong>Recognition</strong>CHIWORK Best Paper ∗ Google Award for Inclusion Research ∗ Beca Quiero Estudiar</div>
+    </div>
+    </div>
+    <div class="hero-side">
+    <img class="hero-img" src="assets/avatar.jpg" alt="Illustrated self-portrait of Sara Milkes Espinosa">
+    <div class="hero-links">
+      <a href="mailto:smilkes3@gatech.edu" aria-label="Email Sara"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 013.5 4h17A1.5 1.5 0 0122 5.5v13a1.5 1.5 0 01-1.5 1.5h-17A1.5 1.5 0 012 18.5v-13zm2 .9v.2l8 5.3 8-5.3v-.2H4zm16 2.6l-7.4 4.9a1.2 1.2 0 01-1.2 0L4 9v9h16V9z"/></svg></a>
+      <a href="https://www.linkedin.com/in/sara-milkes/" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3a2 2 0 100 4 2 2 0 000-4zM2.8 8.7h2.5V21H2.8V8.7zm5 0h2.4v1.7h.1c.3-.6 1.2-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V21h-2.5v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H7.8V8.7z"/></svg></a>
+      <a href="https://scholar.google.com/citations?user=Q3S-cNwAAAAJ&amp;hl=en" aria-label="Google Scholar profile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l4.5 2.45v4.1c0 .6.3 1.15.8 1.5C7.9 18.15 9.9 19 12 19s4.1-.85 5.7-1.95c.5-.35.8-.9.8-1.5v-4.1L21 9.75V15h1.5V9L12 3zm4.9 12.4c-1.35.9-3.05 1.6-4.9 1.6s-3.55-.7-4.9-1.6v-2.9L12 15l4.9-2.5v2.9z"/></svg></a>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" aria-label="Approach and methods">
+  <div class="inner">
+    <p class="kicker">How I work</p>
+    <h2>Mixed methods, end to end.</h2>
+    <p>I lead end-to-end mixed-methods research: scoping the real question, choosing methods that fit it, triangulating qualitative depth with behavioral and usage data, and delivering findings in the form the decision actually needs: a service blueprint, a segmentation, a future-state recommendation. I've built research operations from zero twice, and I supervise and mentor researchers as part of the practice, not apart from it.</p>
+    <div class="chips" aria-label="Methods">
+      <span class="chip">Ethnography &amp; interviews</span>
+      <span class="chip">Surveys &amp; segmentation</span>
+      <span class="chip">Usability &amp; concept testing</span>
+      <span class="chip">Jobs-to-be-Done</span>
+      <span class="chip">Participatory &amp; co-design</span>
+      <span class="chip">Usage &amp; behavioral analytics</span>
+      <span class="chip">Data analysis &amp; visualization</span>
+      <span class="chip">Inferential statistics</span>
+    </div>
+    <div class="chips" aria-label="Tools">
+      <span class="chip plain">Qualtrics (advanced)</span>
+      <span class="chip plain">Tableau (advanced)</span>
+      <span class="chip plain">SQL</span>
+      <span class="chip plain">Python ∗ PySpark</span>
+      <span class="chip plain">R ∗ STATA</span>
+      <span class="chip plain">Google Analytics</span>
+      <span class="chip plain">Figma</span>
+      <span class="chip plain">Adobe Suite</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= META ================= -->
+<section id="meta" aria-label="Case study: Meta">
+  <div class="inner">
+    <p class="kicker">Case study ∗ Meta, Integrity Org</p>
+    <h2>Making human-in-the-loop AI tooling legible to the teams that owned it</h2>
+    <div class="beats">
+      <div class="beat"><h3>Context &amp; role</h3>
+        <p>UX Researcher on internal integrity tooling. I scoped and led a foundational mixed-methods study spanning four engineering, data-science, and product teams.</p></div>
+      <div class="beat"><h3>The challenge</h3>
+        <p>The teams didn't know who used their human-in-the-loop moderation tooling or how, and that ambiguity was blocking a tooling-consolidation effort.</p></div>
+      <div class="beat"><h3>Approach &amp; methods</h3>
+        <p>26 stakeholder interviews, Jobs-to-be-Done workshops, focus groups with graphic elicitation, and document review across cross-functional experts in design, engineering, and operations, all triangulated with usage-log analysis in SQL and Tableau.</p></div>
+      <div class="beat"><h3>Process highlight</h3>
+        <p>I found usage logs and data tables nobody was analyzing. Combining them with the qualitative data revealed power-user segments and workflow bottlenecks that interviews alone couldn't confirm. It also sharpened recruitment, treating multifunctional teams as a user spanning multiple roles.</p></div>
+    </div>
+    <div class="impact"><strong>Impact.</strong> Resolved a cross-team definitional gap around "automation" that had blocked roadmap alignment by crafting and socializing a shared customer definition across teams. Delivered journey maps, behavioral archetypes, service blueprints, and Tableau dashboards that informed tooling-consolidation decisions and a segmentation framework for a previously ill-defined internal user group.</div>
+    <p class="reflection">What I'd tell a new researcher: your best data source may already exist: unowned, unqueried, waiting to be joined with what people tell you.</p>
+    <figure class="cs-figure">
+      <svg viewBox="0 0 760 310" role="img" aria-labelledby="metaFigTitle" font-family="inherit">
+        <title id="metaFigTitle">Study structure: qualitative and quantitative streams in parallel, a mid-study data discovery, a consensus-building loop, and convergence into triangulated outputs</title>
+        <g font-size="11">
+          <text x="10" y="30" fill="#8d8580" font-weight="700" font-size="9" letter-spacing="2">QUALITATIVE</text>
+          <rect x="10" y="40" width="105" height="34" rx="8" fill="#e7e3fc"/><text x="62" y="61" text-anchor="middle" fill="#4b2fe0" font-weight="600">26 interviews</text>
+          <rect x="125" y="40" width="110" height="34" rx="8" fill="#e7e3fc"/><text x="180" y="56" text-anchor="middle" fill="#4b2fe0" font-weight="600">JTBD</text><text x="180" y="68" text-anchor="middle" fill="#4b2fe0" font-size="9">workshops</text>
+          <rect x="245" y="40" width="145" height="34" rx="8" fill="#e7e3fc"/><text x="317" y="56" text-anchor="middle" fill="#4b2fe0" font-weight="600">focus groups</text><text x="317" y="68" text-anchor="middle" fill="#4b2fe0" font-size="9">+ graphic elicitation</text>
+
+          <text x="10" y="122" fill="#8d8580" font-weight="700" font-size="9" letter-spacing="2">QUANTITATIVE</text>
+          <rect x="10" y="132" width="118" height="36" rx="8" fill="#e7e3fc"/><text x="69" y="147" text-anchor="middle" fill="#4b2fe0" font-weight="600">docs review +</text><text x="69" y="160" text-anchor="middle" fill="#4b2fe0" font-size="9">12 XFN experts</text>
+          <rect x="140" y="132" width="120" height="36" rx="10" fill="#fff" stroke="#d63a17" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <text x="200" y="147" text-anchor="middle" fill="#d63a17" font-weight="700" font-size="9.5">found unowned</text>
+          <text x="200" y="160" text-anchor="middle" fill="#d63a17" font-weight="700" font-size="9.5">usage logs</text>
+          <rect x="272" y="132" width="118" height="36" rx="8" fill="#e7e3fc"/><text x="331" y="147" text-anchor="middle" fill="#4b2fe0" font-weight="600">SQL + Tableau</text><text x="331" y="160" text-anchor="middle" fill="#4b2fe0" font-size="9">log analysis</text>
+          <path d="M128 150 L138 150 M260 150 L270 150" stroke="#8d8580" stroke-width="1.3"/>
+          <path d="M200 130 C 200 105, 130 100, 90 78" stroke="#d63a17" stroke-width="1.4" fill="none" stroke-dasharray="4 3" marker-end="url(#mArrR)"/>
+          <text x="208" y="103" fill="#d63a17" font-size="9" font-style="italic">sharpened recruitment</text>
+
+          <text x="10" y="212" fill="#8d8580" font-weight="700" font-size="9" letter-spacing="2">ALIGNMENT</text>
+          <rect x="10" y="222" width="94" height="30" rx="15" fill="none" stroke="#4b2fe0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="57" y="241" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="10">draft definitions</text>
+          <rect x="124" y="222" width="76" height="30" rx="15" fill="none" stroke="#4b2fe0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="162" y="241" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="10">socialize</text>
+          <rect x="220" y="222" width="76" height="30" rx="15" fill="none" stroke="#4b2fe0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="258" y="241" text-anchor="middle" fill="#4b2fe0" font-weight="600" font-size="10">feedback</text>
+          <path d="M104 237 L122 237 M200 237 L218 237" stroke="#4b2fe0" stroke-width="1.4" marker-end="url(#mArr)"/>
+          <path d="M258 254 C 258 285, 57 285, 57 254" stroke="#4b2fe0" stroke-width="1.4" fill="none" stroke-dasharray="4 3" marker-end="url(#mArr)"/>
+          <text x="157" y="299" text-anchor="middle" fill="#8d8580" font-size="9" font-style="italic">iterated until teams agreed</text>
+          <rect x="316" y="222" width="108" height="30" rx="15" fill="#4b2fe0"/><text x="370" y="241" text-anchor="middle" fill="#fff" font-weight="600" font-size="10">definition adopted</text>
+          <path d="M296 237 L314 237" stroke="#4b2fe0" stroke-width="1.4" marker-end="url(#mArr)"/>
+
+          <path d="M390 57 C 470 57, 470 145, 505 145 M390 150 L505 150 M424 237 C 480 237, 480 155, 505 155" stroke="#8d8580" stroke-width="1.5" fill="none"/>
+          <rect x="507" y="120" width="105" height="60" rx="10" fill="#2a2626"/><text x="559" y="155" text-anchor="middle" fill="#fff" font-weight="700">Triangulation</text>
+          <path d="M612 150 L634 150" stroke="#8d8580" stroke-width="1.5"/>
+          <g font-size="10" font-weight="600">
+            <rect x="637" y="90" width="115" height="30" rx="8" fill="#e7e3fc"/><text x="694" y="109" text-anchor="middle" fill="#4b2fe0">power-user segments</text>
+            <rect x="637" y="135" width="115" height="30" rx="8" fill="#e7e3fc"/><text x="694" y="154" text-anchor="middle" fill="#4b2fe0">service blueprints</text>
+            <rect x="637" y="180" width="115" height="30" rx="8" fill="#e7e3fc"/><text x="694" y="199" text-anchor="middle" fill="#4b2fe0">Tableau dashboards</text>
+          </g>
+        </g>
+        <defs>
+          <marker id="mArr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#4b2fe0"/></marker>
+          <marker id="mArrR" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#d63a17"/></marker>
+        </defs>
+      </svg>
+      <figcaption>How the study actually ran: parallel qual and quant streams, a mid-study discovery that reshaped recruitment, and a consensus loop that ended the definitional stalemate. Redrawn and sanitized.</figcaption>
+    </figure>
+    <figure class="cs-figure photo-figure">
+      <img src="assets/meta_sketch.jpg" alt="Hand-drawn sensemaking sketch mapping request managers, requestors, and operations escalation in the tooling workflow">
+      <figcaption>Early sensemaking sketch of the request workflow (my own, sanitized).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= MILLIPORE ================= -->
+<section id="millipore" aria-label="Case study: MilliporeSigma">
+  <div class="inner">
+    <p class="kicker">Case study ∗ MilliporeSigma</p>
+    <h2>Centralized reporting that could be trusted, by fixing the foundations first</h2>
+    <div class="beats">
+      <div class="beat"><h3>Context &amp; role</h3>
+        <p>Marketing analytics intern working across UX research and data strategy, embedded with the analytics and data-science teams.</p></div>
+      <div class="beat"><h3>The challenge</h3>
+        <p>Marketing needed centralized, automated multichannel reporting, a system that was very much needed. But persistent data-quality issues meant new tooling alone couldn’t deliver it until the pipeline feeding it changed too.</p></div>
+      <div class="beat"><h3>Approach &amp; methods</h3>
+        <p>Heuristic evaluation and task analysis of existing dashboards; Jobs-to-be-Done interviews with project managers and marketing stakeholders; data-quality analysis across the ecosystem of 6 source platforms and 29+ dashboards. Led consolidation of 18 datasets in Python/PySpark.</p></div>
+      <div class="beat"><h3>Process highlight</h3>
+        <p>Traced the analytics friction upstream to process: inconsistent campaign naming and no shared coding system. I re-scoped mid-stream so the centralized system design and the operational fixes would land together, not one without the other.</p></div>
+    </div>
+    <div class="impact"><strong>Impact.</strong> Delivered the centralized dashboard design and the consolidated data behind it (18 datasets, Python/PySpark), plus a new ID-management recommendation and process standards so the system could be trusted at scale. Leadership adopted the future-state design and organizational recommendation, presented to stakeholders up to the C-suite, along with guidelines aligning the digital org around customer personas and CX.</div>
+    <p class="reflection">A reporting system is only as good as the operations feeding it. The design work was sequencing both.</p>
+    <figure class="cs-figure">
+      <svg viewBox="0 0 760 310" role="img" aria-labelledby="mFigTitle" font-family="inherit">
+        <title id="mFigTitle">Process pivot: the original centralized-dashboard goal met evidence of an upstream root cause, and the project re-scoped into parallel operational fixes and system design that leadership adopted</title>
+        <g font-size="11">
+          <rect x="15" y="30" width="160" height="44" rx="10" fill="#e3efe0"/>
+          <text x="95" y="49" text-anchor="middle" fill="#3f7a33" font-weight="700">Starting goal</text>
+          <text x="95" y="63" text-anchor="middle" fill="#3f7a33" font-size="10">one centralized dashboard</text>
+          <path d="M175 52 L242 52" stroke="#3f7a33" stroke-width="1.6" marker-end="url(#gArr)"/>
+
+          <g transform="translate(248,52)">
+            <path d="M0 0 L62 -46 L124 0 L62 46 Z" fill="#fff" stroke="#d63a17" stroke-width="2"/>
+            <text x="62" y="-8" text-anchor="middle" fill="#d63a17" font-weight="700" font-size="10">evidence:</text>
+            <text x="62" y="5" text-anchor="middle" fill="#d63a17" font-size="9">root cause is</text>
+            <text x="62" y="16" text-anchor="middle" fill="#d63a17" font-size="9">upstream</text>
+          </g>
+
+          <g font-size="9.5">
+            <rect x="15" y="150" width="165" height="40" rx="8" fill="none" stroke="#3f7a33" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <text x="97" y="166" text-anchor="middle" fill="#3f7a33" font-weight="600">ecosystem mapping</text><text x="97" y="180" text-anchor="middle" fill="#3f7a33">6 platforms ∗ 29+ dashboards</text>
+            <rect x="15" y="200" width="165" height="34" rx="8" fill="none" stroke="#3f7a33" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <text x="97" y="221" text-anchor="middle" fill="#3f7a33" font-weight="600">JTBD interviews</text>
+            <rect x="15" y="244" width="165" height="34" rx="8" fill="none" stroke="#3f7a33" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <text x="97" y="260" text-anchor="middle" fill="#3f7a33" font-weight="600">heuristic evaluation</text><text x="97" y="272" text-anchor="middle" fill="#3f7a33">+ task analysis</text>
+          </g>
+          <path d="M182 168 C 240 168, 265 130, 288 92 M182 217 C 255 217, 280 150, 300 98 M182 261 C 270 261, 295 170, 308 100" stroke="#8d8580" stroke-width="1.3" fill="none" marker-end="url(#gyArr)"/>
+
+          <path d="M374 52 L448 52" stroke="#8d8580" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#gyArr)"/>
+          <g opacity="0.55">
+            <rect x="452" y="32" width="130" height="40" rx="10" fill="none" stroke="#8d8580" stroke-width="1.4"/>
+            <text x="517" y="49" text-anchor="middle" fill="#5b5450" font-size="10">original plan:</text>
+            <text x="517" y="63" text-anchor="middle" fill="#5b5450" font-size="10">just add tooling</text>
+            <path d="M576 28 L592 44 M592 28 L576 44" stroke="#d63a17" stroke-width="2.4"/>
+          </g>
+          <text x="517" y="88" text-anchor="middle" fill="#8d8580" font-size="9" font-style="italic">would not have fixed it</text>
+
+          <path d="M338 92 C 370 130, 390 155, 428 168" stroke="#3f7a33" stroke-width="2" fill="none" marker-end="url(#gArr)"/>
+          <text x="392" y="138" fill="#3f7a33" font-weight="700" font-size="10">re-scoped</text>
+          <g font-size="10">
+            <rect x="432" y="148" width="164" height="42" rx="10" fill="#e3efe0"/>
+            <text x="514" y="165" text-anchor="middle" fill="#3f7a33" font-weight="700">operational fixes</text>
+            <text x="514" y="179" text-anchor="middle" fill="#3f7a33" font-size="9">naming standards ∗ ID management</text>
+            <rect x="432" y="200" width="164" height="42" rx="10" fill="#e3efe0"/>
+            <text x="514" y="217" text-anchor="middle" fill="#3f7a33" font-weight="700">future-state design</text>
+            <text x="514" y="231" text-anchor="middle" fill="#3f7a33" font-size="9">18 datasets consolidated</text>
+          </g>
+          <path d="M596 169 C 630 169, 630 196, 646 196 M596 221 C 630 221, 630 196, 646 196" stroke="#3f7a33" stroke-width="1.6" fill="none" marker-end="url(#gArr)"/>
+          <rect x="648" y="172" width="104" height="48" rx="10" fill="#2a2626"/>
+          <text x="700" y="192" text-anchor="middle" fill="#fff" font-weight="700" font-size="10">adopted by</text>
+          <text x="700" y="206" text-anchor="middle" fill="#fff" font-weight="700" font-size="10">leadership</text>
+        </g>
+        <defs>
+          <marker id="gArr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#3f7a33"/></marker>
+          <marker id="gyArr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#8d8580"/></marker>
+        </defs>
+      </svg>
+      <figcaption>The pivot, drawn honestly: evidence (inconsistent campaign naming, no shared coding system) interrupted the original plan, and the project re-scoped so operational fixes and system design landed together. Sanitized.</figcaption>
+    </figure>
+    <figure class="cs-figure photo-figure">
+      <img src="assets/millipore_watercolor.jpg" alt="Watercolor design-exploration sketches of dashboard layouts">
+      <figcaption>Design-exploration sketches for the future-state dashboards.</figcaption>
+    </figure>
+    <figure class="cs-figure">
+      <svg viewBox="0 0 760 190" role="img" aria-labelledby="harmTitle">
+        <title id="harmTitle">Data harmonization: business units, partners, channels, and campaigns flow through harmonization into reports, services, and apps</title>
+        <g font-family="inherit" font-size="13">
+          <g fill="#e3efe0">
+            <rect x="10" y="10" width="150" height="36" rx="8"/><rect x="10" y="54" width="150" height="36" rx="8"/>
+            <rect x="10" y="98" width="150" height="36" rx="8"/><rect x="10" y="142" width="150" height="36" rx="8"/>
+          </g>
+          <g fill="#3f7a33" font-weight="600" text-anchor="middle">
+            <text x="85" y="33">Business units</text><text x="85" y="77">Partners</text>
+            <text x="85" y="121">Channels</text><text x="85" y="165">Campaigns</text>
+          </g>
+          <path d="M160 28 C 230 28, 230 95, 290 95 M160 72 C 230 72, 230 95, 290 95 M160 116 C 230 116, 230 95, 290 95 M160 160 C 230 160, 230 95, 290 95" stroke="#8d8580" fill="none" stroke-width="1.5"/>
+          <rect x="290" y="55" width="190" height="80" rx="10" fill="#2a2626"/>
+          <text x="385" y="85" text-anchor="middle" fill="#fff" font-weight="600">Harmonization</text>
+          <text x="385" y="105" text-anchor="middle" fill="#b9d8ae" font-size="11">resolve ambiguity ∗ link records</text>
+          <text x="385" y="121" text-anchor="middle" fill="#b9d8ae" font-size="11">establish standards</text>
+          <path d="M480 95 L545 40 M480 95 L545 95 M480 95 L545 150" stroke="#8d8580" fill="none" stroke-width="1.5"/>
+          <g fill="none" stroke="#3f7a33" stroke-width="2" stroke-dasharray="6 4">
+            <rect x="545" y="22" width="200" height="36" rx="18"/><rect x="545" y="77" width="200" height="36" rx="18"/><rect x="545" y="132" width="200" height="36" rx="18"/>
+          </g>
+          <g fill="#3f7a33" font-weight="600" text-anchor="middle">
+            <text x="645" y="45">Reports</text><text x="645" y="100">Services</text><text x="645" y="155">Apps</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Data-harmonization concept from the project report, redrawn.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= GATECH ================= -->
+<section id="gatech" aria-label="Case study: Georgia Tech">
+  <div class="inner">
+    <p class="kicker">Case study ∗ Georgia Tech</p>
+    <h2>Analytics-led IA redesign for a 400+ person academic community</h2>
+    <div class="beats">
+      <div class="beat"><h3>Context &amp; role</h3>
+        <p>UX researcher and digital strategist (graduate research assistant) for the Digital Media graduate program, 2021–2023.</p></div>
+      <div class="beat"><h3>The challenge</h3>
+        <p>The program website's navigation wasn't serving the tasks prospective students, current students, and faculty actually came to do.</p></div>
+      <div class="beat"><h3>Approach &amp; methods</h3>
+        <p>Analyzed all-time Google Analytics data to identify navigation funnels and pain points; ran a competitive-landscape review; researched needs across a 400+ person stakeholder community.</p></div>
+      <div class="beat"><h3>Process highlight</h3>
+        <p>Turned funnel evidence into an information-architecture redesign restructuring 5+ top-level sections around prioritized user tasks, then built the operational playbooks so successor RAs could run the system without me.</p></div>
+    </div>
+    <div class="impact"><strong>Impact.</strong> Led the IA redesign; launched the program's social channels and alumni network with KPIs to track engagement; built durable documentation and onboarding playbooks handed to a successor team; re-established Demo Day's web and print presence after a multi-year pause.</div>
+    <p class="reflection">Infrastructure that survives your departure is the difference between a project and a practice.</p>
+  </div>
+</section>
+
+<!-- ================= DISSERTATION ================= -->
+<section id="dissertation" aria-label="Case study: Doctoral research">
+  <div class="inner">
+    <p class="kicker">Case study ∗ Doctoral research, Georgia Tech</p>
+    <h2>A six-year mixed-methods program on platform labor and AI tools</h2>
+    <div class="beats">
+      <div class="beat"><h3>Context &amp; role</h3>
+        <p>Designed and led a six-year applied research program studying how independent sellers on resale platforms (Poshmark, Mercari, eBay) navigate business decisions and AI-driven features. Funded by the Google Award for Inclusion Research and the Mellon Foundation / AIAI Network.</p></div>
+      <div class="beat"><h3>The challenge</h3>
+        <p>Platform workers' real practices, and their workarounds with automation and AI, were invisible to both platforms and research literature.</p></div>
+      <div class="beat"><h3>Approach &amp; methods</h3>
+        <p>Longitudinal ethnography, in-depth interviews, a large-scale Qualtrics survey (branching logic, managed contact lists, raw-data export for statistical analysis), design fiction, and participatory and arts-based methods.</p></div>
+      <div class="beat"><h3>Process highlight</h3>
+        <p>Designed and ran the <a href="https://secondhandfutures.cargo.site/reseller-immersion-syllabus">Reseller Immersion</a>: a month-long participatory diary study with daily reflective and creative prompts, weekly coffee hours, and two closing thematic workshops, all while supervising three student research assistants across studies and two interactive research systems.</p></div>
+    </div>
+    <div class="impact"><strong>Impact.</strong> Four first-author peer-reviewed publications in CHI, CSCW, and CHIWORK, including a CHIWORK Best Paper Award for <a href="https://dl.acm.org/doi/fullHtml/10.1145/3533406.3533422">Trash Work Futures: A Design Fiction</a>, plus co-authored work in DIS and CSCW. Findings presented to industry and policy audiences including Data &amp; Society. Public research hub: <a href="https://secondhandfutures.cargo.site/">Secondhand Futures</a> and its <a href="https://secondhandfutures.cargo.site/glossary-1">community glossary</a>.</div>
+
+    <div class="pubs">
+      <p><a href="https://dl.acm.org/doi/full/10.1145/3772318.3791594">"I Am My Own Bot": Everyday Resistance in Online Fashion Resale</a> · CHI 2026</p>
+      <p><a href="https://doi.org/10.1145/3808045.3808060">Working Through Things: Materials, Affects and Refracted Collectivities in Secondhand Platform Labor</a> · CHIWORK 2026</p>
+      <p><a href="https://www.researchsquare.com/article/rs-4224069/v1">Exploring Platformic Torque in Secondhand Market Platform Work</a> · preprint</p>
+      <p><a href="https://dl.acm.org/doi/abs/10.1145/3533406.3533422">Trash Work Futures: A Design Fiction</a> · CHIWORK 2022, Best Paper Award</p>
+    </div>
+    <p class="reflection">This work started long before the PhD: in the Sunday flea markets of Bogotá, where the first thing I ever sold on eBay, a 1960s collectible Barbie shipped from Colombia, paid for my first laptop. Six years with one community teaches you what no single study can: how trust, method, and time compound.</p>
+    <figure class="cs-figure">
+      <div class="trio">
+        <img src="assets/goodwill.jpg" alt="A Goodwill storefront at night, from ethnographic fieldwork">
+        <img src="assets/workshop_stickies.jpg" alt="Participatory workshop table covered in yellow sticky notes">
+        <img src="assets/barbie.jpg" alt="The 1960s American Girl Barbie, the first item Sara ever sold on eBay">
+      </div>
+      <figcaption>Fieldwork, participatory workshops, and the 1960s Barbie that started it all.</figcaption>
+    </figure>
+    <figure class="cs-figure photo-figure">
+      <img src="assets/diss_methods_timeline.jpg" alt="Dissertation methods timeline, 2017 to 2025: reselling practice running throughout; D1 participant observation (~100 threads, fieldnotes) with observation continuing informally; D2 online survey (n=98); D3 semi-structured interviews (23 resellers, 4 tool-makers); D4 autoethnographic engagement (600+ fieldnotes, memos, walkthroughs); D5 Reseller Immersion (2 months, 5 participants); D6 autohistoria-teoria (4+ projects)" loading="lazy">
+      <figcaption>The six data streams of the dissertation (D1&#8211;D6), from the thesis: participant observation, survey, interviews, autoethnography, the Reseller Immersion, and autohistoria-teoria, all grounded in ongoing reselling practice.</figcaption>
+    </figure>
+    <figure class="cs-figure photo-figure">
+      <div class="duo">
+        <img src="assets/diss_torque.jpg" alt="Platformic torque diagram: platform mediation channels, shapes, amplifies and distorts; torque felt as aesthetic, temporal, and regulatory tensions; everyday resistance tactics below, from aesthetic refusal to metric inflation" loading="lazy">
+        <img src="assets/diss_ecosystem.jpg" alt="Algorithmic ecosystem map of individual marketplace platforms, paraplatforms like sharing bots, virtual assistants and cross-listing tools, resellers, and reseller communities" loading="lazy">
+      </div>
+      <figcaption>Two theoretical contributions from the thesis: platformic torque and everyday resistance (left; the framework behind the CHI &#39;26 paper), and the algorithmic-ecosystem map of reselling (right).</figcaption>
+    </figure>
+    <figure class="cs-figure photo-figure">
+      <img src="assets/motivation_heatmap.svg" alt="Heatmap of reseller motivations, primary income versus hobby, across income brackets and demographic groups, with sample sizes from the survey" loading="lazy" style="max-width:640px;margin:0 auto;">
+      <figcaption>Survey analysis (n=98): who resells for income and who for hobby, across income brackets and demographic groups.</figcaption>
+    </figure>
+    <figure class="cs-figure">
+      <div class="duo">
+        <img src="assets/immersion_workbook.jpg" alt="Reseller Immersion workbook spreads: Intersectionality and Time Poverty, in the project&#39;s coral, pink, and purple">
+        <img src="assets/instruments.jpg" alt="Research instruments: the Daily Activity Clock and Reselling Wellbeing Scorecard">
+      </div>
+      <figcaption>Reseller Immersion workbook and study instruments (Daily Activity Clock, Reselling Wellbeing Scorecard).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= SKA LABS ================= -->
+<section id="ska" aria-label="Case study: SKA Labs">
+  <div class="inner">
+    <p class="kicker">Case study ∗ SKA Labs (pre-seed)</p>
+    <h2>Standing up a research operation before the product exists</h2>
+    <div class="beats">
+      <div class="beat"><h3>Context &amp; role</h3>
+        <p>Co-founder &amp; Head of Strategy at <a href="https://www.ska-labs.com/home">SKA Labs</a>, an early-stage AI venture building continuous cardiovascular monitoring on wearables patients already own. I own research and strategy from zero.</p></div>
+      <div class="beat"><h3>The challenge</h3>
+        <p>Pre-product, pre-funding: every decision rests on whether the problem framing is right, with no research infrastructure to test it.</p></div>
+      <div class="beat"><h3>Approach &amp; methods</h3>
+        <p>Designed research operations from scratch: selected the tooling stack, stood up a research repository, and built an expert-interview program with clinicians, engineers, and researchers to validate problem framing ahead of product development.</p></div>
+      <div class="beat"><h3>Process highlight</h3>
+        <p>Ran market and competitive-landscape research across target verticals, turning it into decision-ready materials the founding team actually uses to choose direction.</p></div>
+    </div>
+    <div class="impact"><strong>Impact.</strong> Driving product strategy through design: created the product prototype, built durable research infrastructure, and kept human-centered approaches at the core of the venture's decisions, from problem framing to product direction.</div>
+    <figure class="cs-figure photo-figure">
+      <img src="assets/ska_journey.jpg" alt="SKA Labs slide: the patient journey, two different paths after heart-failure discharge">
+      <figcaption>The patient journey: two different paths after discharge.</figcaption>
+    </figure>
+    <figure class="cs-figure photo-figure">
+      <img src="assets/ska_solution.jpg" alt="SKA Labs solution slide: an AI-powered continuous surveillance system built on a commercial PPG wearable">
+      <figcaption>The solution: AI-powered continuous surveillance on commercial wearable hardware.</figcaption>
+    </figure>
+    <p class="reflection">Building the function twice, once in a Fortune-500 context and once at a pre-seed startup, is the fastest education in what research operations are actually <em>for</em>.</p>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" aria-label="Selected projects">
+  <div class="inner">
+    <p class="kicker">Selected projects</p>
+    <h2>Range: research systems, data visualization, and embodied computing</h2>
+    <div class="cap-grid">
+      <div class="cap"><img src="https://static.wixstatic.com/media/ca28c0_59fce2d933ae411da2f38236e81992c7f002.jpg/v1/fill/w_1544,h_938,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/ca28c0_59fce2d933ae411da2f38236e81992c7f002.jpg" alt="Xylocode web interface: ball emitters and geometric constructions make music, with conditional-logic code boxes on the left"><h3><a href="xylocode.html">Xylocode</a></h3>
+        <p>Lead PhD researcher on a tangible + web system teaching computational concepts through music. Full research-through-design cycle: expert interviews, paper and agile prototyping, alpha/beta testing with children, pre/post surveys and interaction logging. Deployed in schools via Amazon Future Engineer, reaching 150+ students; preliminary results suggest positive interest formation, especially among girls. <a href="xylocode.html">Full case study</a>.</p></div>
+      <div class="cap"><h3><a href="autism.html">Autism: It's Not Just for Boys</a></h3>
+        <p>Interactive data-visualization site analyzing a CDC meta-review of 192 autism studies (1966–2020) to surface how research has under-sampled girls and women. Data analysis and visualization in Tableau, HTML, and JavaScript; built for families, advocates, and researchers. The dashboards drew hundreds of visits. <a href="autism.html">Explore the full project and live dashboards</a>.</p></div>
+      <div class="cap"><h3><a href="https://dl.acm.org/doi/10.1145/3411763.3450371">What The Flock?</a></h3>
+        <p>Online multiplayer game promoting collaborative active breaks in virtual classrooms, where players fly bird avatars via webcam-captured movement (p5.js, ml5.js, Node.js). Published as a CHI '21 Extended Abstract; selected for the CHI PLAY 2021 student game competition.</p></div>
+      <div class="cap"><h3><a href="borderland.html">Borderland Sensorium</a></h3>
+        <p>AR and sound installation exploring how bees and flowers co-evolved electromagnetic signaling, translating scientific research into multisensory interaction design (bee-vision AR, an interactive flower-shaped sensory mat, data sonification). Ongoing collaboration with composer Lauren McCall. <a href="borderland.html">Full project</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPABILITIES ================= -->
+<section id="capabilities" aria-label="Capabilities summary">
+  <div class="inner">
+    <p class="kicker">At a glance</p>
+    <h2>What I bring to a research team</h2>
+    <div class="cap-grid">
+      <div class="cap"><h3>Research operations</h3><p>Built research practice from zero twice: intake and scoping processes, repositories, documentation, reporting, and tooling-stack decisions.</p></div>
+      <div class="cap"><h3>Mixed methods, genuinely</h3><p>Ethnography to inferential statistics in the same study (SQL, Python, R, Qualtrics, Tableau), triangulating what people say with what systems record.</p></div>
+      <div class="cap"><h3>Supervision &amp; mentorship</h3><p>Supervised three student researchers; taught three undergraduate sections as instructor of record; led graduate methods workshops.</p></div>
+      <div class="cap"><h3>AI &amp; complex systems</h3><p>Six years studying how real people work with and around AI and algorithmic systems: at Meta, in doctoral research, and at an AI startup.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" aria-label="Contact">
+  <div class="inner">
+    <p class="kicker">Contact</p>
+    <div class="bubble"><p class="big">Let&rsquo;s talk research.</p><span class="mailin">(<a href="mailto:smilkes3@gatech.edu">Email me</a>)</span></div>
+    <div class="contact-links">
+      <a href="https://scholar.google.com/citations?user=Q3S-cNwAAAAJ&amp;hl=en" aria-label="Google Scholar profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1 9l4.5 2.45v4.1c0 .6.3 1.15.8 1.5C7.9 18.15 9.9 19 12 19s4.1-.85 5.7-1.95c.5-.35.8-.9.8-1.5v-4.1L21 9.75V15h1.5V9L12 3zm4.9 12.4c-1.35.9-3.05 1.6-4.9 1.6s-3.55-.7-4.9-1.6v-2.9L12 15l4.9-2.5v2.9z"/></svg>
+        Google Scholar</a>
+      <a href="https://secondhandfutures.cargo.site/" aria-label="Secondhand Futures research hub">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABACAIAAAA23KZ9AAAYKUlEQVR42u1baVRUx7auc04PNGAjyihgkCnMAoKCCBEcMKgQQYiKESduFMV3NTdXY5KX6LsxGsXEAY2CA8YRR8QJhTAjgiIIMgjIpNBNM3U3PZ2h6v04kSjglJfc3LdWap0frO7qOvXVt/dXu3ZtAPir/dX+an+139CwP3R0c3NzU1NTI2MjIyNj/eHD9fX1AQC90t6enp6ODolYLGp72vb06dP/H8BMTU09xnlMnhwwceJEi9EWI0eO1NYSDNlTpVFLJJKWluaS4pLsrOzCwsLOzs7/OOoJgggICDiYeLCltRWiXxpEiIYMSVMDHoqhacjQkHm+Z0NjY9KhQ4EBgRwO5z8CEofDCQkJuZVxS0OS7BQphh4Mpv9BCGVkZs6ePfthdRVEsB8qi1BDklnZWXPC5vzJ8Pz8/TIyM2iGRghRcCAeBsHncT6jB/104jgAoKCwECHUD6yzu7NXJmU7MBCmp6f7+/v/CZD0hutt3bZVoVSgQRTRkGHn19EpaWltoSFD0TREqLTs/qrVq9d98sn6DRt4PF7RnTu/AGNoiFBMTIyzi/P2Hdsbm5vYnyuUyh3x8SNGjPj3oXJ3d79ddBu96EIUpFnnEYlFyceOHT56xHTUKG1t7W3fbUMIPW5qtLS01NHRHefpqaOjo62tfbf0HgsMIlj/uEFfX9/J2dnOzs7Q0HDturVqUsMgiBAqulPk4eHx70AVGhraJmrvt6J+itQaDfvH/fIyLpdrYmoaHx//fnCwQCBoedJ66PAhAMCl1FSGYTZ8toHH45WW3WcHQQht3bYVw7DiuyUqtToxKXHLt1ue98n2dlHoB6F/LKqly5bK5PIXUDF0n1Kx7bvvJkyYMCcsrK6+XqFUOjg4TPD2RggV3C7Ecfz4iePJx44BANJv3kQIbd22TUugVf6gnOVc1id3dXUFACyIisrJzaUh7JfKfmwKhSJ6cfQfh2oZRVHMMyljHwjh+g3rBQLBxytWCIXC6UHTGcjExMSYmJi0i0XyPrmJicm8+fNanz4xt7AwMTGZExYmFAr5fP6DigoWQGraZQzDVsfFhYSE2Nrasj5289atquqqflOHCClVysWLF//+qOaEzelT9PVLBesACCGFSjnJz2/9hg0HExPNzc0BAJcup166nAoAuJ5+AyG0Oi5uUfQikqaKS0rmRkSEhoZu3bZt3vz5j5saIYIUTc+YMcPI2EjS1YkQamh8DCEsKr6jra298KOPGAj73wgRVCgV4eHhvycqN3c3UYeYQbC07L5CpYQINbe0HPvpp+KSEoRQXUNDRESEn5/fT8ePAwBcXF3KysuiF0fn5ucxEPYpFQPknm2s0kjlssjIyM8//5z9BCHU1t7m7OJiZmZWWfUQIVRadr9H2vsMG2oXtbt7uP8+qEaMGFFUXIQQuldaqquru379ekmnxNPTEwDA5/MPHDyoJjUGI0d6jPOYHDA5IjJi7969sj55v5NQDP2KLZv9qk+pYP9ACP1z/Xocx9OupLEuOlxff9PmTaw3skZyp/jOiJG/xx6w84edCCEGQYVS+fe//x0AMHXaVA8Pj/Sb6eFzwwEAiUlJBw4e9PDwWLxkiaSzE70u+BiMjd3cKYZmIJw9e7ZQKOyQSJpamu3t7UeNGvWwqkoqk0rlskf1deySxX+/8/+KKjAwUKlSPWl7yoYFNEPHxcUBAIKDgxFC8j75nLA5BEHk5ecrlUqI0ABpedsHIngz45blmDFeXl7W1tZ8Pv/69esIoWXLl03w9jY1NU1MSmIde+rUqb8dlZaWVn5hPkmRgVOmeHp53bx1EyEEEVyxcgUA4Nut3yKEJJ2SvQkJYkkHRPCtiHpFMCkSi/YmJAAA2M29sanR3d0dADDWbWxzSzOrKLn5eXwe/zcCm79gAYSQZKgTJ084uzgLBIJF0Ytqa2shgjF/iwEAbI/fwSoBq8u/CzAWW59SkXYlTa3R3C66bWNrq6enNydsjpWVVV19PRt/0jT94bx5v5EuNm5i35RXkG9gYAAA0NfX/3br1jaRaMnSJV99/TX1DI9SrfolBCE1/UHw8/vsWz2sQjKQ8fb2MTY2zs3L1VBkadl9Vj/YKRUUFmhpab01sOCZMymKoiHDQCjuENvb20+bPj0tLS1q4UIAgJu7e2NLU3/wTkOmu7dny7db4uLiSsvuQwhJmqqqqa5rqH9UX6d5BvXVCjmEy0E4f8F8U1PTru5uhFC7SLTtu23/+uZfFE3TkKEZOnhm8FsD++nE8f61ycnLBQCcOn0KIdTU0mxiYhK3Jk6hVD4fBCOEWPtklRohlHr5so6OzscrVjwLdlGfUtEj7f3l6EWRrwXGQKb+ccOO+B0NjY/XrVvHmkxISEifQsFax8nTp94OlZmZ2ZO2p/BZ9N3c2mJoaOgxbtyN9PTPNn6mO2xYXUM9etHGNCR5p/hOXkE+GwQihO7dL50eFLTuk3UyuQwhVFVTffL0qYrKii+++OLLr/679H4phJA1uVfQyNozayZRC6NycnPZn7Cm1Pr0iZmZ2VsAi4iMZOALx9vUy6n9Q6xavZokycGzYR1AKpeVPShnOYEIqTRqkqZanrT6+vpevX4NQjjB2xsAkPnzzwihmke1BxMTn7a3MUMlEfo3N9exrhMnTmTXq6m5OTEp6UnbU5a0t5OQvQkJLCEMgiqN+nFjo0KlbBeLMrN+zi8sUGnU9EvWmGJolUq1bt26efPn3b5TxK53u6h90qRJ1jY2ckWfQqlITEpM2JeQmnaZYZgHFQ/GeXoWPlOpl21uKWdTbG1tv9709YoVK9hs14VLF1mc+3/c/6aouFwuewqkISPp6pw5a6ZQKBw1alRERETCvgRRh7ifzCFiCIZmEGwXiRwdHfl8flh4eEpKSlBQEADg8y++YGnsjxU1FKlQKXukvbI+OUXTr1bI2NhYAIBQKFyyZEluXp5SpWQ/v1NSzOVx3wjY6NGjWQdDCJ0+cxrH8ZWxKz9escLFxYXP5+fk5r5sdZVqlUKl1NAkQii/IF8oFAIAAgICrl69KhQKL1y80A9pQMbqtVIJETx/4fzOnTuftD1ld5TWp0/YcLxN1D5mzJg3Aubj46NQKVkLvpGebm9vryE17HANjY+lctmQ80AI/ZydtfCjhSqNml3Lb7Zs4XK5y5cvT0hI8PDwMDU1jY2NzS8o6FP8EvJSDP2yFN2Ah91O9u3fFxsbGxgYaGVlZWlpyXoyzTA+E30GQMCHBGZsbKytJWBN8fz58zU1NXPD5yYnJzc1Npmamupo6yCEBmZeMQwiZG1tvSAqCkLIftjZKYmMjAwLCysrK5s1a5ZEIklOTl6+fPn+/fvVajWO4xDCR00NckUfgeOvy+xiarV629ZtFy5cUKlVcrlcoC3Q09ODABE4bmpi+kaMrYyN7TeYo8lHIyIjzczM2ETf/gM/DrZDDUWqNGoNRbIks+wdP3ECAGBhYZGXn5eQkGBnZ5eRmdkmaldp1LI+uZrUIIRu5GVNjY6M/WpDV28Pm3V7BWkaimxubZHKZQzD5Obn6ejoxMfHs7bNut8L2c6hc6AEAQBgaYleFB29KFqhUtZU1xQWFoz3Gg8H0UVg+IHEA1UPq37Y9QMiCC7BycnLXRUb6+XltSh6kUgsjo+P9xjnMcnPb826T8a6ukYvXMDn8p6I24+cO01SZNPT1pv5OX0KRZD/5FHGJv2EDzYKC3MLNinv5zspIzPDwNCQhgwHJ4brD38jYL9aKob39Pbs2bMnPy/f3MJ87dq1Ls4uFEMP7EYQFhYWapWapmkuh9vW3n7+3LmEffs++CBUR1unp7dXb7ieUqmEkIEMXBW7qqamduNn/7xTVqpQKRECvh5e6XlZ1Q11VQ2Ptm/4by7BGfwKFhhJkkeTj167ctXQyGjpsqU2VtZszyFcY0g8cXFxu3fvpiEDEIiJWX4s+ZiLi4tEIkEI3cy45eTgSENmcO4eBxjF0BiGyeVyLperq63DIAgh5BKc7Nyc/fv2JR87psXjX71+Q9zdmV6SbzzScJyza69c2tEpyb9bjOH4OGdXR2u7sQ6OHs6uDDPwFVyCs3vPnn9++qmenl53dzePxzt/8ULQ9OkYwDZ+vvHbLd++XjwAhgEAcBzvlfaeO3tuw2cbysrKCgoL1Wr11StXMGyI5WAYpn+ZhUKhQCCgGBpCiGGYVC7z9vZetWo1TdMQoKCgabXtzaIOcVl1xZmrl7R4fFtL6+FCobmJqbGBQfLFlG/27XoqaucQnAF0UQx98uSJJUuXbtj42Zr/WuP/nn9SYiIGMADAYOsdGphcJmP55fP5piYmd0vuZmdnX79+XSqV6r8y4QwhVCgUOIZrNJpfmMTxrq6u9/z9q6urdLR1MIAdTz1feK9kmK6ug7WdXNEnlcvmzQrdvPafvuPGF5beBQgN09VpaGmmaWrACuIYZmRo1NTUKGoXMQyjVql5XB77lUgkfiNgYrEYIQQh1NXR+W7H9nv37gUGBsauXBkcHBweFs68xLlZa7l29VrYnDmJBw+yCgQRMjQ0nDDBm8PlAoDKqitTrqYO09F1tLEL8PFdEBLG5/PrmhrfMbMor3ko6e6a6usf6D1p5+Efj106h2O/Tg8hhGP4Zxs3cjnc9vb23bt2V1ZWroyNRQABAMQi0RuJR0dHR59Coa2jTTPMB6EfuLi4lpeXCYXCib6+2lqCwQ726zrhuIWF+ZWrV0YajGTNA0LI5/N379oFAcIA1tL2pE+p0NXRVahUyRdSZgdOX7NomYYkaxsb/D29jUYYWI1+5+Tliz2y3uqGOnbSz1ujo5Pj97t+aG1t9fHx9vP3d3Z0ohGkSI1YPJAxYsj50TQdFbVAX38ERBAhOHLkyHcs3zE0NIxbHdfV3e3m7jakm7FiRBDEythYHx8fLYGAy+U+27shQghgwMTA6H5VpbhT0tXTDSF83NKcVVRQ39QYMjXI2daez+dfy86UKxXhQbPiopfxebx+ueMQnOyc7BnTg0xMTTzc3c3MzZ0dnSiG5uBEc0vz9zu/VyqVrzdFiUTS0PAYezbi2XNnQ2eHcLlcgIG/xfztyOEjHJx4mY+NGjXKaoyVna2dQCAYoMIQQn2h3oKQMPxZIymyobkp/17xvhNHb+RlTfLwWjF/kaOp5Y2Uy6mX0pRKFZfgsD2VKuU/PvnEx8dHf7j+hPETJnr7XL9xg0NwMAAeNzRIJJI38jEAQG5ODrvYCKAzp0+3tDRzudxjR5NDQmcfOHCAQfBlpEEIaYZmrwKHsAXI+Lp7jXdxo2iaHZ/L5arU6rPX0g6lnEy+eLZD3FGUV5SWemHRwuhpwbPOnDtPkRSB4RKJpLGxye7dd/9n8+bwueHvvPNOdnY2O4P8/IIhnOJlwHJyctQaDYZhGMCMjIxIimpqaiq9f7+mpkYg0MKG2hPfpCGEeFxuVGj4MB3d/hEwDBNoacn65IfOnvzheNKGL9fvTthnPsayKCdr3vyoiAVRks5OUxOTgICAzZs2WY6xHOvm1tTU5O3jDQDQkJrc7Oy3AFZSUlL7qJbAcIRQbOwqAID7WDfPceM6xB1ffvkljuEvdbPXNQpBZzv7CWPdWdKeFx4uh8PlcBzs7OJiV+b9nLF67TqBjs6Vy1fa20V8Hj8pKfFWxq3DR4401Nf/49NPZwYHAwBqamtL7t4dIip82etVKlXa5bSxLq40ZFycnW9lZKSmpuI4HjJ7toGhUWXVQysrK4GWgB4q9nl5iI4DHEeyHtTVjqMh9gyI4BgT85KC26Sbm52N7Z6d8R8tWKBQ9Dk5OiAAhHp6U6dMZRD8bvt2AsNZcU5NTR0gG6+v83B0dMwvLNDT02MYhnVTAMChw4fk8r7vd+60tLRMPJRkY2MzOPYZIo7BCQAAUino+wVA2o1Z2n1+6XJp5QNWNvubhiRXf7TUw9YhLz9foVT4+PmNc3EFACAAGMgMMH4cx+Uy2STfSQ8fPhyiPOMV85FIJO/a23u4uUMEIYIEjl+4cGFh1ML2trbvdmzPzMi8fbswYm4E9rqjFKAo+uFdMu0YXXGHsLDW8p+p0ht5Kf1Kr0w24BiGEPLzmuAzzsvdzc3AyOhJ+iWD0kymvQkJ9TGdYQONDSfOnT9/4MCBoQ8or57S7l27wsLChukOYyADAMjMzLS3t585a+b1a9eCZ85MPHiwR9prZGBID1rOX7miKfWJXeStcwggDCeYyhLUUkdMDBozxqap7SlF09xn9RwQIYCQjlAIAFDV3De+ddbgQRHVJ6cZGr92Smv5Ru44f/AsNsBxXN4n371r10sLal4NTCQSmZmbTxg/nmWsVyo9depU2NzwlDMply5dCpwyZfHixWqNmiAILsGBz7kNh+AQOA4RAjhBWFgBHIeiVkBRSNVHV5SAiiJvJxe7Cf5dFN0h6YAMw0CIcbgeLm6zLM3xtCPqlAN0Uy1kGAAQMdpWKzyG4zYRwznP05WYmJiUlPTba6nMzMx+zs6ytbFlIMPQzOcbNyYlJSGEfH19v9/1w5lTp479dNzW1nbT5k3jPb3YAJ/AiZaW5k5JJ3s5CAAgEYJV9zRXT9CVxeyqYwhojXmXnBhUiOlcLCzQ4nJm29t5drfg9/NoWS/G4QCGwYYb8Pxn8t6fh+mNBJABz4yCS3DqG+onvzf5FQVmbyTZcyMiTp48ieEYBgCG4/V1dRqSdLR3OH/xwocRkcHBwTK5rKG+4Xr6DRdnF4ggQ9NLFi+pqKiIjY319PRMSkoKCY+YMZKrLC/CDU3JghuwtQFgOKI0BF8gCPyAmh0N2puJlH3q2nJEcACGAZ4Wx2MSYWGNm1hwvaeB57QXx3AI4UcLF545c+ZVtV1vAqy6utrQ0NBngjcb1xsYGBobGeE4npOdc+3ataPJR5ctX75502Y9veHTpk7FMfzJkydr1qyRSqWlpaV79+4FAOjp6VlaW2vfvkY11fJ8g3ATC9Qn4zi4c7wCaGk30StBFUXIzIqwc0WUBjccxQsIxSiSvHWOY+NE2LiAF4yc+PHH/Tu273hN0dob7kC5uble48fb2tgwECKAeqXSmpoadw+Ps2fPPW5oiPwwsqa6xsnZ2cfbm2aYm+k3FQpFa2urWCymaVosFo/Q19MyMnX9cCm6m63OvYYLR3BcvYFCRt3NZmrLcXNruraMLisEpIbj5IWPMKILb9KVd5BayZ8WgZtZ9gPjEpyMzIyY5TEkSf4+wCiKysrKei9gsvkoMxzDS+7enTE9KChoekBAwObNm93c3L/e9LWLqwuHw0EIpaScaXzcuGXLFm1t7erqaoqi2traTY2NeQZGBr7TeG2PqfLbTF0lfNoIaBpgOGHjDDtFqE+KZD1M/UOm4SGS9wAOj+f7Pm/KBxiXDwBiUd29d3dh1MLBIe9vBwYAkMlkhQWFgYGBBgYGKrV6/779DMM4OTmdOnVq9OjR7894n+BwEEIYjk2ZMkUoFKalpb0/Y8bixYulUml5eXlXV1dNVZWuqYXnkjiMIOi2RkBRAMcBQoS1E+xoQ/JeQBAAIQAZwsZJsGgdPzQa4wtYulhUkRGRTU1Nf0hxjo2NTW5+HkLo8NEj7OWAsYlJYdFt+GJKECEkEou/2bJl2fJlZ8+dPX78+KRJkw4fPtzb23u//IGaZqhHD7pXzZTM8+yM8pYlx3d/Oq9zwfjOeZ5dcbP7rp7QKOQkQuRz9YAFtwvHjLH8Y0tnDQwNExISIiMi6hrqKx5UODg62L9rPzhoZPNWD6urDh44KBKJpk+bFhISUlZWVl9fP3nyZAcHB7KyWHFmH3xUwXt/Hl1eBHslvPdm84KjcKNRAEKWKHaQMyln1sSt6ejo+MNrgnk83tp167766iuBlhYAgHp5KMwlOACA4rslSQcTGxsbraysnJyd/P38W1qazSzHuNnZqDLOAwhRTyd3QiBh7w4AYMUdwzAOTkhl0q1bt8bviKco6t9YXurnl5WdxSaZSeY1VQBs8dA/Pv10Ttic6MWLf9i9q7u3h0KQRIhUq0iaIp+rNmX7/5ydNXHixD+ndJbH58XExFRVVQ2+Hxryjoutc5Ar+l4o4mRo8tnlC9vnQcWD5TExfD4f/LnNwMAgNnbVneJikqKeL/t42YXQgG/7S21JirxTXPzxihV6enrgP6fx+fygoKA9e/dU1VQrVEr0XOn5UBd5vzaFSlldU52wL2H69Ok8Hu93mcwf8p8S2traY8eOdXR2Gus61s7OzsraytLSckCGsLm5ue5RXV3do/LyB5WVlRUPHgx5EP7N7X8B+XIyYh0eZUYAAAAASUVORK5CYII=" alt="">
+        Secondhand Futures</a>
+      <a href="https://www.linkedin.com/in/sara-milkes/" aria-label="LinkedIn profile">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3a2 2 0 100 4 2 2 0 000-4zM2.8 8.7h2.5V21H2.8V8.7zm5 0h2.4v1.7h.1c.3-.6 1.2-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V21h-2.5v-6.6c0-1.6 0-3.6-2.2-3.6s-2.5 1.7-2.5 3.5V21H7.8V8.7z"/></svg>
+        LinkedIn</a>
+    </div>
+    <p style="color:#8d8580;font-size:.9rem;margin-top:1.6rem;">Atlanta, GA ∗ open to relocation &amp; remote ∗ English / Spanish / French</p>
+  </div>
+</section>
+
+<footer>© 2026 Sara Milkes Espinosa ∗ Case-study visuals are redrawn and sanitized; no proprietary material is shown.</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('presentBtn');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+
+  function setPresent(on){
+    document.body.classList.toggle('present', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'Exit ✕' : 'Present ▸';
+    if(on && document.documentElement.requestFullscreen){
+      document.documentElement.requestFullscreen().catch(function(){});
+    } else if(!on && document.fullscreenElement){
+      document.exitFullscreen().catch(function(){});
+    }
+  }
+  btn.addEventListener('click', function(){ setPresent(!document.body.classList.contains('present')); });
+
+  function currentIndex(){
+    var mid = window.scrollY + window.innerHeight/2;
+    for(var i=0;i<sections.length;i++){
+      var s = sections[i];
+      if(mid >= s.offsetTop && mid < s.offsetTop + s.offsetHeight) return i;
+    }
+    return 0;
+  }
+  function go(i){
+    i = Math.max(0, Math.min(sections.length-1, i));
+    sections[i].scrollIntoView({behavior:'smooth'});
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'p' || e.key === 'P'){
+      if(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+      setPresent(!document.body.classList.contains('present'));
+      return;
+    }
+    if(!document.body.classList.contains('present')) return;
+    if(e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' '){ e.preventDefault(); go(currentIndex()+1); }
+    else if(e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); go(currentIndex()-1); }
+    else if(e.key === 'Escape'){ setPresent(false); }
+  });
+})();
+</script>
+
+<div class="lb" id="lb" role="dialog" aria-label="Image viewer"><img src="" alt=""></div>
+<style>
+.lb{position:fixed;inset:0;background:rgba(12,9,9,.93);display:none;align-items:center;justify-content:center;z-index:100;padding:1.5rem;cursor:zoom-out;}
+.lb.open{display:flex;}
+.lb img{max-width:96vw;max-height:93vh;width:auto;height:auto;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.5);}
+figure img,.cap img,.photo-figure img,.duo img,.trio img{cursor:zoom-in;}
+</style>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.querySelectorAll('figure img, .cap img').forEach(function(im){
+    im.setAttribute('tabindex','0'); im.setAttribute('role','button');
+    im.setAttribute('aria-label','Open image full screen: '+(im.alt||'image'));
+    im.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault(); lbi.src=im.currentSrc||im.src; lbi.alt=im.alt; lb.classList.add('open'); document.body.style.overflow='hidden';}
+    });
+  });
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.tagName==='IMG'&&t.closest('figure, .cap')&&!t.closest('.lb')&&!t.closest('a')){
+      lbi.src=t.currentSrc||t.src; lbi.alt=t.alt; lb.classList.add('open'); document.body.style.overflow='hidden';
+    } else if(lb.classList.contains('open')&&(t===lb||t===lbi)){
+      lb.classList.remove('open'); lbi.src=''; document.body.style.overflow='';
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&lb.classList.contains('open')){lb.classList.remove('open');lbi.src='';document.body.style.overflow='';}
+  });
+})();
+</script>
+</body>
+</html>

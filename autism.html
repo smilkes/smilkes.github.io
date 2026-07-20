@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autism: It's Not Just for Boys ∗ Sara Milkes Espinosa</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+
+<meta property="og:title" content="Autism: It's Not Just for Boys ∗ Sara Milkes Espinosa">
+<meta property="og:description" content="Interactive data visualization analyzing a CDC meta-review of 192 autism studies (1966-2020).">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://smilkes.github.io/assets/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Autism: It's Not Just for Boys ∗ Sara Milkes Espinosa">
+<meta name="twitter:description" content="Interactive data visualization analyzing a CDC meta-review of 192 autism studies (1966-2020).">
+<meta name="description" content="Interactive data visualization analyzing a CDC meta-review of 192 autism studies (1966-2020) to surface how research has under-sampled girls and women. By Sara Milkes Espinosa and Stephanie Lee.">
+<style>
+  :root{
+    --ink:#2a2626; --ink-soft:#5b5450; --ink-faint:#8d8580;
+    --paper:#ffffff; --rule:#e9e3dd;
+    --accent:#d63a17; --pink:#d4649c; --violet:#4b2fe0; --green:#3f7a33; --mauve:#96705f;
+    --max:880px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid #f5c7b8;}
+  a:hover,a:focus{border-bottom-color:var(--accent);}
+  h1,h2,.pull{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;}
+  h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;font-weight:750;letter-spacing:-.02em;}
+  h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;margin:2.8rem 0 .9rem;}
+  p{margin-bottom:1rem;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);}
+  nav .bar{width:80%;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+  nav a{border:none;font-size:.85rem;color:var(--ink-soft);}
+  nav .name{font-weight:700;color:var(--ink);}
+  main{max-width:var(--max);margin:0 auto;padding:7rem 1.5rem 4rem;}
+  .kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem;}
+  .lede{font-size:1.12rem;color:var(--ink-soft);margin-top:1.2rem;}
+  .byline{margin-top:1rem;font-size:.88rem;color:var(--ink-faint);}
+  .tag{display:inline-block;font-size:.78rem;padding:.26rem .7rem;border-radius:999px;border:2px dashed;font-weight:600;margin:.15rem .2rem .15rem 0;}
+  .t1{color:var(--accent);border-color:var(--accent);}
+  .t2{color:var(--pink);border-color:var(--pink);}
+  .t3{color:var(--violet);border-color:var(--violet);}
+  .t4{color:var(--green);border-color:var(--green);}
+  .pull{border-left:3px dashed var(--pink);padding:.8rem 1.2rem;margin:1.6rem 0;font-size:1.08rem;font-style:italic;color:var(--ink-soft);}
+  .viz{margin:1.6rem 0 2.2rem;}
+  .viz iframe{width:100%;height:640px;border:1px solid var(--rule);border-radius:10px;}
+  .viz figcaption{font-size:.8rem;color:var(--ink-faint);margin-top:.5rem;font-family:'Iowan Old Style',Palatino,Georgia,serif;}
+  .timeline{border:2px dashed var(--violet);border-radius:14px;padding:1.2rem 1.4rem;margin:1.4rem 0;}
+  .timeline p{font-size:.92rem;margin-bottom:.6rem;}
+  .timeline strong{color:var(--violet);}
+  details{margin:2rem 0;border-top:1px solid var(--rule);padding-top:1rem;}
+  summary{cursor:pointer;font-weight:700;color:var(--ink-soft);}
+  details p{font-size:.85rem;color:var(--ink-faint);margin:.6rem 0;}
+  footer{text-align:center;font-size:.78rem;color:var(--ink-faint);padding:1.5rem;border-top:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%23d63a17' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:top center;background-size:20px 7px;padding-top:1.6rem;}
+  @media (max-width:640px){nav .bar{width:100%;} .viz iframe{height:480px;}}
+</style>
+</head>
+<body>
+<nav aria-label="Main navigation">
+  <div class="bar">
+    <a class="name" href="index.html">← Sara Milkes Espinosa, PhD</a>
+    <a href="index.html#projects">All projects</a>
+  </div>
+</nav>
+
+<main>
+  <p class="kicker">Data visualization ∗ CDC meta-review ∗ Georgia Tech (CS-6370)</p>
+  <h1>Autism: It's Not Just for Boys</h1>
+  <p class="lede">Shedding light on females and people AFAB with ASD "hiding in plain sight." An interactive analysis of a CDC meta-review dataset of 192 autism studies from around the world, 1966 to 2020.</p>
+  <p class="byline">Sara Milkes Espinosa (data analysis, visualization, programming) and Stephanie Lee (data analysis, video)</p>
+  <div style="margin-top:1rem;">
+    <span class="tag t1">Data analysis</span><span class="tag t2">Tableau</span><span class="tag t3">HTML &amp; JavaScript</span><span class="tag t4">Literature review</span>
+  </div>
+
+  <h2>Why this project</h2>
+  <p>According to the CDC, approximately four boys are diagnosed with autism for every girl. Researchers have historically focused on boys and people AMAB, producing diagnostic criteria built from majority-male samples and leaving little information on how autism presents in girls and people AFAB. Girls and women with autism face particular challenges but are often left out of the narrative.</p>
+  <p class="pull">We hope to empower girls and women on the spectrum, support the parents who advocate for them, and challenge researchers and public-health administrators to address female and AFAB autism in their conversations and research.</p>
+
+  <h2>The evolution of a diagnosis</h2>
+  <div class="timeline">
+    <p><strong>1943</strong> Leo Kanner describes early infantile autism.</p>
+    <p><strong>1980</strong> DSM-III includes infantile autism as a pervasive developmental disorder, separate from childhood schizophrenia; revised in 1987 with more concrete, observable criteria.</p>
+    <p><strong>1994</strong> DSM-IV includes autistic disorder and Asperger's as subtypes.</p>
+    <p><strong>2013</strong> DSM-5 absorbs all discrete PDDs into a single category: Autism Spectrum Disorder.</p>
+  </div>
+  <p>Prevalence estimates rise steadily after DSM-IV in 1994, and again after DSM-5 in 2013. Select a country below to see how estimates changed across the three periods.</p>
+  <figure class="viz">
+    <iframe src="https://public.tableau.com/views/EvolutionofASDprevalencesm/DASDevolution?:showVizHome=no&amp;:embed=true" title="Evolution of ASD prevalence estimates by country and diagnostic period" loading="lazy"></iframe>
+    <figcaption>Evolution of ASD prevalence across countries, colored by diagnostic period (1966-1993, 1994-2012, 2013-2020). Click and drag, or Ctrl+click, to select countries.</figcaption>
+  </figure>
+
+  <h2>Who gets studied</h2>
+  <p>We focused on the highest-publishing countries: the US, England, Sweden, Australia, Canada, Denmark, Japan, China, and France, which together account for 130 papers, or 68% of the dataset. The US alone published 54 studies. We also included South Korea, whose nationwide survey has the largest sample: 51 million people.</p>
+  <figure class="viz">
+    <iframe src="https://public.tableau.com/views/ASDResearchbetweencountries/DGeneraldata?:showVizHome=no&amp;:embed=true" title="ASD research compared across countries" loading="lazy"></iframe>
+    <figcaption>Key statistics by country and year: male/female ratio, median diagnosis age, mental-health comorbidities, and share of low non-verbal IQ scores.</figcaption>
+  </figure>
+
+  <h2>Sex ratios over time</h2>
+  <p>Many studies historically reported no sex ratio at all: either no girls were included, or girls were aggregated with boys. That lack of attention to sex differences is unusual for medical research. Since about 2015, scholars, advocates, and journalists have pushed back, and reporting of male/female ratios has been improving.</p>
+  <figure class="viz">
+    <iframe src="https://public.tableau.com/views/TotalASDstudiesandthosereportinggenderratios/DGenderreportTotal?:showVizHome=no&amp;:embed=true" title="Total studies and those reporting sex ratios, by country" loading="lazy"></iframe>
+    <figcaption>Total published papers per country versus papers reporting male/female sex ratios. Click a country to enlarge its trend.</figcaption>
+  </figure>
+  <p>Reported ratios vary widely, from 1.1 to 9.9 boys per girl. A higher ratio tends to indicate girls were overlooked in that study; a ratio near 1 means the sexes were sampled more equally.</p>
+  <figure class="viz">
+    <iframe src="https://public.tableau.com/views/TreemapASDstudiesaveragesexratios/Dashboard10?:showVizHome=no&amp;:embed=true" title="Treemap of average male/female sex ratios by country" loading="lazy"></iframe>
+    <figcaption>Treemap of average male/female ratios per country. Color and size encode the average ratio.</figcaption>
+  </figure>
+
+  <h2>Age at diagnosis</h2>
+  <p>Several studies find that females are diagnosed later than males. Plotting the full range of years seems to contradict this, but the trend changes sharply from 2012 onward, when researchers began paying real attention to sex and gender differences: in recent studies, lower male/female ratios are associated with higher median diagnosis ages, corroborating what parents of autistic girls have long reported.</p>
+  <figure class="viz">
+    <iframe src="https://public.tableau.com/views/ContradictionsDashboardflex/Dashboard82?:showVizHome=no&amp;:embed=true" title="Median diagnosis age versus male/female sex ratio, before and after DSM-5" loading="lazy"></iframe>
+    <figcaption>Median diagnosis age (months) by male/female ratio. Size encodes sample size; color encodes prevalence estimate. Toggle before/after DSM-5.</figcaption>
+  </figure>
+
+  <h2>Mental health and IQ</h2>
+  <p>Girls and women with autism show strong indications of co-occurring mental-health conditions, especially depression, anxiety, and ADHD. Some researchers link this to gendered expectations of sociability that pressure autistic girls to imitate social behavior without understanding it, at long-term emotional cost.</p>
+  <figure class="viz">
+    <iframe src="https://public.tableau.com/views/ASDmentalhealthcomorbiditiessexratio/Dage2?:showVizHome=no&amp;:embed=true" title="Mental health comorbidities by male/female sex ratio" loading="lazy"></iframe>
+    <figcaption>Percentage of co-occurring mental-health diagnoses by male/female ratio, before and after DSM-5.</figcaption>
+  </figure>
+  <p>Diagnosed females also tend to have higher percentages of low non-verbal IQ scores (under 70), which may mean girls are only diagnosed when they are more severely affected: a signature of systematic under-diagnosis. We reproduced this tendency across the full dataset and within the highest-publishing countries.</p>
+  <figure class="viz">
+    <iframe src="https://public.tableau.com/views/ASDandIQscoresunder70withsexratio/Dashboard5?:showVizHome=no&amp;:embed=true" title="Share of IQ scores under 70 by male/female sex ratio" loading="lazy"></iframe>
+    <figcaption>Lower male/female ratios correspond to higher percentages of IQ scores under 70.</figcaption>
+  </figure>
+
+  <h2>Conclusion</h2>
+  <p>This dataset supports what researchers and parents of autistic girls have been saying: current diagnostic methods and research foci have limitations that fall hardest on girls and people AFAB. Our analysis is based on a sparse, global dataset spanning multiple redefinitions of the diagnosis, so it may reveal as much about how autism has been clinically understood as about the condition itself. We refer to sex rather than gender because those are the measures the dataset provides, and we urge readers to also consider how race and socioeconomic status intersect with diagnosis.</p>
+  <p class="pull">Girls and women with ASD have been an under-served population. We hope this data sparks conversations that include and empower them in the narrative that is uniquely theirs.</p>
+
+  <details>
+    <summary>Bibliography</summary>
+    <p>Banach, R., Thompson, A., Szatmari, P. et al. Brief Report: Relationship Between Non-verbal IQ and sex in Autism. J Autism Dev Disord 39, 188 (2009).</p>
+    <p>Begeer, S., Mandell, D., Wijnker-Holmes, B. et al. Sex Differences in the Timing of Identification Among Children and Adults with Autism Spectrum Disorders. J Autism Dev Disord 43, 1151-1156 (2013).</p>
+    <p>Eaton, Judy. A guide to mental health issues in girls and young women on the autism spectrum. Jessica Kingsley Publishers, 2017.</p>
+    <p>Horovitz, Max, et al. "The relationship between gender and age of first concern in toddlers with autism spectrum disorders." Research in Autism Spectrum Disorders 6.1 (2012): 466-471.</p>
+    <p>Kopp, Svenny, and Christopher Gillberg. "The Autism Spectrum Screening Questionnaire (ASSQ)-Revised Extended Version (ASSQ-REV)." Research in Developmental Disabilities 32.6 (2011): 2875-2888.</p>
+    <p>Lai, Meng-Chuan, Simon Baron-Cohen, and Joseph D. Buxbaum. "Understanding autism in the light of sex/gender." (2015): 1-5.</p>
+    <p>Mayes, Susan Dickerson, and Susan L. Calhoun. "Impact of IQ, age, SES, gender, and race on autistic symptoms." Research in Autism Spectrum Disorders 5.2 (2011): 749-757.</p>
+    <p>Mandavilli, Apoorva. "The lost girls." Spectrum News (2015).</p>
+    <p>Rivet, Tessa Taylor, and Johnny L. Matson. "Gender differences in core symptomatology in autism spectrum disorders across the lifespan." Journal of Developmental and Physical Disabilities 23.5 (2011): 399-420.</p>
+  </details>
+</main>
+
+<footer>Sara Milkes Espinosa &amp; Stephanie Lee ∗ Georgia Tech ∗ <a href="index.html">Back to portfolio</a></footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Image viewer"><img src="" alt=""></div>
+<style>
+.lb{position:fixed;inset:0;background:rgba(12,9,9,.93);display:none;align-items:center;justify-content:center;z-index:100;padding:1.5rem;cursor:zoom-out;}
+.lb.open{display:flex;}
+.lb img{max-width:96vw;max-height:93vh;width:auto;height:auto;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.5);}
+figure img,.cap img,.photo-figure img,.duo img,.trio img{cursor:zoom-in;}
+</style>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.querySelectorAll('figure img, .cap img').forEach(function(im){
+    im.setAttribute('tabindex','0'); im.setAttribute('role','button');
+    im.setAttribute('aria-label','Open image full screen: '+(im.alt||'image'));
+    im.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault(); lbi.src=im.currentSrc||im.src; lbi.alt=im.alt; lb.classList.add('open'); document.body.style.overflow='hidden';}
+    });
+  });
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.tagName==='IMG'&&t.closest('figure, .cap')&&!t.closest('.lb')&&!t.closest('a')){
+      lbi.src=t.currentSrc||t.src; lbi.alt=t.alt; lb.classList.add('open'); document.body.style.overflow='hidden';
+    } else if(lb.classList.contains('open')&&(t===lb||t===lbi)){
+      lb.classList.remove('open'); lbi.src=''; document.body.style.overflow='';
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&lb.classList.contains('open')){lb.classList.remove('open');lbi.src='';document.body.style.overflow='';}
+  });
+})();
+</script>
+</body>
+</html>
