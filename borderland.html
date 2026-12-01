@@ -1,151 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Borderland Sensorium ∗ Sara Milkes Espinosa</title>
-<link rel="icon" type="image/png" href="assets/favicon.png">
-
-<meta property="og:title" content="Borderland Sensorium ∗ Sara Milkes Espinosa">
-<meta property="og:description" content="Learning resilience from bees and flowers: AR and multimedia interactive installations.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borderland Sensorium · Sara Milkes Espinosa</title>
+<meta name="description" content="AR and multimedia installations on the co-evolution of bee and flower electromagnetic signaling.">
+<meta property="og:title" content="Borderland Sensorium · Sara Milkes Espinosa">
+<meta property="og:description" content="AR and multimedia installations on the co-evolution of bee and flower electromagnetic signaling.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://smilkes.github.io/assets/avatar.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Borderland Sensorium ∗ Sara Milkes Espinosa">
-<meta name="twitter:description" content="Learning resilience from bees and flowers: AR and multimedia interactive installations.">
-<meta name="description" content="Borderland Sensorium: learning resilience from bees and flowers. AR and multimedia interactive installations by Lauren McCall and Sara Milkes Espinosa.">
-<style>
-  :root{
-    --ink:#2a2626; --ink-soft:#5b5450; --ink-faint:#8d8580;
-    --paper:#ffffff; --rule:#e9e3dd;
-    --accent:#3f7a33; --accent-soft:#e3efe0;
-    --coral:#d63a17; --pink:#d4649c; --violet:#4b2fe0; --mauve:#96705f;
-    --max:880px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink);background:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased;}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);}
-  a:hover,a:focus{border-bottom-color:var(--accent);}
-  h1,h2,.pull{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;}
-  h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;font-weight:750;letter-spacing:-.02em;}
-  h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;margin:2.8rem 0 .9rem;}
-  h3{font-size:1rem;font-weight:700;margin:1.4rem 0 .4rem;color:var(--accent);}
-  p{margin-bottom:1rem;}
-  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);}
-  nav .bar{width:80%;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
-  nav a{border:none;font-size:.85rem;color:var(--ink-soft);}
-  nav .name{font-weight:700;color:var(--ink);}
-  main{max-width:var(--max);margin:0 auto;padding:7rem 1.5rem 4rem;}
-  .kicker{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem;}
-  .lede{font-size:1.12rem;color:var(--ink-soft);margin-top:1.2rem;}
-  .byline{margin-top:1rem;font-size:.88rem;color:var(--ink-faint);}
-  .tag{display:inline-block;font-size:.78rem;padding:.26rem .7rem;border-radius:999px;border:2px dashed;font-weight:600;margin:.15rem .2rem .15rem 0;}
-  .t1{color:var(--coral);border-color:var(--coral);}
-  .t2{color:var(--pink);border-color:var(--pink);}
-  .t3{color:var(--violet);border-color:var(--violet);}
-  .t4{color:var(--accent);border-color:var(--accent);}
-  .pull{border-left:3px dashed var(--accent);padding:.8rem 1.2rem;margin:1.6rem 0;font-size:1.08rem;font-style:italic;color:var(--ink-soft);}
-  figure{margin:1.6rem 0 2.2rem;}
-  figure img{width:100%;border-radius:10px;display:block;border:1px solid var(--rule);}
-  figcaption{font-size:.8rem;color:var(--ink-faint);margin-top:.5rem;font-family:'Iowan Old Style',Palatino,Georgia,serif;}
-  .duo{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
-  .duo img{height:100%;object-fit:cover;}
-  .outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1.4rem 0;}
-  .outcomes div{border:2px dashed;border-radius:14px;padding:.9rem 1rem;font-size:.88rem;color:var(--ink-soft);}
-  .outcomes div:nth-child(1){border-color:var(--coral);} .outcomes div:nth-child(2){border-color:var(--pink);}
-  .outcomes div:nth-child(3){border-color:var(--violet);} .outcomes div:nth-child(4){border-color:var(--accent);}
-  .outcomes strong{display:block;margin-bottom:.3rem;color:var(--ink);}
-  footer{text-align:center;font-size:.78rem;color:var(--ink-faint);padding:1.5rem;border-top:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='7' viewBox='0 0 20 7'%3E%3Cpath d='M0 1 L10 5.5 L20 1' fill='none' stroke='%23d63a17' stroke-width='1.2'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:top center;background-size:20px 7px;padding-top:1.6rem;}
-  @media (max-width:640px){nav .bar{width:100%;} .duo{grid-template-columns:1fr;}}
-</style>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=12">
 </head>
 <body>
-<nav aria-label="Main navigation">
-  <div class="bar">
-    <a class="name" href="index.html">← Sara Milkes Espinosa, PhD</a>
-    <a href="index.html#projects">All projects</a>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sara Milkes Espinosa</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="index.html#work" aria-current="page">Work</a><a href="about.html">About</a><a href="art.html">Art</a><a href="assets/resume.pdf">Résumé</a><a href="#contact">Contact</a></nav>
   </div>
-</nav>
-
-<main>
-  <p class="kicker">AR &amp; multimedia interactive installations ∗ art, technology &amp; ecology ∗ 2022-present</p>
-  <h1>Borderland Sensorium</h1>
-  <p class="lede">Learning resilience from bees and flowers. An evolving collaboration that immerses participants in the co-evolution of bee and flower electromagnetic signaling, through augmented reality, interactive soundscapes, and touch.</p>
-  <p class="byline">Lauren McCall (composer, music educator, music technology) &amp; Sara Milkes Espinosa (digital media researcher, interaction design)</p>
-  <div style="margin-top:1rem;">
-    <span class="tag t1">Interaction design</span><span class="tag t2">AR prototyping</span><span class="tag t3">Sonification</span><span class="tag t4">Prototype evaluation</span>
+</header>
+<main id="main">
+<section class="case-hero"><div class="wrap">
+  <a class="back" href="index.html#work">← All work</a>
+  <div class="grid">
+    <div class="media pad"><img src="assets/borderland/Bee_project-07.jpg" alt="Illustration for the Borderland Sensorium project" width="846" height="886"></div>
+    <div>
+      <p class="eyebrow">AR &amp; multimedia installation · Art, technology &amp; ecology</p>
+      <h1>Borderland Sensorium: learning resilience from <em>bees and flowers</em></h1>
+      <dl class="facts"><dt>Role</dt><dd>Interaction design, experience co-creation, prototype evaluation</dd><dt>With</dt><dd>Lauren McCall (composer, music educator, music technology)</dd><dt>Timeline</dt><dd>2022 – present</dd></dl>
+      <p class="callout">Immersing participants in bee and flower electromagnetic signaling through AR, sound and touch.</p>
+    </div>
   </div>
-
-  <figure>
-    <img src="https://static.wixstatic.com/media/ca28c0_ae38b337f2dc4692bbd7b56e6d5141bc~mv2.png/v1/crop/x_887,y_0,w_5284,h_5534/fill/w_846,h_886,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Bee_project-07.png" alt="Illustration for the Borderland Sensorium project" loading="lazy" style="max-width:440px;margin:0 auto;">
-  </figure>
-
-  <h2>The project</h2>
-  <p>Rooted at the intersection of art, technology, and ecology, Borderland Sensorium invites participants into the delicate dance between bees and flowers: their co-evolution, their electromagnetic interactions, and the challenges they face from human action and climate change. While honeybees get the spotlight, the project champions the unsung heroes of pollination, the native bees, many of which sustain biodiversity without ever benefiting a human crop.</p>
-  <p>My role spans crafting the interaction design, co-creating the participant experience by integrating scientific sources, and evaluating prototypes at each stage.</p>
-
-  <h2>Iteration one: Symbiotic Sensoria</h2>
-  <h3>Augmented reality</h3>
-  <p>An AR experience that lets users perceive the world as a bee might. Bee Vision shifts the color spectrum to reveal ultraviolet patterns on flowers, invisible to human eyes, that guide bees to nectar. Users approach digital flowers and receive feedback based on each flower's electromagnetic profile, learning over time which flowers are beneficial, just as bees do. Scenarios of distorted signals show what pesticides and other human actions do to that conversation.</p>
-
-  <h2>Iteration two: Borderland Sensorium</h2>
-  <h3>Sound and touch</h3>
-  <p>This iteration goes deeper into the co-evolution of bee and flower electric signals, using sound as the medium. Participants explore an interactive flower-shaped sensory mat where each touchpoint corresponds to different electric signals; the resulting soundscapes blend natural bee sounds, sonification of bee data, and musical composition, evolving with each interaction.</p>
-  <figure class="duo">
-    <img src="https://static.wixstatic.com/media/ca28c0_42098758fa354f4ca14fa315ba343b52~mv2.png/v1/crop/x_67,y_0,w_1191,h_959/fill/w_966,h_778,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/4.png" alt="Prototype of the interactive flower-shaped sensory mat" loading="lazy">
-    <img src="https://static.wixstatic.com/media/ca28c0_30e0f341d530422984c2909004aea6ce~mv2.jpeg/v1/fill/w_958,h_718,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/5.jpeg" alt="Testing the multimedia installation" loading="lazy">
-  </figure>
-  <figure class="duo">
-    <img src="https://static.wixstatic.com/media/ca28c0_e466e9836bf94e218df7f4b3dbe36a15~mv2.png/v1/fill/w_974,h_732,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/1.png" alt="Arrangement of the sensory installation" loading="lazy">
-    <img src="https://static.wixstatic.com/media/ca28c0_8e76019b9d634186acbda0a98f1ead5a~mv2.png/v1/fill/w_882,h_660,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/2.png" alt="Detail of the interactive elements" loading="lazy">
-  </figure>
-  <p class="pull">Our goal was to strike a balance between grokable interactivity and reflection on the scientific complexities.</p>
-
-  <h2>What participants learn</h2>
-  <div class="outcomes">
-    <div><strong>Electromagnetism in nature</strong>Flowers emit weak electromagnetic signals; positively charged bees sense them, and the attraction aids pollination.</div>
-    <div><strong>Learning behaviors</strong>Bees learn from the electromagnetic profiles of flowers, discerning over time which are more likely to offer nectar.</div>
-    <div><strong>Co-evolved signals</strong>Over millions of years, bees and flowers refined their electric signals for mutual benefit.</div>
-    <div><strong>Native bees</strong>Beyond the honeybee: native species maintain biodiversity and ecosystem health, often invisibly.</div>
-  </div>
-
-  <h2>Reflections and future directions</h2>
-  <p>The project's central tension is balancing scientific accuracy with artistic expression, and making sure the technology serves the narrative rather than the other way around. Each iteration has refined that balance through collaboration and participant feedback. As an ongoing collaboration, future iterations will keep exploring new mediums, technologies, and scientific insights.</p>
+</div></section>
+<section class="wrap"><div class="rows"><div class="row reveal"><p class="eyebrow">The project</p><div class="body prose"><p>Rooted at the intersection of art, technology, and ecology, Borderland Sensorium invites participants into the delicate dance between bees and flowers: their co-evolution, their electromagnetic interactions, and the challenges they face from human action and climate change. While honeybees get the spotlight, the project champions the unsung heroes of pollination, the native bees, many of which sustain biodiversity without ever benefiting a human crop.</p><p>My role spans crafting the interaction design, co-creating the participant experience by integrating scientific sources, and evaluating prototypes at each stage.</p></div></div><div class="row reveal"><p class="eyebrow">Iteration one</p><div class="body prose"><h3>Symbiotic Sensoria: augmented reality</h3><p>An AR experience that lets users perceive the world as a bee might. Bee Vision shifts the color spectrum to reveal ultraviolet patterns on flowers, invisible to human eyes, that guide bees to nectar. Users approach digital flowers and receive feedback based on each flower’s electromagnetic profile, learning over time which flowers are beneficial, just as bees do. Scenarios of distorted signals show what pesticides and other human actions do to that conversation.</p></div></div><div class="row reveal"><p class="eyebrow">Iteration two</p><div class="body prose"><h3>Borderland Sensorium: sound and touch</h3><p>This iteration goes deeper into the co-evolution of bee and flower electric signals, using sound as the medium. Participants explore an interactive flower-shaped sensory mat where each touchpoint corresponds to different electric signals; the resulting soundscapes blend natural bee sounds, sonification of bee data, and musical composition, evolving with each interaction.</p><figure class="fig"><div class="fig-row"><img src="assets/borderland/4.jpg" alt="Prototype of the interactive flower-shaped sensory mat" width="966" height="778" loading="lazy" decoding="async"><img src="assets/borderland/5.jpg" alt="Testing the multimedia installation" width="958" height="718" loading="lazy" decoding="async"><img src="assets/borderland/1.jpg" alt="Arrangement of the sensory installation" width="974" height="732" loading="lazy" decoding="async"><img src="assets/borderland/2.jpg" alt="Detail of the interactive elements" width="882" height="660" loading="lazy" decoding="async"></div><figcaption>Our goal was to strike a balance between grokable interactivity and reflection on the scientific complexities.</figcaption></figure></div></div><div class="row reveal"><p class="eyebrow">What participants learn</p><div class="body prose"><ul><li><strong>Electromagnetism in nature.</strong> Flowers emit weak electromagnetic signals; positively charged bees sense them, and the attraction aids pollination.</li><li><strong>Learning behaviors.</strong> Bees learn from the electromagnetic profiles of flowers, discerning over time which are more likely to offer nectar.</li><li><strong>Co-evolved signals.</strong> Over millions of years, bees and flowers refined their electric signals for mutual benefit.</li><li><strong>Native bees.</strong> Beyond the honeybee: native species maintain biodiversity and ecosystem health, often invisibly.</li></ul></div></div><div class="row reveal"><p class="eyebrow">Reflection</p><div class="body prose"><p>The project’s central tension is balancing scientific accuracy with artistic expression, and making sure the technology serves the narrative rather than the other way around. Each iteration has refined that balance through collaboration and participant feedback. As an ongoing collaboration, future iterations will keep exploring new mediums, technologies, and scientific insights.</p></div></div></div></section>
+<div class="wrap"><nav class="next" aria-label="More case studies">
+  <a href="autism.html"><span class="eyebrow">← Previous · Autism data visualization</span><p class="title">Autism: It’s not just for boys</p></a>
+  <a href="meta.html"><span class="eyebrow">Next · Meta →</span><p class="title">Untangling who used human-in-the-loop AI tooling</p></a>
+</nav></div>
 </main>
-
-<footer>Lauren McCall &amp; Sara Milkes Espinosa ∗ <a href="index.html">Back to portfolio</a></footer>
-
-<div class="lb" id="lb" role="dialog" aria-label="Image viewer"><img src="" alt=""></div>
-<style>
-.lb{position:fixed;inset:0;background:rgba(12,9,9,.93);display:none;align-items:center;justify-content:center;z-index:100;padding:1.5rem;cursor:zoom-out;}
-.lb.open{display:flex;}
-.lb img{max-width:96vw;max-height:93vh;width:auto;height:auto;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.5);}
-figure img,.cap img,.photo-figure img,.duo img,.trio img{cursor:zoom-in;}
-</style>
-<script>
-(function(){
-  var lb=document.getElementById('lb'),lbi=lb.querySelector('img');
-  document.querySelectorAll('figure img, .cap img').forEach(function(im){
-    im.setAttribute('tabindex','0'); im.setAttribute('role','button');
-    im.setAttribute('aria-label','Open image full screen: '+(im.alt||'image'));
-    im.addEventListener('keydown',function(e){
-      if(e.key==='Enter'||e.key===' '){e.preventDefault(); lbi.src=im.currentSrc||im.src; lbi.alt=im.alt; lb.classList.add('open'); document.body.style.overflow='hidden';}
-    });
-  });
-  document.addEventListener('click',function(e){
-    var t=e.target;
-    if(t.tagName==='IMG'&&t.closest('figure, .cap')&&!t.closest('.lb')&&!t.closest('a')){
-      lbi.src=t.currentSrc||t.src; lbi.alt=t.alt; lb.classList.add('open'); document.body.style.overflow='hidden';
-    } else if(lb.classList.contains('open')&&(t===lb||t===lbi)){
-      lb.classList.remove('open'); lbi.src=''; document.body.style.overflow='';
-    }
-  });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&lb.classList.contains('open')){lb.classList.remove('open');lbi.src='';document.body.style.overflow='';}
-  });
-})();
-</script>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2 class="h2">Let’s talk <em>research.</em></h2>
+    <p class="lead">Based in Atlanta, GA. Open to relocation and remote. I work in English, Spanish and French.</p>
+    <div class="btns">
+      <a class="btn dark" href="mailto:milkes.sara@gmail.com">Email me <span class="arrow">→</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/sara-milkes/">LinkedIn <span class="arrow">↗</span></a>
+      <a class="btn" href="https://scholar.google.com/citations?user=Q3S-cNwAAAAJ&hl=en">Google Scholar <span class="arrow">↗</span></a>
+      <a class="btn" href="assets/resume.pdf">Résumé <span class="arrow">↗</span></a>
+    </div>
+    <div class="foot">
+      <span>© 2026 Sara Milkes Espinosa</span>
+      <span>Case-study visuals are redrawn and sanitized; no proprietary material is shown.</span>
+    </div>
+  </div>
+</section>
+<script src="assets/site.js?v=9"></script>
 </body>
 </html>
