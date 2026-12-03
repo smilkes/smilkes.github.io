@@ -25,11 +25,17 @@
   // Videos load only when clicked (no third-party requests on page load).
   document.querySelectorAll('button.video').forEach(function (b) {
     b.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = b.dataset.src;
+      var f;
+      if (b.dataset.kind === 'file') {
+        f = document.createElement('video');
+        f.src = b.dataset.src; f.controls = true; f.autoplay = true; f.playsInline = true;
+      } else {
+        f = document.createElement('iframe');
+        f.src = b.dataset.src;
+        f.allow = b.dataset.allow || 'autoplay; fullscreen; picture-in-picture';
+        f.allowFullscreen = true;
+      }
       f.title = b.dataset.title || 'Video';
-      f.allow = 'autoplay; fullscreen; picture-in-picture';
-      f.allowFullscreen = true;
       var wrap = document.createElement('div');
       wrap.className = 'video';
       wrap.appendChild(f);
@@ -200,5 +206,45 @@
     input.addEventListener('input', draw);
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(wrap); else window.addEventListener('resize', resize);
     resize();
+  });
+})();
+
+// Art & Tech page: day shows the builds, night shows the art.
+(function () {
+  var switches = document.querySelectorAll('.daynight');
+  if (!switches.length) return;
+  var root = document.documentElement;
+  var NIGHT = ['night', 'scavenging-selves', 'broken-algorithm', 'techne-vanitas', 'portrait-for-mark', 'birds-dont-have-lips', 'drawing', 'sculpture-painting'];
+  function set(night, jump) {
+    root.classList.toggle('night', night);
+    switches.forEach(function (b) {
+      b.setAttribute('aria-checked', night ? 'true' : 'false');
+      b.setAttribute('aria-label', night ? 'Day mode: show the builds' : 'Night mode: show the art');
+    });
+    try { sessionStorage.setItem('artMode', night ? 'night' : 'day'); } catch (e) {}
+    if (night) document.querySelectorAll('.mode-day audio').forEach(function (a) { a.pause(); });
+    if (jump) {
+      history.replaceState(null, '', night ? '#night' : location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }
+  switches.forEach(function (b) {
+    b.addEventListener('click', function () { set(!root.classList.contains('night'), true); });
+  });
+  document.querySelectorAll('[data-to-night]').forEach(function (b) {
+    b.addEventListener('click', function () { set(true, true); });
+  });
+  window.addEventListener('hashchange', function () {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    set(NIGHT.indexOf(id) > -1, false);
+    var el = document.getElementById(id);
+    if (el && id !== 'night') el.scrollIntoView();
+  });
+  set(root.classList.contains('night'), false);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('dn-ready'); }); });
+  window.addEventListener('load', function () {
+    var id = location.hash.slice(1), el = id && id !== 'night' && document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'instant' });
   });
 })();
