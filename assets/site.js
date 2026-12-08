@@ -149,9 +149,10 @@
   function smooth(f) { return f * f * (3 - 2 * f); }
   // Thumb shapes, blended in sequence: circle, drop, triangle, square, star, flower, burst.
   var K = [0, 1, 3, 4, 5, 7, 11], AMP = [0, 0.42, 0.34, 0.2, 0.55, 0.4, 0.32], SQ = [0, 0, 0, 0.12, 0, 0, 0];
-  function thumbPath(cx, cy, t) {
+  function thumbPath(cx, cy, t, scale) {
+    scale = scale || 1;
     var seg = t * (K.length - 1), i = Math.min(K.length - 2, Math.floor(seg)), f = smooth(seg - i);
-    var rot = t * Math.PI * 3, R = 13 + 4 * t + 2.5 * Math.sin(t * Math.PI * 3), stretch = 1 + 0.16 * Math.sin(t * Math.PI * 5), d = '';
+    var rot = t * Math.PI * 3, R = (13 + 4 * t + 2.5 * Math.sin(t * Math.PI * 3)) * scale, stretch = 1 + 0.16 * Math.sin(t * Math.PI * 5), d = '';
     for (var j = 0; j <= 96; j++) {
       var th = j / 96 * Math.PI * 2;
       var ra = 1 + AMP[i] * Math.cos(K[i] * (th + rot)) + SQ[i] * Math.cos(8 * (th + rot));
@@ -165,7 +166,8 @@
     var wrap = document.createElement('span');
     wrap.className = 'art-range';
     input.parentNode.insertBefore(wrap, input);
-    var H = 56, cy = H / 2, PAD = 20, id = 'ar' + idx;
+    var COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    var H = COARSE ? 72 : 56, cy = H / 2, PAD = COARSE ? 26 : 20, id = 'ar' + idx, BIG = COARSE ? 1.35 : 1, dragging = false;
     var svg = el('svg', { height: H, 'aria-hidden': 'true', focusable: 'false' });
     var defs = el('defs', {}), grad = el('linearGradient', { id: id + 'g', x1: '0', x2: '1', y1: '0', y2: '0', gradientUnits: 'userSpaceOnUse' });
     var stops = []; for (var q = 0; q < 4; q++) { var st = el('stop', {}); stops.push(st); grad.appendChild(st); }
@@ -199,11 +201,29 @@
       crect.setAttribute('width', x);
       grad.setAttribute('x1', PAD); grad.setAttribute('x2', Math.max(PAD + 1, x));
       [mix(0), mix(t * 0.4), mix(t * 0.75), c].forEach(function (col, k) { stops[k].setAttribute('offset', k / 3); stops[k].setAttribute('stop-color', col); });
-      thumb.setAttribute('d', thumbPath(x, cy, t));
+      thumb.setAttribute('d', thumbPath(x, cy, t, BIG * (dragging ? 1.15 : 1)));
       thumb.setAttribute('fill', c.replace(/\d+/g, function (v) { return Math.round(v * 0.86); }));
     }
     function resize() { W = wrap.clientWidth; svg.setAttribute('width', W); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); draw(); }
     input.addEventListener('input', draw);
+    function setFromX(clientX) {
+      var r = wrap.getBoundingClientRect(), t = (clientX - r.left - PAD) / (r.width - 2 * PAD);
+      t = Math.max(0, Math.min(1, t));
+      var min = +input.min, max = +input.max, step = +input.step || 0.01;
+      var v = Math.round((min + t * (max - min)) / step) * step;
+      input.value = v.toFixed(2);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    wrap.addEventListener('pointerdown', function (e) {
+      dragging = true; wrap.classList.add('dragging');
+      if (wrap.setPointerCapture) wrap.setPointerCapture(e.pointerId);
+      setFromX(e.clientX); e.preventDefault();
+    });
+    wrap.addEventListener('pointermove', function (e) { if (dragging) setFromX(e.clientX); });
+    function end() { if (!dragging) return; dragging = false; wrap.classList.remove('dragging'); draw(); }
+    wrap.addEventListener('pointerup', end);
+    wrap.addEventListener('pointercancel', end);
+    wrap.addEventListener('lostpointercapture', end);
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(wrap); else window.addEventListener('resize', resize);
     resize();
   });
@@ -247,4 +267,45 @@
     var id = location.hash.slice(1), el = id && id !== 'night' && document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'instant' });
   });
+})();
+
+// AI-disclosure ghost: opens the disclosure dialog.
+(function () {
+  var g = document.querySelector('.ghost'), d = document.getElementById('ai-disclosure');
+  if (!g || !d) return;
+  g.addEventListener('click', function () { d.showModal(); g.setAttribute('aria-expanded', 'true'); });
+  d.addEventListener('close', function () { g.setAttribute('aria-expanded', 'false'); g.focus({ preventScroll: true }); });
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.classList.contains('x')) d.close(); });
+  try {
+    if (!sessionStorage.getItem('ghostSaid')) {
+      g.classList.add('say'); setTimeout(function () { g.classList.remove('say'); }, 4200);
+      sessionStorage.setItem('ghostSaid', '1');
+    }
+  } catch (e) {}
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var svg = g.querySelector('svg'); if (svg && svg.pauseAnimations) svg.pauseAnimations();
+  }
+})();
+
+// The menu line takes the color of the area you're reading.
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header || !document.elementFromPoint) return;
+  var AREAS = 'a.card, .case-hero, .contact, .section, .hero';
+  var current = '', ticking = false;
+  function update() {
+    ticking = false;
+    var y = header.getBoundingClientRect().bottom + 40;
+    var el = document.elementFromPoint(window.innerWidth / 2, y);
+    var area = el && el.closest ? el.closest(AREAS) : null;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) area = document.querySelector('.contact') || area;
+    var sec = area ? getComputedStyle(area).getPropertyValue('--sec').trim() : '';
+    if (sec && sec !== current) { current = sec; header.style.borderBottomColor = sec; }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  window.addEventListener('load', update);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.daynight')) setTimeout(update, 60); });
+  update();
 })();
