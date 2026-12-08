@@ -285,15 +285,16 @@
     g.classList.remove('unpoof'); g.classList.add('poof');
     once(d, function () { d.classList.remove('fog-in'); });
   });
+  var viaKey = false;
   function fogClose() {
     if (!d.open || closing) return; closing = true;
     d.classList.remove('fog-in'); void d.offsetWidth; d.classList.add('fog-out');
     g.classList.remove('poof'); g.classList.add('unpoof');
     once(d, function () { d.classList.remove('fog-out'); closing = false; d.close(); });
   }
-  d.addEventListener('cancel', function (e) { e.preventDefault(); fogClose(); });
-  d.addEventListener('close', function () { g.classList.remove('poof'); g.setAttribute('aria-expanded', 'false'); g.focus({ preventScroll: true }); });
-  d.addEventListener('click', function (e) { if (e.target === d || e.target.classList.contains('x')) fogClose(); });
+  d.addEventListener('cancel', function (e) { e.preventDefault(); viaKey = true; fogClose(); });
+  d.addEventListener('close', function () { g.classList.remove('poof'); g.setAttribute('aria-expanded', 'false'); g.focus({ preventScroll: true, focusVisible: viaKey }); if (!viaKey) g.blur(); viaKey = false; });
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.classList.contains('x')) { viaKey = e.detail === 0; fogClose(); } });
   g.addEventListener('animationend', function (e) { if (e.animationName === 'ghost-unpoof') g.classList.remove('unpoof'); });
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var svg = g.querySelector('svg'); if (svg && svg.pauseAnimations) svg.pauseAnimations();
@@ -321,4 +322,15 @@
   window.addEventListener('load', update);
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.daynight')) setTimeout(update, 60); });
   update();
+})();
+
+// Accessibility: pause control for the looping eye animation; respect reduced motion.
+(function () {
+  var b = document.querySelector('.sp-anim'), v = document.querySelector('.sync-player video');
+  if (!b || !v) return;
+  function sync() { var p = v.paused; b.textContent = p ? 'Play animation' : 'Pause animation'; }
+  b.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
+  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  sync();
 })();

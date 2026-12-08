@@ -378,7 +378,7 @@ iframe.audio-frame{display:block;width:min(100%,520px);height:166px;border:0;mar
 .sp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:13.5px;color:var(--muted)}
 .sp-status{flex:1 1 100%}
 .sync-player.locked .sp-status{color:var(--ink)}
-.sp-resync{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;cursor:pointer}
+.sp-resync,.sp-anim{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;cursor:pointer}
 .sp-foot label{display:inline-flex;align-items:center;gap:6px}
 .art-range{position:relative;display:block;height:56px}
 .art-range svg{position:absolute;inset:0;display:block;overflow:visible}
@@ -540,7 +540,7 @@ dialog.disclosure .x{position:absolute;top:12px;right:12px;width:38px;height:38p
 .pg-ska,a[href="ska.html"]{--sec:#10618a;--sec-ink:#10618a}
 .pg-millipore,a[href="millipore.html"]{--sec:#3f7a33;--sec-ink:#3f7a33}
 .pg-about,a[href="about.html"]{--sec:#ff6a48;--sec-ink:#c8401f}
-.pg-xylocode,.pg-autism,.pg-borderland,a[href="xylocode.html"],a[href="autism.html"],a[href="borderland.html"]{--sec:#96705f;--sec-ink:#7d5c4d}
+.pg-xylocode,.pg-autism,.pg-borderland,a[href="xylocode.html"],a[href="autism.html"],a[href="borderland.html"]{--sec:#8c6857;--sec-ink:#7d5c4d}
 .pg-made{--sec:#4b2fe0;--sec-ink:#4b2fe0}
 #projects{--sec:#4b2fe0;--sec-ink:#4b2fe0}
 #art-preview{--sec:#3f7a33;--sec-ink:#3f7a33}
@@ -716,3 +716,18 @@ dialog.disclosure.fog-out::backdrop{animation:fog-bd .45s ease reverse both}
 @keyframes ghost-poof{to{opacity:0;transform:scale(1.5);filter:blur(8px)}}
 @keyframes ghost-unpoof{from{opacity:0;transform:scale(1.5);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){dialog.disclosure.fog-in,dialog.disclosure.fog-out,.ghost.poof,.ghost.unpoof,dialog.disclosure.fog-in::backdrop,dialog.disclosure.fog-out::backdrop{animation-duration:.01s}}
+
+/* ghost focus: soft glow, not the red ring */
+.ghost:focus-visible{outline:none}
+.ghost:focus-visible svg{filter:drop-shadow(0 0 5px #c9b4f2) drop-shadow(0 0 1.5px #283a8c)}
+.ghost:focus:not(:focus-visible){outline:none}
+
+/* ---------- accessibility pass ---------- */
+.row > h2.eyebrow{margin:0}
+.brand{padding-block:3px}
+a.back,a.more{display:inline-block;padding-block:4px}
+.sp-resync{min-height:32px}
+.sp-foot input[type=checkbox]{width:18px;height:18px}
+.sp-anim{min-height:32px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.more .arrow{color:var(--sec-ink)}
