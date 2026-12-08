@@ -273,15 +273,28 @@
 (function () {
   var g = document.querySelector('.ghost'), d = document.getElementById('ai-disclosure');
   if (!g || !d) return;
-  g.addEventListener('click', function () { d.showModal(); g.setAttribute('aria-expanded', 'true'); });
-  d.addEventListener('close', function () { g.setAttribute('aria-expanded', 'false'); g.focus({ preventScroll: true }); });
-  d.addEventListener('click', function (e) { if (e.target === d || e.target.classList.contains('x')) d.close(); });
-  try {
-    if (!sessionStorage.getItem('ghostSaid')) {
-      g.classList.add('say'); setTimeout(function () { g.classList.remove('say'); }, 4200);
-      sessionStorage.setItem('ghostSaid', '1');
-    }
-  } catch (e) {}
+  var closing = false;
+  function once(el, fn) { var done = false; function h() { if (done) return; done = true; el.removeEventListener('animationend', h); fn(); } el.addEventListener('animationend', h); setTimeout(h, 900); }
+  g.addEventListener('click', function () {
+    if (d.open) return;
+    d.classList.remove('fog-out', 'fog-in');
+    d.showModal(); g.setAttribute('aria-expanded', 'true');
+    var gr = g.getBoundingClientRect(), dr = d.getBoundingClientRect();
+    d.style.transformOrigin = (gr.left + gr.width / 2 - dr.left) + 'px ' + (gr.top + gr.height * .35 - dr.top) + 'px';
+    void d.offsetWidth; d.classList.add('fog-in');
+    g.classList.remove('unpoof'); g.classList.add('poof');
+    once(d, function () { d.classList.remove('fog-in'); });
+  });
+  function fogClose() {
+    if (!d.open || closing) return; closing = true;
+    d.classList.remove('fog-in'); void d.offsetWidth; d.classList.add('fog-out');
+    g.classList.remove('poof'); g.classList.add('unpoof');
+    once(d, function () { d.classList.remove('fog-out'); closing = false; d.close(); });
+  }
+  d.addEventListener('cancel', function (e) { e.preventDefault(); fogClose(); });
+  d.addEventListener('close', function () { g.classList.remove('poof'); g.setAttribute('aria-expanded', 'false'); g.focus({ preventScroll: true }); });
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.classList.contains('x')) fogClose(); });
+  g.addEventListener('animationend', function (e) { if (e.animationName === 'ghost-unpoof') g.classList.remove('unpoof'); });
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var svg = g.querySelector('svg'); if (svg && svg.pauseAnimations) svg.pauseAnimations();
   }

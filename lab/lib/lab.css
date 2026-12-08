@@ -1,0 +1,65 @@
+/* Sketchbook lab: shared frame for reworked p5 sketches. Brand v2 tokens, copied from assets/site.css. */
+:root{
+  --bg:#ffffff; --card:#f5f2ef; --ink:#2a2626; --body:#3d3836; --muted:#6b6460; --rule:#e9e3dd;
+  --accent:#d63a17; --accent-ink:#b52f12;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Spectral",Georgia,serif;
+  --sans:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--card);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+canvas{display:block;touch-action:none}
+main{position:fixed;inset:0}
+
+/* start card: explains the sketch and asks before any camera or microphone */
+.lab-gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:14px;overflow:auto;
+  background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:opacity .35s ease}
+.lab-gate.dark{background:rgb(14 18 38/.45)}
+.lab-gate.out{opacity:0;pointer-events:none}
+.lab-card{width:min(440px,100%);background:var(--bg);border-radius:14px;padding:clamp(16px,4vw,26px);box-shadow:0 1px 2px rgb(42 38 38/.05),0 14px 36px -12px rgb(42 38 38/.22)}
+.lab-uses{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.lab-uses li{font:600 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:999px;padding:5px 8px}
+.lab-card h1{font:500 clamp(1.45rem,4.6vw,2rem)/1.05 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+.lab-card p{font-size:14.5px;line-height:1.5;color:var(--body);margin:0 0 14px}
+.lab-btns{display:flex;flex-wrap:wrap;gap:8px}
+.lab-btn{font:500 14px/1 var(--sans);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.lab-btn:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
+.lab-btn.primary{background:var(--ink);color:var(--bg)}
+.lab-btn.primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.lab-btn:focus-visible,.lab-bar button:focus-visible,.lab-bar a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lab-btn[disabled]{opacity:.55;cursor:progress}
+.lab-note{font-size:12.5px!important;color:var(--muted)!important;margin:12px 0 0!important}
+.lab-msg{font-size:13.5px!important;color:var(--accent-ink)!important;margin:10px 0 0!important}
+.lab-msg:empty{display:none}
+
+/* small controls in the corner while a sketch runs */
+.lab-bar{position:fixed;right:10px;bottom:10px;z-index:6;display:flex;gap:6px}
+.lab-bar[hidden]{display:none}
+.lab-bar button,.lab-bar a{font:500 12.5px/1 var(--sans);min-height:34px;padding:0 12px;border-radius:999px;border:0;background:rgb(255 255 255/.86);color:var(--ink);box-shadow:0 1px 2px rgb(42 38 38/.12);cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.lab-bar button:hover,.lab-bar a:hover{color:var(--accent-ink)}
+.lab-status{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:6;font:500 12.5px/1.3 var(--sans);color:var(--ink);background:rgb(255 255 255/.86);border-radius:999px;padding:8px 14px;box-shadow:0 1px 2px rgb(42 38 38/.12);white-space:nowrap;transition:opacity .3s;pointer-events:none}
+.lab-status:empty{opacity:0}
+.lab-back{position:fixed;left:12px;top:12px;z-index:11;font:500 13px var(--sans);color:var(--ink);text-decoration:none;background:rgb(255 255 255/.86);border-radius:999px;padding:8px 13px;box-shadow:0 1px 2px rgb(42 38 38/.12)}
+.lab-back:hover{color:var(--accent-ink)}
+
+/* the iframe on the art page can be short on phones: keep the card compact */
+@media (max-height:420px){
+  .lab-gate{padding:8px}
+  .lab-card{padding:12px 14px}
+  .lab-card h1{font-size:1.25rem;margin-bottom:4px}
+  .lab-card p:not(.lab-note):not(.lab-msg){font-size:13px;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .lab-uses{display:none}
+  .lab-note{margin-top:8px!important;font-size:11.5px!important;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .lab-btn{min-height:38px;padding:0 13px;font-size:13px}
+}
+@media (max-height:300px){.lab-card p:not(.lab-note):not(.lab-msg){display:none}}
+
+/* sketch-specific choices (e.g. sound source), bottom left */
+.lab-bar.lab-hud{right:auto;left:10px;flex-wrap:wrap;max-width:calc(100% - 190px)}
+.lab-hud button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lab-hud button[aria-pressed="true"]:hover{color:#fff;background:var(--accent-ink)}
+@media (max-width:560px){.lab-bar.lab-hud{bottom:52px;max-width:calc(100% - 20px)}}
+@media (max-height:420px){
+  .lab-bar{right:6px;bottom:6px;gap:4px}
+  .lab-bar button,.lab-bar a{min-height:28px;padding:0 9px;font-size:11.5px}
+  .lab-bar.lab-hud{left:6px;right:auto;bottom:auto;top:6px;max-width:calc(100% - 12px)}
+}
