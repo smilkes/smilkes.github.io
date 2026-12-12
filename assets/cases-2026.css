@@ -1,0 +1,60 @@
+/* CU Boulder OIT case studies (2026). Extends site.css; loaded only on those pages. */
+.cs-body{max-width:50em}
+.cs-body > * + *{margin-top:1em}
+.cs-body h3{font:600 19px/1.35 var(--sans);color:var(--ink);margin-top:1.8em}
+.cs-body ol{padding-left:1.3em;margin:0}
+.cs-body ol li+li{margin-top:.5em}
+.cs-body .fig{margin-top:30px}
+.cs-body .fig .frame img{max-height:none;width:100%}
+.fig figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted);max-width:46em}
+.cs-body .build-links{margin-top:18px}
+.cs-table{overflow-x:auto;margin-top:22px}
+.cs-table table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+.cs-table th{font:600 13px/1.4 var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:0 14px 10px 0;border-bottom:1px solid var(--rule)}
+.cs-table td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--body)}
+.cs-table td:first-child{color:var(--ink);font-weight:500}
+.cs-body details{margin-top:36px;border-top:1px solid var(--rule);padding-top:18px}
+.cs-body summary{cursor:pointer;font:500 15px var(--sans);color:var(--ink)}
+.cs-body details img{margin-top:16px;border-radius:10px;background:#fff}
+.pg-cu .case-hero .media img{border-radius:10px;background:#fff}
+.cs-body ul{margin-top:.8em}
+/* v2: wireframes, flows and bars in HTML */
+.cs-body figure{margin-top:30px}
+.cs-body .fig.wire .frame{background:#fff;border:1px solid var(--rule);padding:clamp(10px,2vw,22px)}
+.pg-cu .case-hero .media.wire-hero{background:#fff;border:1px solid var(--rule);aspect-ratio:auto;padding:clamp(12px,2vw,24px)}
+.pg-cu .case-hero .media.wire-hero img{width:100%;height:auto;object-fit:contain}
+.cs-body .stats{margin-top:30px}
+.cs-body .stat b{font-size:clamp(2rem,3.4vw,2.8rem)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px;counter-reset:f}
+.flow li{position:relative;padding:16px 16px 18px;border-top:2px solid var(--ink);background:var(--card);border-radius:0 0 10px 10px;display:grid;gap:6px;align-content:start}
+.flow li b{font:600 16px/1.3 var(--sans);color:var(--ink)}
+.flow li span{font-size:14.5px;line-height:1.45;color:var(--body)}
+.flow li.hi{border-top-color:var(--accent)}
+.flow li.hi b{color:var(--accent-ink)}
+@media (max-width:620px){.flow{grid-template-columns:1fr}}
+.bars{display:grid;gap:18px;border-top:1px solid var(--rule);padding-top:18px}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline}
+.bar-row .bl{font:600 16px var(--sans);color:var(--ink)}
+.bar-row .bv{font:600 22px/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.bar-row .bt{grid-column:1/-1;height:14px;border-radius:7px;background:var(--card)}
+.bar-row .bt i{display:block;height:100%;min-width:14px;border-radius:7px;background:var(--ink)}
+.bar-row.hi .bv{color:var(--accent-ink)}
+.bar-row.hi .bt i{background:var(--accent)}
+/* v3: research ops page */
+.tool-meta{margin-top:28px;border-top:1px solid var(--rule)}
+.tool-meta div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.tool-meta dt{font:500 11.5px/1.6 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.tool-meta dd{margin:0;font-size:15.5px;line-height:1.6;color:var(--body)}
+.cs-table.toolkit a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--accent)}
+.pg-cu section[id]{scroll-margin-top:84px}
+@media (max-width:620px){
+ .tool-meta div{grid-template-columns:1fr;gap:2px}
+ .cs-table table,.cs-table tbody,.cs-table tr,.cs-table td{display:block}
+ .cs-table thead{display:none}
+ .cs-table tr{padding:10px 0;border-bottom:1px solid var(--rule)}
+ .cs-table td{border:0;padding:2px 0}
+}
+/* v5: the toolkit service blueprint scrolls sideways on narrow screens so its text stays readable */
+.cs-body .fig.wire.bp{width:min(1100px,calc(100vw - 2 * var(--gut)));max-width:none}
+.fig.wire.bp .frame{overflow-x:auto}
+.fig.wire.bp .frame img{min-width:760px}
