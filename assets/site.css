@@ -731,3 +731,34 @@ a.back,a.more{display:inline-block;padding-block:4px}
 .sp-anim{min-height:32px}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .more .arrow{color:var(--sec-ink)}
+
+/* ghost v3: a translucent glitchy blob, wide-set eyes, no mouth */
+.ghost{width:96px;height:72px;transform-origin:50% 100%;animation:blob-bob 6.5s ease-in-out infinite}
+.ghost-say{right:72px;bottom:58px}
+.ghost .gh-body{fill-opacity:.48}
+.ghost:hover .gh-body,.ghost:focus-visible .gh-body{fill-opacity:.7}
+.gg .gg-body{fill-opacity:.5}
+@keyframes blob-bob{0%,100%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-5px) scale(.96,1.05)}55%{transform:translateY(-2px) scale(1.03,.97)}80%{transform:translateY(-6px) scale(.98,1.03)}}
+@media (max-width:620px){.ghost{width:76px;height:57px}.ghost-say{right:56px;bottom:46px}}
+@media (prefers-reduced-motion:reduce){.ghost{animation:none}}
+/* glitch slices are <use> copies: give them the body's fill by inheritance, or they flash black */
+.ghost .gh-sl{fill:url(#gh-iri);fill-opacity:.48;stroke:#283a8c;stroke-opacity:.72;stroke-width:1.9;stroke-linejoin:round}
+.gg .gg-sl{fill:url(#gg-iri);fill-opacity:.5;stroke:var(--g-ink);stroke-opacity:.75;stroke-width:1.9;stroke-linejoin:round}
+html.night .ghost .gh-sl{stroke:#c9b4f2}
+/* ghost v4: a floating iridescent splat with wiggling edges (overrides v3) */
+.ghost{width:92px;height:76px;transform-origin:50% 55%;animation:splat-float 5.5s ease-in-out infinite}
+.ghost-say{right:70px;bottom:62px}
+@keyframes splat-float{0%,100%{transform:translate(0,0) rotate(-3deg)}25%{transform:translate(-2px,-7px) rotate(1deg)}50%{transform:translate(1px,-11px) rotate(4deg)}75%{transform:translate(2px,-5px) rotate(-1deg)}}
+@media (max-width:620px){.ghost{width:74px;height:61px}.ghost-say{right:56px;bottom:50px}}
+@media (prefers-reduced-motion:reduce){.ghost{animation:none}}
+.ghost .gh-drop,.gg .gg-drop{fill-opacity:.8;stroke-width:1.1}
+/* ghost v5: Sara's tuned splat (portfolio_src/splat_settings.json), overrides v4 */
+.ghost{width:105px;height:85px;transform-origin:50% 55%;animation:splat-float 10.2s ease-in-out infinite}
+.ghost-say{right:80px;bottom:70px}
+.ghost .gh-body,.ghost .gh-sl{fill-opacity:.62}
+.gg .gg-body,.gg .gg-sl{fill-opacity:.62}
+.ghost .gh-drop,.gg .gg-drop{fill-opacity:.94;stroke-width:1.1}
+.ghost:hover .gh-body,.ghost:focus-visible .gh-body{fill-opacity:.8}
+@keyframes splat-float{0%,100%{transform:translate(0,0) rotate(-10.1deg)}25%{transform:translate(-2px,-12.6px) rotate(3.4deg)}50%{transform:translate(1px,-21px) rotate(13.5deg)}75%{transform:translate(2px,-9.5px) rotate(-3.4deg)}}
+@media (max-width:620px){.ghost{width:84px;height:68px}.ghost-say{right:64px;bottom:56px}}
+@media (prefers-reduced-motion:reduce){.ghost{animation:none}}
