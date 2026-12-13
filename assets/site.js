@@ -335,21 +335,23 @@
   sync();
 })();
 
-// The ghost can be dragged anywhere (the spot is remembered). Hold it for 3 s and it pops
-// into a "plouf!" cloud, then comes back a minute later, also across pages.
+// The ghost can be dragged anywhere (the spot is remembered). Hold it for 3.5 s and it heats up
+// and pops into a "plouf!" dust cloud, back a minute later. Fling it off a screen edge and it
+// slides away, back three minutes later. Both carry across pages.
 (function () {
   var g = document.querySelector('.ghost');
   if (!g || !window.PointerEvent) return;
-  var HOLD = 3000, AWAY = 60000, MOVE = 6, POS = 'ghost-pos', BACK = 'ghost-back';
+  var HOLD = 3500, AWAY = 60000, FLUNG = 180000, MOVE = 6, POS = 'ghost-pos', BACK = 'ghost-back';
   var store = { get: function (s, k) { try { return s.getItem(k); } catch (e) { return null; } },
                 set: function (s, k, v) { try { s.setItem(k, v); } catch (e) {} } };
   var press = null, suppress = false, backTimer = 0;
   var IRI = '<stop offset="0" stop-color="#9fe7f0"/><stop offset=".3" stop-color="#c9b4f2"/><stop offset=".55" stop-color="#f6b3e3"/><stop offset=".8" stop-color="#d8f59b"/><stop offset="1" stop-color="#9fd0f5"/>';
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-  function place(left, top) {
-    left = clamp(left, 4, innerWidth - g.offsetWidth - 4);
-    top = clamp(top, 64, innerHeight - g.offsetHeight - 4);
+  function place(left, top, free) {
+    var w = g.offsetWidth, h = g.offsetHeight;
+    left = free ? clamp(left, -w * .9, innerWidth - w * .1) : clamp(left, 4, innerWidth - w - 4);
+    top = free ? clamp(top, -h * .9, innerHeight - h * .1) : clamp(top, 64, innerHeight - h - 4);
     g.style.left = left + 'px'; g.style.top = top + 'px'; g.style.right = 'auto'; g.style.bottom = 'auto';
     g.classList.toggle('say-r', left + g.offsetWidth / 2 < innerWidth * .4);
     g.classList.toggle('say-b', top < 140);
@@ -363,7 +365,12 @@
     try { var f = JSON.parse(s); place(f[0] * innerWidth, f[1] * innerHeight); } catch (e) {}
   });
 
-  function comeBack() { g.classList.remove('gone'); g.classList.add('unpoof'); }
+  function home() {
+    var s = store.get(localStorage, POS);
+    if (s) { try { var f = JSON.parse(s); place(f[0] * innerWidth, f[1] * innerHeight); return; } catch (e) {} }
+    g.style.left = g.style.top = g.style.right = g.style.bottom = ''; g.classList.remove('say-r', 'say-b');
+  }
+  function comeBack() { home(); g.classList.remove('gone'); g.classList.add('unpoof'); }
   function away(ms) {
     g.classList.add('gone'); clearTimeout(backTimer);
     backTimer = setTimeout(comeBack, ms);
@@ -429,18 +436,58 @@
     away(AWAY);
   }
 
+  // Slide off the screen along the throw (or toward the nearest edge), then stay away 3 minutes.
+  function fling(vx, vy) {
+    var r = g.getBoundingClientRect(), w = r.width, h = r.height, l = r.left, t = r.top;
+    if (Math.hypot(vx, vy) < .4) {
+      var cx = l + w / 2, cy = t + h / 2, d = [cx, innerWidth - cx, cy, innerHeight - cy], m = Math.min.apply(null, d);
+      vx = m === d[0] ? -1 : m === d[1] ? 1 : 0; vy = m === d[2] ? -1 : m === d[3] ? 1 : 0;
+    }
+    var n = Math.hypot(vx, vy) || 1, far = innerWidth + innerHeight;
+    var cs = getComputedStyle(g), l0 = parseFloat(cs.left), t0 = parseFloat(cs.top);
+    g.classList.add('flung');
+    var a = g.animate([{ left: l0 + 'px', top: t0 + 'px' }, { left: (l0 + vx / n * far) + 'px', top: (t0 + vy / n * far) + 'px' }],
+                      { duration: 650, easing: 'cubic-bezier(.35,.2,.7,1)', fill: 'forwards' });
+    a.onfinish = function () {
+      g.classList.add('gone'); g.classList.remove('flung'); a.cancel();
+      store.set(sessionStorage, BACK, String(Date.now() + FLUNG));
+      away(FLUNG);
+    };
+  }
+  function velocity() {
+    var tr = press.trail, now = performance.now();
+    while (tr.length > 2 && now - tr[0][2] > 80) tr.shift();
+    if (tr.length < 2) return [0, 0];
+    var a = tr[0], b = tr[tr.length - 1], dt = Math.max(b[2] - a[2], 1);
+    return [(b[0] - a[0]) / dt, (b[1] - a[1]) / dt];
+  }
+  function offscreen() {
+    var r = g.getBoundingClientRect();
+    var vis = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+    return 1 - vis / (r.width * r.height);
+  }
+  function towardEdge(v) {
+    var r = g.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    // the throw points at the side of the screen it is already closer to
+    return (v[0] < 0 && cx < innerWidth * .5) || (v[0] > 0 && cx > innerWidth * .5) ||
+           (v[1] < 0 && cy < innerHeight * .5) || (v[1] > 0 && cy > innerHeight * .5);
+  }
+
   function end() {
     if (!press) return;
     clearTimeout(press.hold); clearTimeout(press.charge);
     g.classList.remove('charging', 'dragging');
+    heat(false);
     press = null;
   }
   g.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || g.classList.contains('gone')) return;
     var cs = getComputedStyle(g);
-    press = { id: e.pointerId, x: e.clientX, y: e.clientY, left: parseFloat(cs.left), top: parseFloat(cs.top), drag: false };
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, left: parseFloat(cs.left), top: parseFloat(cs.top), drag: false,
+              trail: [[e.clientX, e.clientY, performance.now()]] };
     try { g.setPointerCapture(e.pointerId); } catch (err) {}
-    press.charge = setTimeout(function () { g.classList.add('charging'); }, 250);
+    heat(true);
+    press.charge = setTimeout(function () { g.classList.add('charging'); }, 600);
     press.hold = setTimeout(function () { suppress = true; end(); plouf(); }, HOLD);
   });
   g.addEventListener('pointermove', function (e) {
@@ -448,13 +495,20 @@
     var dx = e.clientX - press.x, dy = e.clientY - press.y;
     if (!press.drag && Math.hypot(dx, dy) > MOVE) {
       press.drag = true; clearTimeout(press.hold); clearTimeout(press.charge);
-      g.classList.remove('charging'); g.classList.add('dragging');
+      g.classList.remove('charging'); heat(false); g.classList.add('dragging');
     }
-    if (press.drag) press.pos = place(press.left + dx, press.top + dy);
+    press.trail.push([e.clientX, e.clientY, performance.now()]);
+    if (press.trail.length > 12) press.trail.shift();
+    if (press.drag) press.pos = place(press.left + dx, press.top + dy, true);
   });
   g.addEventListener('pointerup', function (e) {
     if (!press || e.pointerId !== press.id) return;
-    if (press.drag) { suppress = true; if (press.pos) save(press.pos); }
+    if (press.drag) {
+      suppress = true;
+      var v = velocity(), speed = Math.hypot(v[0], v[1]);
+      if (offscreen() > .45 || (speed > 1.1 && towardEdge(v))) { end(); fling(v[0], v[1]); setTimeout(function () { suppress = false; }, 60); return; }
+      if (press.pos) save(place(press.pos[0], press.pos[1]));
+    }
     end();
     setTimeout(function () { suppress = false; }, 60);
   });
@@ -465,6 +519,65 @@
   document.addEventListener('click', function (e) {
     if (suppress && e.target.closest && e.target.closest('.ghost')) { e.preventDefault(); e.stopImmediatePropagation(); suppress = false; }
   }, true);
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Heat: while it is held, the edge wiggle speeds up exponentially and grows a little, as if
+  // what is inside the blob were getting hotter. The SMIL wiggle is set aside and its own
+  // frames are played by hand; on release the SMIL wiggle comes back.
+  var body = g.querySelector('#gh-b'), wig = body && body.querySelector('animate[attributeName="d"]');
+  var heatRaf = 0, hot = null;
+  if (wig) {
+    var frames = wig.getAttribute('values').split(';').map(function (f) { return f.match(/-?\d*\.?\d+/g).map(Number); });
+    var tmpl = wig.getAttribute('values').split(';')[0].split(/-?\d*\.?\d+/);
+    var mean = frames[0].map(function (_, i) { return frames.reduce(function (sum, f) { return sum + f[i]; }, 0) / frames.length; });
+    var period = parseFloat(wig.getAttribute('dur')) || 4;
+  }
+  function heat(on) {
+    if (!wig || reduce) return;
+    if (on && !hot) {
+      var svgEl = body.ownerSVGElement, now = svgEl && svgEl.getCurrentTime ? svgEl.getCurrentTime() : 0;
+      hot = { t0: performance.now(), last: performance.now(), phase: ((now % period) / period) * (frames.length - 1) };
+      hot.d = body.getAttribute('d'); wig.remove();
+      heatRaf = requestAnimationFrame(tick);
+    } else if (!on && hot) {
+      cancelAnimationFrame(heatRaf); body.setAttribute('d', hot.d); hot = null;
+      body.appendChild(wig);
+    }
+  }
+  // a small squeeze when a press becomes a hold, so it feels caught
+  function squeeze() {
+    g.querySelectorAll('svg').forEach(function (sv) {
+      sv.animate([{ transform: 'none' }, { transform: 'scale(1.07,.92)', offset: .35 }, { transform: 'scale(.97,1.04)', offset: .7 }, { transform: 'none' }],
+                 { duration: 260, easing: 'ease-out', composite: 'add' });
+    });
+  }
+  function tick(ts) {
+    if (!hot) return;
+    var t = (ts - hot.t0) / 1000, dt = Math.min((ts - hot.last) / 1000, .05); hot.last = ts;
+    // a normal click is over in ~0.2 s; past that it is a hold, so the wiggle jumps to 3x at once, then climbs
+    var held = t > .2, rate = held ? Math.min(3 * Math.exp((t - .2) / 1.1), 60) : 1;
+    var amp = held ? 1.15 + .55 * Math.min((t - .2) / 3.3, 1) : 1, n = frames.length - 1;
+    if (held && !hot.felt) { hot.felt = true; squeeze(); }
+    hot.phase = (hot.phase + dt / period * n * rate) % n;
+    var k = Math.floor(hot.phase), x = hot.phase - k, e = x * x * (3 - 2 * x), A = frames[k], B = frames[k + 1];
+    var d = tmpl[0];
+    for (var i = 0; i < A.length; i++) { var v = A[i] + (B[i] - A[i]) * e; d += (mean[i] + (v - mean[i]) * amp).toFixed(1) + tmpl[i + 1]; }
+    body.setAttribute('d', d);
+    heatRaf = requestAnimationFrame(tick);
+  }
+
+  // Hover: the jelly gives way where the pointer comes in, wobbles, and its edge turns red.
+  var svgs = g.querySelectorAll('svg');
+  g.addEventListener('pointerenter', function (e) {
+    if (e.pointerType !== 'mouse' || reduce || press || g.classList.contains('gone')) return;
+    var r = g.getBoundingClientRect(), ux = e.clientX - (r.left + r.width / 2), uy = e.clientY - (r.top + r.height / 2);
+    var n = Math.hypot(ux, uy) || 1; ux /= n; uy /= n;
+    var deg = Math.atan2(uy, ux) * 180 / Math.PI;
+    var sq = function (a, b, push) { return 'translate(' + (-ux * push).toFixed(1) + 'px,' + (-uy * push).toFixed(1) + 'px) rotate(' + deg + 'deg) scale(' + a + ',' + b + ') rotate(' + (-deg) + 'deg)'; };
+    var frames = [{ transform: 'none' }, { transform: sq(.84, 1.1, 4), offset: .14 }, { transform: sq(1.09, .93, -1.5), offset: .34 },
+                  { transform: sq(.95, 1.05, .8), offset: .54 }, { transform: sq(1.03, .98, 0), offset: .74 }, { transform: 'none' }];
+    svgs.forEach(function (s) { s.animate(frames, { duration: 560, easing: 'ease-out' }); });
+  });
   // Keyboard: arrow keys move it too.
   g.addEventListener('keydown', function (e) {
     var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];

@@ -827,3 +827,56 @@ html.night .pl-word .pl-lcy path,html.night .pl-word .pl-lmg path{mix-blend-mode
   92%{opacity:1}
   100%{transform:translate(calc(var(--dx) * 1.28),calc(var(--dy) * 1.28 - 24px)) scale(0) rotate(var(--rot));opacity:0}}
 @keyframes plouf-drop{0%{transform:none;opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+/* ghost v7: heats up to fire colors while held; spins away when flung off screen */
+.ghost.charging #gh-iri stop:nth-of-type(1){animation:fire1 2.75s ease-in forwards}
+.ghost.charging #gh-iri stop:nth-of-type(2){animation:fire2 2.75s ease-in forwards}
+.ghost.charging #gh-iri stop:nth-of-type(3){animation:fire3 2.75s ease-in forwards}
+.ghost.charging #gh-iri stop:nth-of-type(4){animation:fire4 2.75s ease-in forwards}
+.ghost.charging #gh-iri stop:nth-of-type(5){animation:fire5 2.75s ease-in forwards}
+@keyframes fire1{0%{stop-color:#9fe7f0}40%{stop-color:#ffe9a0}100%{stop-color:#ffe14d}}
+@keyframes fire2{0%{stop-color:#c9b4f2}40%{stop-color:#ffc39a}100%{stop-color:#ffa21f}}
+@keyframes fire3{0%{stop-color:#f6b3e3}40%{stop-color:#ff9f7a}100%{stop-color:#ff5a1f}}
+@keyframes fire4{0%{stop-color:#d8f59b}40%{stop-color:#ffb36b}100%{stop-color:#e8261b}}
+@keyframes fire5{0%{stop-color:#9fd0f5}40%{stop-color:#ffcf8a}100%{stop-color:#ffc21f}}
+.ghost.charging .gh-body{animation:fire-body 2.75s ease-in forwards}
+@keyframes fire-body{0%{fill-opacity:.62;stroke:#283a8c}60%{stroke:#8f2a3a}100%{fill-opacity:.92;stroke:#8a1408}}
+@keyframes ghost-charge{
+  0%{transform:none;filter:none}
+  30%{transform:scale(1.06) rotate(-3deg);filter:drop-shadow(0 0 3px #ffb36b)}
+  50%{transform:scale(1.12) rotate(4deg);filter:drop-shadow(0 0 6px #ff9a3c)}
+  64%{transform:scale(1.18) rotate(-6deg);filter:drop-shadow(0 0 9px #ff7a1f)}
+  75%{transform:scale(1.24) rotate(7deg);filter:drop-shadow(0 0 12px #ff5a1f)}
+  84%{transform:scale(1.31) rotate(-9deg);filter:drop-shadow(0 0 15px #ff4a1a)}
+  91%{transform:scale(1.38) rotate(10deg);filter:drop-shadow(0 0 18px #ff3b14)}
+  96%{transform:scale(1.45) rotate(-12deg);filter:drop-shadow(0 0 22px #ff2a10)}
+  100%{transform:scale(1.52);filter:drop-shadow(0 0 26px #ff2a10)}}
+.ghost.flung{pointer-events:none}
+.ghost.flung .ghost-say{opacity:0!important}
+.ghost.flung svg{animation:ghost-spin .5s linear infinite}
+@keyframes ghost-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ghost.flung svg{animation:none}}
+/* ghost v8: a few px smaller; red jelly edge on hover; blue flames and fast color edges when pressed */
+.ghost{width:96px;height:78px}
+.ghost-say{right:72px;bottom:64px}
+.ghost.say-r .ghost-say{left:72px}
+.ghost.say-b .ghost-say{top:70px}
+@media (max-width:620px){.ghost{width:78px;height:63px}.ghost-say{right:58px;bottom:52px}.ghost.say-r .ghost-say{left:58px}.ghost.say-b .ghost-say{top:58px}}
+.ghost .gh-body{transition:stroke .18s,stroke-opacity .18s}
+html .ghost:hover .gh-body{stroke:#e0261b;stroke-opacity:.95}
+.ghost.charging .gh-body{animation:fire-body 2.4s ease-in forwards}
+.ghost.charging svg{animation-duration:2.4s}
+.ghost.charging #gh-iri stop{animation-duration:2.4s!important}
+/* ghost v9: no flames; the held blob swells gently (no shake) while its edge wiggle speeds up in JS */
+@keyframes ghost-charge{
+  0%{transform:none;filter:none}
+  40%{transform:scale(1.07);filter:drop-shadow(0 0 4px #ffb36b)}
+  70%{transform:scale(1.14);filter:drop-shadow(0 0 10px #ff7a1f)}
+  100%{transform:scale(1.24);filter:drop-shadow(0 0 22px #ff2a10)}}
+/* hold is 4 s: the charge (starting at 0.6 s) runs 3.4 s */
+.ghost.charging .gh-body{animation:fire-body 3.4s ease-in forwards}
+.ghost.charging svg{animation-duration:3.4s}
+.ghost.charging #gh-iri stop{animation-duration:3.4s!important}
+/* hold is 3.5 s: the charge (starting at 0.6 s) runs 2.9 s */
+.ghost.charging .gh-body{animation:fire-body 2.9s ease-in forwards}
+.ghost.charging svg{animation-duration:2.9s}
+.ghost.charging #gh-iri stop{animation-duration:2.9s!important}
