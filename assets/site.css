@@ -762,3 +762,68 @@ html.night .ghost .gh-sl{stroke:#c9b4f2}
 @keyframes splat-float{0%,100%{transform:translate(0,0) rotate(-10.1deg)}25%{transform:translate(-2px,-12.6px) rotate(3.4deg)}50%{transform:translate(1px,-21px) rotate(13.5deg)}75%{transform:translate(2px,-9.5px) rotate(-3.4deg)}}
 @media (max-width:620px){.ghost{width:84px;height:68px}.ghost-say{right:64px;bottom:56px}}
 @media (prefers-reduced-motion:reduce){.ghost{animation:none}}
+/* ghost v6: drag it anywhere; hold 3 s to pop it (plouf!) for a minute */
+.ghost{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.ghost.dragging{cursor:grabbing}
+.ghost.dragging .ghost-say{opacity:0!important}
+.ghost.charging .ghost-say{opacity:0!important}
+.ghost svg{transform-origin:50% 55%}
+.ghost.charging svg{animation:ghost-charge 2.75s cubic-bezier(.55,0,1,.6) forwards}
+@keyframes ghost-charge{0%{transform:none}30%{transform:scale(1.06) rotate(-3deg)}50%{transform:scale(1.12) rotate(4deg)}64%{transform:scale(1.18) rotate(-6deg)}75%{transform:scale(1.24) rotate(7deg)}84%{transform:scale(1.31) rotate(-9deg)}91%{transform:scale(1.38) rotate(10deg)}96%{transform:scale(1.45) rotate(-12deg)}100%{transform:scale(1.52)}}
+.ghost.gone{opacity:0;visibility:hidden;pointer-events:none;animation:none}
+.ghost.say-r .ghost-say{right:auto;left:80px;border-radius:16px 16px 16px 4px}
+.ghost.say-b .ghost-say{bottom:auto;top:78px}
+.ghost.say-b:not(.say-r) .ghost-say{border-radius:16px 4px 16px 16px}
+.ghost.say-b.say-r .ghost-say{border-radius:4px 16px 16px 16px}
+.plouf{position:fixed;z-index:61;width:0;height:0;pointer-events:none;animation:plouf-fade 2.3s linear forwards}
+@keyframes plouf-fade{0%,78%{opacity:1}100%{opacity:0}}
+.plouf .pl-defs{position:absolute}
+.plouf .pl-line{fill:none;stroke:#283a8c;stroke-width:4}
+.plouf .pl-cy{fill:none;stroke:var(--g-cy);stroke-width:4;opacity:.55;transform:translate(-2px,-1.5px)}
+.plouf .pl-mg{fill:none;stroke:var(--g-mg);stroke-width:4;opacity:.5;transform:translate(2px,1.5px)}
+.plouf .pl-bg{fill:var(--bg)}
+.plouf .pl-fill{fill:url(#pl-iri);opacity:.62}
+html.night .plouf .pl-line,html.night .plouf .pd{stroke:#c9b4f2}
+html.night .plouf .pl-cy,html.night .plouf .pl-mg{mix-blend-mode:screen}
+/* starburst flash */
+.plouf .pl-star{position:absolute;width:170px;height:170px;left:-85px;top:-85px;overflow:visible;animation:pl-star .42s cubic-bezier(.2,.9,.3,1) forwards}
+.plouf .pl-starfill{fill:url(#pl-iri);stroke:#283a8c;stroke-width:3;stroke-linejoin:round}
+html.night .plouf .pl-starfill{stroke:#c9b4f2}
+@keyframes pl-star{0%{transform:scale(.2) rotate(-20deg);opacity:1}55%{transform:scale(1.1) rotate(6deg);opacity:1}100%{transform:scale(1.25) rotate(10deg);opacity:0}}
+/* dust puffs */
+.plouf .pf{position:absolute;width:62px;height:52px;left:-31px;top:-26px;transform:scale(.15);opacity:0;animation:pl-puff 1.9s cubic-bezier(.12,.75,.3,1) forwards}
+.plouf .pf svg{width:100%;height:100%;overflow:visible;display:block}
+@keyframes pl-puff{
+  0%{transform:translate(0,0) scale(.15) rotate(0);opacity:0}
+  8%{opacity:1}
+  38%{transform:translate(var(--dx),var(--dy)) scale(var(--s)) rotate(var(--rot));opacity:1}
+  70%{transform:translate(calc(var(--dx) * 1.12),calc(var(--dy) * 1.12 - 8px)) scale(calc(var(--s) * .92)) rotate(var(--rot));opacity:.9}
+  100%{transform:translate(calc(var(--dx) * 1.3),calc(var(--dy) * 1.3 - 26px)) scale(calc(var(--s) * .35)) rotate(var(--rot));opacity:0}}
+/* droplets */
+.plouf .pl-drops{position:absolute;width:200px;height:200px;left:-100px;top:-100px;overflow:visible}
+.plouf .pd{fill:url(#pl-iri);stroke:#283a8c;stroke-width:1.3;transform-box:fill-box;transform-origin:center;opacity:0;animation:plouf-drop 1s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes plouf-drop{0%{transform:none;opacity:0}12%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.35);opacity:0}}
+/* plouf! lettering: one vector per letter */
+.plouf svg.pl-word{position:absolute;width:132px;height:57px;left:-66px;top:-30px;overflow:visible}
+.pl-word path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pl-word .pl-lout path{stroke:#283a8c;stroke-width:14}
+.pl-word .pl-lin path{stroke:url(#pl-lt);stroke-width:8.5}
+.pl-word .pl-lhi path{stroke:#fff;stroke-width:2.4;stroke-dasharray:5 60;stroke-dashoffset:-3;opacity:.85;transform:translate(-1.6px,-1.6px)}
+.pl-word .pl-lcy path{stroke:var(--g-cy);stroke-width:14;opacity:.6;transform:translate(-3px,-2px)}
+.pl-word .pl-lmg path{stroke:var(--g-mg);stroke-width:14;opacity:.55;transform:translate(3px,2px)}
+.pl-word .pl-l{transform-box:fill-box;transform-origin:50% 85%;animation:pl-letter .5s cubic-bezier(.3,1.7,.5,1) both,pl-jig .32s ease-in-out infinite alternate}
+@keyframes pl-letter{0%{transform:scale(0) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pl-jig{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(4deg) translateY(-2px)}}
+html.night .pl-word .pl-lcy path,html.night .pl-word .pl-lmg path{mix-blend-mode:screen}
+@media (prefers-reduced-motion:reduce){.ghost.charging svg{animation:none;opacity:.6}.plouf .pf,.plouf .pd,.plouf .pl-star{display:none}.pl-word .pl-l{animation:none}}
+/* puffs shrink away to nothing instead of fading; only the lettering fades */
+.plouf{animation:none}
+.plouf svg.pl-word{animation:plouf-fade 2.3s linear forwards}
+@keyframes pl-puff{
+  0%{transform:translate(0,0) scale(.15) rotate(0);opacity:0}
+  8%{opacity:1}
+  38%{transform:translate(var(--dx),var(--dy)) scale(var(--s)) rotate(var(--rot))}
+  62%{transform:translate(calc(var(--dx) * 1.12),calc(var(--dy) * 1.12 - 8px)) scale(calc(var(--s) * .85)) rotate(var(--rot))}
+  92%{opacity:1}
+  100%{transform:translate(calc(var(--dx) * 1.28),calc(var(--dy) * 1.28 - 24px)) scale(0) rotate(var(--rot));opacity:0}}
+@keyframes plouf-drop{0%{transform:none;opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}

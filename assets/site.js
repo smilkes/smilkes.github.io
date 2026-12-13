@@ -334,3 +334,143 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
   sync();
 })();
+
+// The ghost can be dragged anywhere (the spot is remembered). Hold it for 3 s and it pops
+// into a "plouf!" cloud, then comes back a minute later, also across pages.
+(function () {
+  var g = document.querySelector('.ghost');
+  if (!g || !window.PointerEvent) return;
+  var HOLD = 3000, AWAY = 60000, MOVE = 6, POS = 'ghost-pos', BACK = 'ghost-back';
+  var store = { get: function (s, k) { try { return s.getItem(k); } catch (e) { return null; } },
+                set: function (s, k, v) { try { s.setItem(k, v); } catch (e) {} } };
+  var press = null, suppress = false, backTimer = 0;
+  var IRI = '<stop offset="0" stop-color="#9fe7f0"/><stop offset=".3" stop-color="#c9b4f2"/><stop offset=".55" stop-color="#f6b3e3"/><stop offset=".8" stop-color="#d8f59b"/><stop offset="1" stop-color="#9fd0f5"/>';
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function place(left, top) {
+    left = clamp(left, 4, innerWidth - g.offsetWidth - 4);
+    top = clamp(top, 64, innerHeight - g.offsetHeight - 4);
+    g.style.left = left + 'px'; g.style.top = top + 'px'; g.style.right = 'auto'; g.style.bottom = 'auto';
+    g.classList.toggle('say-r', left + g.offsetWidth / 2 < innerWidth * .4);
+    g.classList.toggle('say-b', top < 140);
+    return [left, top];
+  }
+  function save(p) { store.set(localStorage, POS, JSON.stringify([p[0] / innerWidth, p[1] / innerHeight])); }
+  var saved = store.get(localStorage, POS);
+  if (saved) { try { var f = JSON.parse(saved); place(f[0] * innerWidth, f[1] * innerHeight); } catch (e) {} }
+  addEventListener('resize', function () {
+    var s = store.get(localStorage, POS); if (!s) return;
+    try { var f = JSON.parse(s); place(f[0] * innerWidth, f[1] * innerHeight); } catch (e) {}
+  });
+
+  function comeBack() { g.classList.remove('gone'); g.classList.add('unpoof'); }
+  function away(ms) {
+    g.classList.add('gone'); clearTimeout(backTimer);
+    backTimer = setTimeout(comeBack, ms);
+  }
+  var until = +store.get(sessionStorage, BACK) || 0;
+  if (until > Date.now()) away(until - Date.now());
+
+  function plouf() {
+    var r = g.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    // A cartoon dust explosion: a quick starburst, then puffs that fly out, swell and drift off,
+    // with "plouf!" as six separate letters popping in the middle.
+    var PUFF = [[20, 28, 14], [32, 19, 15], [43, 29, 13], [30, 35, 13]];
+    var pc = function (cls) { return '<g class="' + cls + '">' + PUFF.map(function (b) { return '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '"/>'; }).join('') + '</g>'; };
+    var puffSvg = '<svg viewBox="0 0 62 52">' + pc('pl-cy') + pc('pl-mg') + pc('pl-line') + pc('pl-bg') + pc('pl-fill') + '</svg>';
+    var html = '<svg class="pl-defs" width="0" height="0"><defs><linearGradient id="pl-iri" x1="0" y1="0" x2="1" y2="1">' + IRI +
+      '<animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="2s" repeatCount="indefinite"/></linearGradient>' +
+      '<linearGradient id="pl-lt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="150" y2="50">' + IRI + '</linearGradient></defs></svg>';
+    // starburst
+    var pts = [];
+    for (var k = 0; k < 24; k++) { var a = k * Math.PI / 12, rr = k % 2 ? 34 : 58 + (k % 4) * 6; pts.push((70 + Math.cos(a) * rr).toFixed(1) + ',' + (70 + Math.sin(a) * rr * .8).toFixed(1)); }
+    html += '<svg class="pl-star" viewBox="0 0 140 140"><polygon class="pl-starfill" points="' + pts.join(' ') + '"/></svg>';
+    // puffs: an outer ring that flies far, an inner ring that stays near the letters
+    var n = 0;
+    [[11, 62, 34, 1.15], [7, 26, 14, .95]].forEach(function (ring, ri) {
+      for (var i = 0; i < ring[0]; i++) {
+        var ang = (i / ring[0]) * Math.PI * 2 + (ri ? .4 : 0) + Math.sin(i * 7.3) * .25;
+        var dist = ring[1] + ((i * 37) % ring[2]);
+        var sc = ring[3] * (.75 + ((i * 53) % 50) / 100);
+        html += '<div class="pf" style="--dx:' + Math.round(Math.cos(ang) * dist * 1.25) + 'px;--dy:' + Math.round(Math.sin(ang) * dist) +
+          'px;--s:' + sc.toFixed(2) + ';--rot:' + ((i * 47) % 90 - 45) + 'deg;animation-delay:' + ((ri ? 30 : 0) + (n % 5) * 18) + 'ms">' + puffSvg + '</div>';
+        n++;
+      }
+    });
+    // flying droplets
+    var drops = '';
+    [-160, -120, -75, -35, 10, 50, 100, 145, 200].forEach(function (a, i) {
+      var rad = a * Math.PI / 180, d = 110 + (i % 3) * 30;
+      drops += '<circle class="pd" cx="' + (100 + Math.cos(rad) * 30) + '" cy="' + (100 + Math.sin(rad) * 24) + '" r="' + (4 + (i % 3) * 1.6) +
+        '" style="--dx:' + Math.round(Math.cos(rad) * d) + 'px;--dy:' + Math.round(Math.sin(rad) * d + 24) + 'px;animation-delay:' + (40 + i * 14) + 'ms"/>';
+    });
+    html += '<svg class="pl-drops" viewBox="0 0 200 200">' + drops + '</svg>';
+    // letters
+    var L = [['M5 14V52M5 27a9 11 0 1 0 18 0a9 11 0 1 0 -18 0', 0, -2, -8],
+             ['M5 0V33q0 7 6 7', 33, 2, 5],
+             ['M2.5 27a9.5 12.5 0 1 0 19 0a9.5 12.5 0 1 0 -19 0', 52, -3, -4],
+             ['M3 14V29a9 11 0 0 0 18 0V14M21 28V40', 83, 1, 7],
+             ['M16 3q-9 -3 -9 9V40M1 17H15', 114, -1, -6],
+             ['M5 1L5.5 26M5.5 39v.1', 140, -4, 10]];
+    var word = '';
+    L.forEach(function (l, i) {
+      var d = '<path d="' + l[0] + '"/>';
+      word += '<g transform="translate(' + l[1] + ' ' + l[2] + ') rotate(' + l[3] + ' 12 27)"><g class="pl-l" style="animation-delay:' + (120 + i * 55) + 'ms,' + (640 + i * 55) + 'ms">' +
+        '<g class="pl-lcy">' + d + '</g><g class="pl-lmg">' + d + '</g><g class="pl-lout">' + d + '</g><g class="pl-lin">' + d + '</g><g class="pl-lhi">' + d + '</g></g></g>';
+    });
+    html += '<svg class="pl-word" viewBox="-10 -10 172 74">' + word + '</svg>';
+    var el = document.createElement('div');
+    el.className = 'plouf'; el.setAttribute('aria-hidden', 'true');
+    el.style.left = cx + 'px'; el.style.top = cy + 'px';
+    el.innerHTML = html;
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 2400);
+    store.set(sessionStorage, BACK, String(Date.now() + AWAY));
+    away(AWAY);
+  }
+
+  function end() {
+    if (!press) return;
+    clearTimeout(press.hold); clearTimeout(press.charge);
+    g.classList.remove('charging', 'dragging');
+    press = null;
+  }
+  g.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || g.classList.contains('gone')) return;
+    var cs = getComputedStyle(g);
+    press = { id: e.pointerId, x: e.clientX, y: e.clientY, left: parseFloat(cs.left), top: parseFloat(cs.top), drag: false };
+    try { g.setPointerCapture(e.pointerId); } catch (err) {}
+    press.charge = setTimeout(function () { g.classList.add('charging'); }, 250);
+    press.hold = setTimeout(function () { suppress = true; end(); plouf(); }, HOLD);
+  });
+  g.addEventListener('pointermove', function (e) {
+    if (!press || e.pointerId !== press.id) return;
+    var dx = e.clientX - press.x, dy = e.clientY - press.y;
+    if (!press.drag && Math.hypot(dx, dy) > MOVE) {
+      press.drag = true; clearTimeout(press.hold); clearTimeout(press.charge);
+      g.classList.remove('charging'); g.classList.add('dragging');
+    }
+    if (press.drag) press.pos = place(press.left + dx, press.top + dy);
+  });
+  g.addEventListener('pointerup', function (e) {
+    if (!press || e.pointerId !== press.id) return;
+    if (press.drag) { suppress = true; if (press.pos) save(press.pos); }
+    end();
+    setTimeout(function () { suppress = false; }, 60);
+  });
+  g.addEventListener('pointercancel', end);
+  g.addEventListener('lostpointercapture', end);
+  g.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  // A drag or a pop is not a click: keep the dialog closed.
+  document.addEventListener('click', function (e) {
+    if (suppress && e.target.closest && e.target.closest('.ghost')) { e.preventDefault(); e.stopImmediatePropagation(); suppress = false; }
+  }, true);
+  // Keyboard: arrow keys move it too.
+  g.addEventListener('keydown', function (e) {
+    var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!k) return;
+    e.preventDefault();
+    var cs = getComputedStyle(g), step = e.shiftKey ? 96 : 24;
+    save(place(parseFloat(cs.left) + k[0] * step, parseFloat(cs.top) + k[1] * step));
+  });
+})();
