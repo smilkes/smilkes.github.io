@@ -880,3 +880,8 @@ html .ghost:hover .gh-body{stroke:#e0261b;stroke-opacity:.95}
 .ghost.charging .gh-body{animation:fire-body 2.9s ease-in forwards}
 .ghost.charging svg{animation-duration:2.9s}
 .ghost.charging #gh-iri stop{animation-duration:2.9s!important}
+/* ghost v10: on touch, the blob hops above the thumb while pressed */
+.ghost{translate:0 0;transition:translate .2s cubic-bezier(.3,1.4,.5,1)}
+.ghost.lifted{translate:var(--lift,0px -76px)}
+.ghost.lifted .ghost-say{opacity:0!important}
+@media (prefers-reduced-motion:reduce){.ghost{transition:none}}

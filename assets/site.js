@@ -370,7 +370,7 @@
     if (s) { try { var f = JSON.parse(s); place(f[0] * innerWidth, f[1] * innerHeight); return; } catch (e) {} }
     g.style.left = g.style.top = g.style.right = g.style.bottom = ''; g.classList.remove('say-r', 'say-b');
   }
-  function comeBack() { home(); g.classList.remove('gone'); g.classList.add('unpoof'); }
+  function comeBack() { home(); g.classList.remove('gone', 'lifted'); g.classList.add('unpoof'); }
   function away(ms) {
     g.classList.add('gone'); clearTimeout(backTimer);
     backTimer = setTimeout(comeBack, ms);
@@ -477,18 +477,20 @@
     if (!press) return;
     clearTimeout(press.hold); clearTimeout(press.charge);
     g.classList.remove('charging', 'dragging');
-    heat(false);
+    heat(false); lift(false);
+    if (press.touch && navigator.vibrate) navigator.vibrate(0);
     press = null;
   }
   g.addEventListener('pointerdown', function (e) {
     if (e.button !== 0 || g.classList.contains('gone')) return;
     var cs = getComputedStyle(g);
     press = { id: e.pointerId, x: e.clientX, y: e.clientY, left: parseFloat(cs.left), top: parseFloat(cs.top), drag: false,
-              trail: [[e.clientX, e.clientY, performance.now()]] };
+              trail: [[e.clientX, e.clientY, performance.now()]], touch: e.pointerType !== 'mouse', buzz: 0 };
+    if (press.touch) lift(true);
     try { g.setPointerCapture(e.pointerId); } catch (err) {}
     heat(true);
     press.charge = setTimeout(function () { g.classList.add('charging'); }, 600);
-    press.hold = setTimeout(function () { suppress = true; end(); plouf(); }, HOLD);
+    press.hold = setTimeout(function () { var t = press.touch; suppress = true; plouf(); end(); if (t) buzz([40, 30, 90]); }, HOLD);
   });
   g.addEventListener('pointermove', function (e) {
     if (!press || e.pointerId !== press.id) return;
@@ -532,6 +534,16 @@
     var mean = frames[0].map(function (_, i) { return frames.reduce(function (sum, f) { return sum + f[i]; }, 0) / frames.length; });
     var period = parseFloat(wig.getAttribute('dur')) || 4;
   }
+  // Phones: the thumb covers the blob, so while a finger is on it the blob hops above the thumb
+  // (sideways when it sits near the top of the screen) and drops back on release.
+  function lift(on) {
+    if (!on) { g.classList.remove('lifted'); return; }
+    var r = g.getBoundingClientRect();
+    g.style.setProperty('--lift', r.top > 110 ? '0px -76px' : (r.left > innerWidth / 2 ? '-84px 0px' : '84px 0px'));
+    g.classList.add('lifted');
+  }
+  // Android phones buzz along with the heat; iPhones ignore this (no vibration API in Safari).
+  function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
   function heat(on) {
     if (!wig || reduce) return;
     if (on && !hot) {
@@ -557,7 +569,8 @@
     // a normal click is over in ~0.2 s; past that it is a hold, so the wiggle jumps to 3x at once, then climbs
     var held = t > .2, rate = held ? Math.min(3 * Math.exp((t - .2) / 1.1), 60) : 1;
     var amp = held ? 1.15 + .55 * Math.min((t - .2) / 3.3, 1) : 1, n = frames.length - 1;
-    if (held && !hot.felt) { hot.felt = true; squeeze(); }
+    if (held && !hot.felt) { hot.felt = true; squeeze(); if (press && press.touch) buzz(12); }
+    if (held && press && press.touch && ts - press.buzz > Math.max(70, 700 / rate)) { press.buzz = ts; buzz(Math.round(Math.min(10 + rate, 30))); }
     hot.phase = (hot.phase + dt / period * n * rate) % n;
     var k = Math.floor(hot.phase), x = hot.phase - k, e = x * x * (3 - 2 * x), A = frames[k], B = frames[k + 1];
     var d = tmpl[0];
