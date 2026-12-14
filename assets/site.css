@@ -885,3 +885,7 @@ html .ghost:hover .gh-body{stroke:#e0261b;stroke-opacity:.95}
 .ghost.lifted{translate:var(--lift,0px -76px)}
 .ghost.lifted .ghost-say{opacity:0!important}
 @media (prefers-reduced-motion:reduce){.ghost{transition:none}}
+/* touch press: grow in place instead of hopping */
+.ghost{scale:1;transition:scale .14s cubic-bezier(.3,1.6,.5,1)}
+.ghost.lifted{translate:none;scale:1.3}
+@media (prefers-reduced-motion:reduce){.ghost{transition:none}}

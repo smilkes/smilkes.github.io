@@ -534,14 +534,9 @@
     var mean = frames[0].map(function (_, i) { return frames.reduce(function (sum, f) { return sum + f[i]; }, 0) / frames.length; });
     var period = parseFloat(wig.getAttribute('dur')) || 4;
   }
-  // Phones: the thumb covers the blob, so while a finger is on it the blob hops above the thumb
-  // (sideways when it sits near the top of the screen) and drops back on release.
-  function lift(on) {
-    if (!on) { g.classList.remove('lifted'); return; }
-    var r = g.getBoundingClientRect();
-    g.style.setProperty('--lift', r.top > 110 ? '0px -76px' : (r.left > innerWidth / 2 ? '-84px 0px' : '84px 0px'));
-    g.classList.add('lifted');
-  }
+  // Phones: the thumb covers the blob, so while a finger is on it the blob grows a little at once,
+  // in place (moving it would pull it out from under the finger), so its edges show around the thumb.
+  function lift(on) { g.classList.toggle('lifted', !!on); }
   // Android phones buzz along with the heat; iPhones ignore this (no vibration API in Safari).
   function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
   function heat(on) {
