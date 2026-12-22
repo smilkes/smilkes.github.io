@@ -1,17 +1,18 @@
 /* Sara Milkes Espinosa · portfolio design system
    Warm editorial: Instrument Serif display, Instrument Sans text,
-   one terracotta accent, label/content grids, hairline rules. */
+   one vermilion accent (original portfolio palette), label/content grids, hairline rules. */
 
 :root{
-  --bg: oklch(98.5% .006 85);
-  --card: oklch(96.2% .009 80);
-  --card-2: oklch(94.5% .01 80);
-  --ink: oklch(18% .01 60);
-  --body: oklch(36% .006 60);
-  --muted: oklch(46% .012 60);
-  --rule: oklch(89% .01 80);
-  --accent: oklch(58% .16 38);        /* display + decorative */
-  --accent-ink: oklch(50% .15 38);    /* small text, AA on --bg */
+  --bg: #ffffff;
+  --card: #f4f1ee;
+  --card-2: #f3ede7;
+  --ink: #2a2626;
+  --body: #5b5450;
+  --muted: #6f6762;
+  --rule: #e9e3dd;
+  --accent: #d63a17;                  /* vermilion, from the original portfolio */
+  --accent-ink: #d63a17;              /* same vermilion: 4.7:1 on white, passes AA */
+  --accent-soft: #fbe4dc;
   --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --max: 1328px;
@@ -123,7 +124,7 @@ a.card:hover .media img{transform:scale(1.025)}
 /* typographic thumbnail (SKA) */
 .pivot{width:84%;display:grid;gap:14px}
 .pivot .pv-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
-.pivot .from{font:400 clamp(17px,1.7vw,24px)/1.15 var(--serif);color:var(--muted);text-decoration:line-through;text-decoration-color:oklch(58% .16 38 / .55);text-decoration-thickness:1.5px}
+.pivot .from{font:400 clamp(17px,1.7vw,24px)/1.15 var(--serif);color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--accent) 55%,transparent);text-decoration-thickness:1.5px}
 .pivot .to{font:400 clamp(17px,1.7vw,24px)/1.15 var(--serif);color:var(--ink)}
 .pivot .to em{color:var(--accent)}
 .pivot .arr{color:var(--accent);font-size:20px}
@@ -529,18 +530,18 @@ dialog.disclosure .x{position:absolute;top:12px;right:12px;width:38px;height:38p
 :root{
   --bg:#ffffff; --card:#f5f2ef; --card-2:#efeae6;
   --ink:#2a2626; --body:#3d3836; --muted:#6b6460; --rule:#e9e3dd;
-  --accent:#d63a17; --accent-ink:#b52f12;
+  --accent:#d63a17; --accent-ink:#d63a17;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Spectral",Georgia,serif;
   --sans:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --sec:var(--accent); --sec-ink:var(--accent-ink);
   --zig:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='20'%20height='7'%20viewBox='0%200%2020%207'%3E%3Cpath%20d='M0%201%20L10%205.5%20L20%201'%20fill='none'%20stroke='black'%20stroke-width='1.3'%20stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 .pg-meta,a[href="meta.html"]{--sec:#4b2fe0;--sec-ink:#4b2fe0}
-.pg-dissertation,a[href="dissertation.html"]{--sec:#d63a17;--sec-ink:#b52f12}
+.pg-dissertation,a[href="dissertation.html"]{--sec:#d63a17;--sec-ink:#d63a17}
 .pg-ska,a[href="ska.html"]{--sec:#10618a;--sec-ink:#10618a}
 .pg-millipore,a[href="millipore.html"]{--sec:#3f7a33;--sec-ink:#3f7a33}
-.pg-about,a[href="about.html"]{--sec:#ff6a48;--sec-ink:#c8401f}
-.pg-xylocode,.pg-autism,.pg-borderland,a[href="xylocode.html"],a[href="autism.html"],a[href="borderland.html"]{--sec:#8c6857;--sec-ink:#7d5c4d}
+.pg-about,a[href="about.html"]{--sec:#ff6a48;--sec-ink:#d63a17}
+.pg-xylocode,.pg-autism,.pg-borderland,a[href="xylocode.html"],a[href="autism.html"],a[href="borderland.html"]{--sec:#96705f;--sec-ink:#96705f}
 .pg-made{--sec:#4b2fe0;--sec-ink:#4b2fe0}
 #projects{--sec:#4b2fe0;--sec-ink:#4b2fe0}
 #art-preview{--sec:#3f7a33;--sec-ink:#3f7a33}
@@ -574,8 +575,9 @@ html.night .site-header::after{background:var(--accent)}
 /* avatar back in the home hero */
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,80px);align-items:center}
 .avatar-ring{width:clamp(190px,22vw,300px);aspect-ratio:1;border-radius:50%;border:2px solid var(--accent);padding:10px;background:#fff;outline:2px dotted var(--accent);outline-offset:9px}
+.avatar-space{width:clamp(190px,22vw,300px)}
 .avatar-ring img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.avatar-ring{width:140px;order:-1;margin:0 0 8px 10px}}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.avatar-space{display:none}.avatar-ring{width:140px;order:-1;margin:0 0 8px 10px}}
 .pivot em,.pv-row em{font-style:normal;color:var(--sec-ink)}
 
 /* ---------- brand v2.1: fine colored lines instead of zigzags ---------- */
