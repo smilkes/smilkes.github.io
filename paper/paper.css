@@ -268,5 +268,7 @@ html:not(.night) .fig img,html:not(.night) .fig-pair img,html:not(.night) .cs-bo
 html.night .contact .hero-shader{visibility:hidden}
 /* Studio: a project's title gets the full width, on its own line above the text, so a long word never runs into it */
 @media (min-width:761px){.row:has(> div > .h2){row-gap:22px}.row:has(> div > .h2) > div:first-child{grid-column:1/-1}.row:has(> div > .h2) > .body{grid-column:2}}
-/* Studio, wet-on-wet: the paper stays white, and the live brush gets room for the sheet and its sliders */
-#wet-on-wet .video{background:none;border:1px solid var(--rule,#ddd)}#wet-on-wet .video img{opacity:1}#wet-on-wet div.video{aspect-ratio:auto;height:min(760px,82vh)}
+/* Studio, wet-on-wet: the paper stays white and has no frame; the brush takes the full width under the text */
+#wet-on-wet .video{background:none;border:0;border-radius:0;aspect-ratio:auto;height:min(680px,80vh)}#wet-on-wet .video img{opacity:1}
+@media (min-width:941px){#wet-on-wet .row > .body{grid-column:1/-1;max-width:none;display:grid;grid-template-columns:subgrid}#wet-on-wet .body > *{grid-column:2}#wet-on-wet .body > .video{grid-column:1/-1;margin-block:28px}}
+@media (max-width:940px){#wet-on-wet .body{max-width:none}#wet-on-wet .body > :not(.video){max-width:610px}#wet-on-wet button.video{height:auto;aspect-ratio:4/3}}
