@@ -283,3 +283,17 @@ html.night .contact .hero-shader{visibility:hidden}
 #wet-on-wet .body > p:first-child,#wet-on-wet .build-sheet,#wet-on-wet .build-links,#wet-on-wet .eyebrow{position:relative;isolation:isolate}#wet-on-wet .eyebrow{width:fit-content}
 .live .body > p:first-child::after,.live .build-sheet::after,.live .build-links::after,.live .eyebrow::after{content:"";position:absolute;z-index:-1;inset:-6px -12px;background:rgb(253 253 252/.82);filter:blur(9px);pointer-events:none}
 #wet-on-wet .row > div:first-child{position:relative;z-index:1}.live .build-sheet::after{top:20px}
+/* Studio as a wall: pictures first, one line each, every project on its own page */
+.works.wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px}
+.wall .media{aspect-ratio:1/1;overflow:hidden}.wall .media :is(img,video){width:100%;height:100%;object-fit:cover}
+#builds{scroll-margin-top:70px}
+/* a Studio project on its own page */
+.pg-story .back{display:inline-block;margin:0 0 var(--gap-in)}.pg-story main > .section:first-child{margin-top:26px}
+.pg-story main > .section:first-child > .wrap::before{margin-bottom:26px}
+.pg-art .wow-open{height:max(300px,30vh)}
+.walk-title{display:block;width:100%;height:auto;aspect-ratio:21/10;object-fit:cover;object-position:50% 0;margin:0 0 var(--gap-in)}
+.film{margin:var(--gap-in) 0 0}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#dcd6c6}.film figcaption{display:block;margin-top:18px}.film figcaption p{margin-top:8px}.film + .row{margin-top:var(--gap)}
+@media (max-width:940px){.works.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 18px}}
+.walk .gallery{align-items:start}.walk .gallery button{aspect-ratio:auto;height:auto}.walk .gallery img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+/* a gallery that shows drawings whole, at their own proportions */
+.gallery.whole{align-items:start}.gallery.whole button{aspect-ratio:auto;height:auto}.gallery.whole .wide{grid-column:1/-1}.gallery.whole img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
