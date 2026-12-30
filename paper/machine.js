@@ -148,7 +148,7 @@ stuck.colorSpace = THREE.SRGBColorSpace; stuck.anisotropy = 8;
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), new THREE.ShadowMaterial({color: '#2b2320', opacity: .26})); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
 const dim = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {t: {value: under}, k: {value: 0}}, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform sampler2D t;uniform float k;varying vec2 u;void main(){vec2 e=min(u,1.-u);float a=clamp((.97-texture2D(t,u).r)*.62,0.,.6)*smoothstep(0.,.16,min(e.x,e.y))*k;gl_FragColor=vec4(.10,.085,.08,a);}'})); dim.rotation.x = -Math.PI / 2; dim.position.y = .004; dim.renderOrder = -1; floor.renderOrder = -2; scene.add(floor, dim);
 
-const early = !calm && !small.matches; let ready = false;
+const early = !calm && !small.matches; let ready = false, staged = false; cv.style.visibility = 'hidden';   // drawn out of sight, to warm up, until the parts are where the opening starts
 
 /* ---- where things are, as in the model */
 const bt = Math.atan(1.5 / 2.25), LY = -.6, HX = .62, CW = 2.62, CH = CW * .48, up = V(0, Math.cos(bt), -Math.sin(bt)), outw = V(0, Math.sin(bt), Math.cos(bt));
@@ -237,9 +237,9 @@ const fly = [['foot', V(-9, 0, 1), 0], ['base', early ? V(13, 3.4, 0) : V(-9, 1.
 const keys = Object.keys(part).filter(k => k.startsWith('key') && k !== 'keyboard').map(k => part[k]), _ = Object.values(part).forEach(o => home.set(o, o.position.clone()));
 async function open() {
   busy = true;
-  if (calm) { dim.material.uniforms.k.value = 1; const c = newCard(); NAME.forEach((l, i) => { c.row = i; c.n = 0; if (i) c.col++; for (const ch of l) print(c, ch); }); bed.add(c.m); await present(c, true); ready = true; busy = false; return; }
+  if (calm) { staged = true; dim.material.uniforms.k.value = 1; const c = newCard(); NAME.forEach((l, i) => { c.row = i; c.n = 0; if (i) c.col++; for (const ch of l) print(c, ch); }); bed.add(c.m); await present(c, true); ready = true; busy = false; return; }
   const go0 = [], put = (o, off, turn = 0) => (k) => { o.position.copy(home.get(o)).addScaledVector(off, 1 - k); if (o !== part.drum) o.rotation.y = turn * (1 - k); o.visible = k > 0; };
-  const inside_ = early && await Promise.race([works().then(() => true, () => false), new Promise(r => setTimeout(r, 6000, false))]), lag = inside_ ? 1500 : 0;
+  const inside_ = early && await Promise.race([works().then(() => true, () => false), new Promise(r => setTimeout(r, 6000, false))]), lag = inside_ ? 1500 : 0; staged = true;
   if (inside_) { ['frame', 'gear0', 'gear1', 'gear2', 'gear3', 'gear4', 'gear5', 'gear6', 'gear7', 'bridge', 'stackdrive', 'interposer', 'punchdrive', 'motor', 'program', 'ribbon', 'feed', 'wiring'].forEach((n, i) => { const o = inner[n], g = n.startsWith('gear'), f = k => { o.position.copy(home.get(o)); if (n === 'frame') o.position.x -= (1 - k) * 12; else { o.position.x += (1 - k) * 13; o.position.y += Math.min(1, (1 - k) * 5) * (g ? .5 : 1.1); } o.visible = k > 0; if (g) o.rotation.y = (1 - k) * 5; }; f(0); go0.push(tween(g ? 480 : 620, f, land, i * 78 + (i > 8 ? 60 : 0))); });
     ['contacts', 'stems'].forEach((n, i) => { const o = inner[n], f = k => { o.position.copy(home.get(o)); o.position.x += (1 - k) * 9; o.visible = k > 0; }; f(0); go0.push(tween(700, f, land, 900 + i * 180)); }); }
   const o_ = k => { part.base.position.y = home.get(part.base).y + 3.1 * Math.min(1, (1 - k) * 6); };
@@ -344,7 +344,7 @@ function frame(t) {
   if (named && named.m.parent === scene && !carried) { const w = hot === named ? 1 : 0, v = named.up || 0; named.up = go(v, w, 14); if (!tweens.size && v !== named.up) named.m.position.copy(leanTo.p).add(off(named.m)).addScaledVector(V(0, .16, .10), named.up); }
   if (boom && !calm && toy('power').on && opened) { moving = true; const w = dt * .0009; for (let i = 0; i < 8; i++) inner['gear' + i]?.rotateY((i % 2 ? -1 : 1) * w * 50 / TEETH[i]); part.drum.rotateY(w * .5); }
   yaw = go(yaw, yawTo, 9); pitch = go(pitch, pitchTo, 9); { const r = clamp((yaw + .36) / 1.46, 0, 1), l = clamp((-.36 - yaw) / .99, 0, 1), aside = (W > 620 ? W * (.10 * l - .22 * r) : W * (.04 * l - .16 * r)) * (1 - boom); const vx = -lerp(sx, wide.sx, boom) - aside, vy = -lerp(sy, wide.sy, boom); if (vx !== view[0] || vy !== view[1]) { view = [vx, vy]; cam.setViewOffset(W, H, vx, vy, W, H); } } px = go(px, pxTo, 5); py = go(py, pyTo, 5); place(yaw + px, pitch + py, lerp(dist, wide.d, boom)); hold(); if (carried) carry();
-  renderer.shadowMap.autoUpdate = boom < 1 || !!carried || tweens.size > 0 || guides.some(g => g.lift > 0 && g.lift < 1); renderer.render(scene, cam); label(); slot.classList.add('is-live'); hero.classList.add('has-machine');
+  renderer.shadowMap.autoUpdate = boom < 1 || !!carried || tweens.size > 0 || guides.some(g => g.lift > 0 && g.lift < 1); renderer.render(scene, cam); label(); if (staged && cv.style.visibility) { cv.style.visibility = ''; slot.classList.add('is-live'); hero.classList.add('has-machine'); }
   still = moving ? 0 : still + 1; if (still < 3 && seen) awake = requestAnimationFrame(frame); else last = 0;
 }
 let carried = false, seen = true; new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(hero);
