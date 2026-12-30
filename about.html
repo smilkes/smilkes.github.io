@@ -11,11 +11,17 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@800&family=League+Gothic&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=56">
 <link rel="stylesheet" href="assets/motion.css?v=15">
+<link rel="stylesheet" href="paper/paper.css?135">
+<link rel="stylesheet" href="paper/about.css?135">
+<link rel="stylesheet" href="paper/typed.css?135">
+<link rel="stylesheet" href="paper/combos.css?135">
+<script src="paper/combos.js?135"></script>
 </head>
 <body class="pg-about">
+<canvas class="wet" data-shader="watercolor" aria-hidden="true"></canvas>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
@@ -27,67 +33,70 @@
 <main id="main">
 
 <section class="hero"><div class="wrap">
-  <div class="feature" style="grid-template-columns:minmax(0,1fr) auto;align-items:end">
+  <div class="feature about-top">
     <div>
       <p class="eyebrow">About</p>
-      <h1 class="display">Researcher, designer, <em>artist.</em></h1>
+      <h1 class="display"><span class="line">Researcher, creative,</span> <span class="wood" style="--n:6.5;color:var(--ink,#1d1b1a)">maker.</span> </h1>
     </div>
-    <img src="assets/avatar.jpg" alt="Hand-drawn self-portrait of Sara" width="160" height="160" style="width:160px;height:160px;border-radius:50%;background:#fff;border:1px solid var(--rule)">
+    <div class="portrait"><img src="paper/portrait.jpg" alt="Hand-drawn self-portrait of Sara" width="800" height="800"></div>
   </div>
 </div></section>
 
-<section class="wrap"><div class="rows">
-  <div class="row reveal"><h2 class="eyebrow">How I work</h2><div class="body prose">
+<section class="wrap"><div class="sheet" data-dry>
+  <section class="part"><h2 class="eyebrow">How I work</h2>
+    <div class="item">
     <h3>Understanding systems. Making them differently.</h3>
     <p>I work across research, design, and technology, studying how systems take shape in everyday life and participating in their development. Trained as an artist and researcher, I bring an investigative and creative approach to both understanding and building technology.</p>
     <p>I pick methods to fit the question: qualitative depth, quantitative analysis, participatory design and hands-on building.</p>
-  </div></div>
-  <div class="row reveal"><p class="eyebrow" aria-hidden="true"></p><div class="body prose">
+    </div>
+    <div class="item">
     <h3>Design is a relationship.</h3>
     <p>Technology doesn’t just support people’s work. It reorganizes it, and people absorb, resist and route around that pressure. Design research and product development are relationships made of that complexity, between people, their work and the systems around them, so trust and context have to be negotiated carefully.</p>
-  </div></div>
-  <div class="row reveal"><p class="eyebrow" aria-hidden="true"></p><div class="body prose">
+    </div>
+    <div class="item">
     <h3>Build to understand.</h3>
     <p>I build things to see what people do with them. Making is part of how I research, and what people do with a prototype, a sketch or a tool is part of the answer.</p>
-  </div></div>
-  <div class="row reveal"><p class="eyebrow" aria-hidden="true"></p><div class="body prose">
+    </div>
+    <div class="item">
     <h3>Build the infrastructure, not just the study.</h3>
     <p>Alongside conducting research, I develop the infrastructure through which this work happens, making complex evidence accessible, inspectable and useful in collaborative decision-making.</p>
-  </div></div>
-
-  <div class="row reveal"><h2 class="eyebrow">Experience</h2><div class="body"><div class="timeline">
-    <div class="tl"><span class="org">CU Boulder, Office of Information Technology</span><span class="yr">2026–</span><span class="role">Lead UX Researcher (Research &amp; Insights Manager)</span></div>
-    <div class="tl"><span class="org">SKA Labs</span><span class="yr">2026–</span><span class="role">UX Research &amp; Strategy Advisor (part-time)</span></div>
-    <div class="tl"><span class="org">Georgia Tech</span><span class="yr">2019–2026</span><span class="role">Lead researcher, doctoral program on platform labor and AI tools</span></div>
-    <div class="tl"><span class="org">Georgia Tech, Digital Media program</span><span class="yr">2023</span><span class="role">UX Researcher &amp; Digital Strategist</span></div>
-    <div class="tl"><span class="org">Meta, Integrity org</span><span class="yr">2022</span><span class="role">UX Researcher (Intern)</span></div>
-    <div class="tl"><span class="org">Georgia Tech</span><span class="yr">2021–2022</span><span class="role">Instructor of Record: Interaction Design, Visual Design</span></div>
-    <div class="tl"><span class="org">MilliporeSigma</span><span class="yr">2021</span><span class="role">Marketing Funnel Analytics Intern, UX Research &amp; Data Strategy</span></div>
-  </div></div></div>
-
-  <div class="row reveal"><h2 class="eyebrow">Education</h2><div class="body"><div class="timeline">
-    <div class="tl"><span class="org">Georgia Tech</span><span class="yr">2026</span><span class="role">Ph.D., Digital Media</span></div>
-    <div class="tl"><span class="org">Georgia Tech</span><span class="yr">2021</span><span class="role">M.S., Digital Media</span></div>
-    <div class="tl"><span class="org">Northwestern University</span><span class="yr">2017</span><span class="role">M.F.A., Art Theory &amp; Practice</span></div>
-    <div class="tl"><span class="org">Universidad de los Andes</span><span class="yr">2011</span><span class="role">B.F.A., minor in Psychology</span></div>
-  </div></div></div>
-
-  <div class="row reveal"><h2 class="eyebrow">Recognition</h2><div class="body"><div class="timeline">
-    <div class="tl"><span class="org">Best Paper Award, CHIWORK</span><span class="yr">2022</span><span class="role">Trash Work Futures: A Design Fiction</span></div>
-    <div class="tl"><span class="org">Google Award for Inclusion Research</span><span class="yr">2023</span><span class="role">Doctoral research program</span></div>
-    <div class="tl"><span class="org">Best Online TA Award, Georgia Tech</span><span class="yr">2021</span><span class="role">Teaching</span></div>
-  </div></div></div>
-
-  <div class="row reveal"><h2 class="eyebrow">Methods &amp; tools</h2><div class="body prose">
-    <p><strong>Qualitative.</strong> Ethnography and digital ethnography, in-depth interviews, focus groups, participant observation, Jobs-to-be-Done, graphic elicitation, participatory and arts-based research, concept and usability testing.</p>
-    <p><strong>Quantitative.</strong> Survey design and audits, behavioral analytics, descriptive and inferential statistics, segmentation, dashboarding.</p>
-    <p><strong>Tools.</strong> SQL, Tableau, Python (pandas, PySpark), R, STATA, Qualtrics, Figma, Adobe Suite, Google Analytics, HTML and CSS.</p>
-  </div></div>
-
-  <div class="row reveal"><h2 class="eyebrow">Where it started</h2><div class="body prose">
-    <p>My research on resale started long before the PhD: in the Sunday flea markets of Bogotá, where the first thing I ever sold on eBay, a 1960s collectible Barbie shipped from Colombia, paid for my first laptop.</p>
-    <p>Before research, I made art about algorithms, platforms and surveillance. <a href="art.html#night">See the art practice</a>.</p>
-  </div></div>
+    </div>
+  </section>
+  <section class="part listed"><h2 class="eyebrow">Methods &amp; tools</h2>
+    <div class="tl"><h3 class="yr">Qualitative.</h3><p class="role">Ethnography and digital ethnography, in-depth interviews, focus groups, participant observation, Jobs-to-be-Done, graphic elicitation, participatory and arts-based research, concept and usability testing.</p></div>
+    <div class="tl"><h3 class="yr">Quantitative.</h3><p class="role">Survey design and audits, behavioral analytics, descriptive and inferential statistics, segmentation, dashboarding.</p></div>
+    <div class="tl"><h3 class="yr">Tools.</h3><p class="role">SQL, Tableau, Python (pandas, PySpark), R, STATA, Qualtrics, Figma, Adobe Suite, Google Analytics, HTML and CSS.</p></div>
+  </section>
+  <section class="part listed"><h2 class="eyebrow">Experience</h2>
+    <div class="tl"><span class="yr">2026–</span><span class="org">CU Boulder, Office of Information Technology</span><span class="role">Lead UX Researcher (Research &amp; Insights Manager)</span></div>
+    <div class="tl"><span class="yr">2026–</span><span class="org">SKA Labs</span><span class="role">UX Research &amp; Strategy Advisor (part-time)</span></div>
+    <div class="tl"><span class="yr">2019–2026</span><span class="org">Georgia Tech</span><span class="role">Lead researcher, doctoral program on platform labor and AI tools</span></div>
+    <div class="tl"><span class="yr">2023</span><span class="org">Georgia Tech, Digital Media program</span><span class="role">UX Researcher &amp; Digital Strategist</span></div>
+    <div class="tl"><span class="yr">2022</span><span class="org">Meta, Integrity org</span><span class="role">UX Researcher (Intern)</span></div>
+    <div class="tl"><span class="yr">2021–2022</span><span class="org">Georgia Tech</span><span class="role">Instructor of Record: Interaction Design, Visual Design</span></div>
+    <div class="tl"><span class="yr">2021</span><span class="org">MilliporeSigma</span><span class="role">Marketing Funnel Analytics Intern, UX Research &amp; Data Strategy</span></div>
+  </section>
+  <section class="part listed"><h2 class="eyebrow">Education</h2>
+    <div class="tl"><span class="yr">2026</span><span class="org">Georgia Tech</span><span class="role">Ph.D., Digital Media</span></div>
+    <div class="tl"><span class="yr">2021</span><span class="org">Georgia Tech</span><span class="role">M.S., Digital Media</span></div>
+    <div class="tl"><span class="yr">2017</span><span class="org">Northwestern University</span><span class="role">M.F.A., Art Theory &amp; Practice</span></div>
+    <div class="tl"><span class="yr">2011</span><span class="org">Universidad de los Andes</span><span class="role">B.F.A., minor in Psychology</span></div>
+  </section>
+  <section class="part listed"><h2 class="eyebrow">Recognition</h2>
+    <div class="tl"><span class="yr">2022</span><span class="org">Best Paper Award, CHIWORK</span><span class="role">Trash Work Futures: A Design Fiction</span></div>
+    <div class="tl"><span class="yr">2023</span><span class="org">Google Award for Inclusion Research</span><span class="role">Doctoral research program</span></div>
+    <div class="tl"><span class="yr">2021</span><span class="org">Best Online TA Award, Georgia Tech</span><span class="role">Teaching</span></div>
+  </section>
+  <section class="part"><h2 class="eyebrow">Where it started</h2>
+    <div class="item doll">
+    <figure><img src="assets/barbie.jpg" alt="Close-up of a vintage Barbie with side-parted cinnamon hair, blue eyeshadow and pale lips" width="1000" height="958" loading="lazy" decoding="async"><figcaption>American Girl side-part Barbie, mid-1960s</figcaption></figure>
+    <h3>In 2015, I sold an old doll for $1,500.</h3>
+    <p>I had purchased it for about $20 at Errata, an antique store in Bogotá, from its original owner. I discovered the doll’s collector value through online forums and reference guides. Realizing what it was worth made me feel both lucky and uneasy.</p>
+    <p>When I decided to move to the United States to pursue an MFA, the doll changed categories. It became an asset, “an item” I could liquidate to fund a laptop, application fees, and part of my flight.</p>
+    <p>Parting with it felt almost ritualistic, like trading a secret for access to global mobility.</p>
+    <p><a href="dissertation.html">Read about the dissertation</a></p>
+    </div>
+  </section>
 </div></section>
 <div style="height:clamp(56px,7vw,96px)"></div>
 
@@ -101,7 +110,7 @@
       <a class="btn dark" href="mailto:milkes.sara@gmail.com">Email me <span class="arrow">→</span></a>
       <a class="btn" href="https://www.linkedin.com/in/sara-milkes/">LinkedIn <span class="arrow">↗</span></a>
       <a class="btn" href="https://scholar.google.com/citations?user=Q3S-cNwAAAAJ&hl=en">Google Scholar <span class="arrow">↗</span></a>
-      <a class="btn" href="assets/resume.pdf">Résumé <span class="arrow">↗</span></a>
+      <a class="btn" href="https://github.com/smilkes">GitHub <span class="arrow">↗</span></a>
     </div>
     <div class="foot">
       <span>© 2026 Sara Milkes Espinosa</span>
@@ -111,5 +120,13 @@
 </section>
 <script src="assets/site.js?v=32"></script>
 <script src="assets/motion.js?v=8"></script>
+<script src="paper/paper.js?135"></script>
+<script>window.WATERCOLOR={textFade:.4,brushSize:.046}</script>
+<script src="paper/watercolor.js?135"></script>
+<script src="paper/pinpoint.js?135"></script>
+<script src="paper/archive.js?135"></script>
+<script src="paper/wash.js?135"></script>
+<script src="paper/typed.js?135"></script>
+<script src="paper/about.js?135"></script>
 </body>
 </html>

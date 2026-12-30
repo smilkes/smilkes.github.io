@@ -11,9 +11,14 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@800&family=League+Gothic&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=56">
 <link rel="stylesheet" href="assets/motion.css?v=15">
+<link rel="stylesheet" href="paper/paper.css?135">
+<link rel="stylesheet" href="paper/trace.css?135">
+<link rel="stylesheet" href="paper/typed.css?135">
+<link rel="stylesheet" href="paper/combos.css?135">
+<script src="paper/combos.js?135"></script>
 </head>
 <body class="pg-xylocode">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,24 +31,24 @@
 </header>
 <main id="main">
 <section class="case-hero"><div class="wrap">
-  <a class="back" href="art.html#day">← Studio</a>
+  <a class="back" href="index.html#projects">← Back to the archive</a>
   <div class="grid">
     <div class="media pad"><img src="assets/xylocode/ca28c0_59fce2d933ae411da2f38236e81992c7f002.jpg" alt="Xylocode web interface: emitters shoot balls that make sounds on geometric constructions" width="1400" height="850"></div>
     <div>
       <p class="eyebrow">Georgia Tech · Expressive Machinery Lab · Research through design</p>
-      <h1>Xylocode: learning computer science with music</h1>
+      <h1><span class="wood" style="--n:8.5">Xylocode:</span> <span class="line">learning computer science with music</span> </h1>
       <dl class="facts"><dt>Role</dt><dd>Lead researcher</dd><dt>Timeline</dt><dd>2020–2021</dd><dt>Team</dt><dd>Chloe Choi, Lauren McCall, Michael Fewkes, Tom Mcklin, Taneisha Lee, Erin Truesdell</dd><dt>Advisors</dt><dd>Brian Magerko, PhD and Jason Freeman, PhD</dd></dl>
       <p class="callout">Deployed in schools through Amazon Future Engineer, reaching 150+ children.</p>
     </div>
   </div>
 </div></section>
 <section class="wrap"><div class="rows"><div class="row reveal"><h2 class="eyebrow">The project</h2><div class="body prose"><p>Responding to research in psychology and cognitive science on the role of emotion and creativity in learning, Xylocode lets children in K-12 explore computer science concepts collaboratively through music and spatial reasoning. It grew out of TuneTable, an NSF-funded project of the Expressive Machinery Lab designed for museums; Xylocode became its next iteration, first as a tangible tabletop and then, when COVID closed the museums, as a web experience.</p><figure class="fig"><div class="frame"><img src="assets/xylocode/TUNETABLEHISTORY.jpg" alt="Timeline of the TuneTable project history leading to Xylocode" width="1302" height="678" loading="lazy" decoding="async"></div><figcaption>The TuneTable lineage that Xylocode built on.</figcaption></figure></div></div><div class="row reveal"><h2 class="eyebrow">The challenge</h2><div class="body prose"><p>The design challenge was matching music-making systems to computer science concepts in ways that are collective, fun, and immediately comprehensible. Without a synthesis of previous iterations, it was hard to tell which system features had worked. The new design also had to fit the technical constraints of a multitouch capacitive table, and, with grant funding nearing its end, support a rigorous evaluation. Then COVID redefined the scope entirely.</p></div></div><div class="row reveal"><h2 class="eyebrow">Research first</h2><div class="body prose"><p>I ran a focused literature review of the project’s prior publications and unpublished evaluation records, complemented with literature on related systems (Osmo, Scratch), CS education, and HCI in museums. I interviewed three experts involved in earlier TuneTable iterations to cross-validate findings and inherit their design heuristics. And I gathered requirements from the project directors and the evaluation team, whose APEX coding system (physical interaction, intellectual engagement, emotional engagement) set the evaluation criteria.</p><p><strong>Design specifications:</strong> measurable CS concepts · immediate apprehensibility · a 5-minute interaction for the tangible version, 15 minutes for the web · abundant visual feedback · adaptable learning goals · extensive alpha testing.</p><figure class="fig"><div class="frame"><img src="assets/xylocode/weislingdrawing.jpg" alt="Sketch drawn during an expert interview with a former TuneTable researcher" width="1216" height="938" loading="lazy" decoding="async"></div><figcaption>Sketch from an expert interview with a former researcher on the TuneTable project.</figcaption></figure></div></div><div class="row reveal"><h2 class="eyebrow">Two systems</h2><div class="body prose"><h3>Pre-COVID: the tangible version</h3><p>A physically engaging experience for museums: groups of children collectively manipulate tangible objects to modify the system’s rules, learning conditionals, booleans, variables, and arrays alongside rhythm and composition.</p><figure class="fig"><div class="fig-row"><img src="assets/xylocode/ca28c0_8457b467293840339f9b46727ef414a6f000.jpg" alt="The tangible Xylocode tabletop prototype" width="1126" height="900" loading="lazy" decoding="async"><img src="assets/xylocode/IMG_20210102_141708_edited.jpg" alt="Physical prototyping of the conductive tangibles" width="976" height="696" loading="lazy" decoding="async"></div><figcaption>The tangible tabletop and physical prototyping of conductive tangibles. <a class="link" href="https://vimeo.com/394107528">Watch the demo</a>.</figcaption></figure><h3 style="margin-top:36px">Post-COVID: the web version</h3><p>I led the redesign for the browser: single-user interaction on a laptop or tablet, a stronger narrative (users help voiceless birds sing with a deconstructed xylophone), tutorials carrying the educational content, and a logging backend recording every interaction for analysis.</p><p><a href="https://xylocode.lmc.gatech.edu/">Try it live</a> or <a href="https://vimeo.com/440809631">watch the tutorial</a>.</p></div></div><div class="row reveal"><h2 class="eyebrow">How it was built</h2><div class="body prose"><p>Cycles of paper prototyping, design critique, agile development, and weekly review with a multidisciplinary lab. I managed the project with a traceability test matrix coordinating requirements, features, bugs, and UX needs; ran a decision matrix to choose between four interaction paradigms for the code boxes; and jumped into Unity development when needed.</p><figure class="fig"><div class="fig-row"><img src="assets/xylocode/Screen_Shot_2020-12-29_at_12_49_31_AM_pn.jpg" alt="Early user interface sketches" width="982" height="746" loading="lazy" decoding="async"><img src="assets/xylocode/ca28c0_70e8bc3f67c14adca3adb11df6e5e4fb~mv2.jpg" alt="The lab during a weekly design review" width="640" height="640" loading="lazy" decoding="async"></div><figcaption>Early UI sketches and the weekly review process.</figcaption></figure></div></div><div class="row reveal"><h2 class="eyebrow">Testing &amp; evaluation</h2><div class="body prose"><p>Six alpha-testing sessions (three black-box, three white-box) surfaced bugs and usability issues before COVID paused the tangible build. For the web version, I ran four usability sessions with children in the target age range to establish benchmarks and refine the instruments. Beta testing shipped with pre/post surveys (demographics, interest formation on Likert scales, illustrated content-retention questions) and a logging system recording individual moves, deployed with a class of 18 elementary students during Computer Science Week in partnership with Amazon Future Engineer.</p></div></div><div class="row reveal"><h2 class="eyebrow">Impact</h2><div class="body prose"><div class="impact prose"><p>Deployed in elementary and middle schools across the US through Amazon Future Engineer, reaching 150+ children. Preliminary data suggested a positive effect on interest formation, with some indication the effect is particularly strong in girls.</p></div><p style="margin-top:22px">Observation sessions and artifact analysis surfaced four creative affordances of the system:</p><ul><li><strong>Narrative.</strong> Children create stories with the bird characters and build their environments.</li><li><strong>Symbolic.</strong> Children play with word associations and explore signifiers in their artifacts.</li><li><strong>Graphic.</strong> Children express themselves through abstract constructions and musical landscapes.</li><li><strong>Logical &amp; spatial.</strong> Children create mazes and entrap balls in geometric structures.</li></ul></div></div><div class="row reveal"><h2 class="eyebrow">Where it went</h2><div class="body prose"><p>My work on Xylocode ran from 2020 to 2021, spanning the research synthesis, both system designs, and the first deployments. The project continued at the Expressive Machinery Lab after my involvement and was later published at CHI 2024: <a href="https://dl.acm.org/doi/10.1145/3613904.3642098">Xylocode: A Novel Approach to Fostering Interest in Computer Science via an Embodied Music Simulation</a>.</p></div></div></div></section>
-<div class="wrap"><nav class="next" aria-label="More case studies">
+<div class="wrap"><a class="archive-back" href="index.html#projects"><span><span class="eyebrow">More projects</span><p class="title">Back to the archive</p></span></a><nav class="next" aria-label="More case studies">
   <a href="millipore.html"><span class="eyebrow">← Previous · MilliporeSigma</span><p class="title">Fixing the data foundations</p></a>
   <a href="autism.html"><span class="eyebrow">Next · Autism data visualization →</span><p class="title">Autism: It’s not just for boys</p></a>
 </nav></div>
 </main>
-<section class="contact" id="contact">
+<section class="contact has-shader" id="contact"><canvas class="hero-shader" data-shader="watercolor" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h2 class="h2">Let’s talk!</h2>
@@ -52,7 +57,7 @@
       <a class="btn dark" href="mailto:milkes.sara@gmail.com">Email me <span class="arrow">→</span></a>
       <a class="btn" href="https://www.linkedin.com/in/sara-milkes/">LinkedIn <span class="arrow">↗</span></a>
       <a class="btn" href="https://scholar.google.com/citations?user=Q3S-cNwAAAAJ&hl=en">Google Scholar <span class="arrow">↗</span></a>
-      <a class="btn" href="assets/resume.pdf">Résumé <span class="arrow">↗</span></a>
+      <a class="btn" href="https://github.com/smilkes">GitHub <span class="arrow">↗</span></a>
     </div>
     <div class="foot">
       <span>© 2026 Sara Milkes Espinosa</span>
@@ -62,5 +67,12 @@
 </section>
 <script src="assets/site.js?v=32"></script>
 <script src="assets/motion.js?v=8"></script>
+<script src="paper/paper.js?135"></script>
+<script src="assets/watercolor.js?v=26"></script>
+<script src="paper/pinpoint.js?135"></script>
+<script src="paper/archive.js?135"></script>
+<script src="paper/wash.js?135"></script>
+<script src="paper/typed.js?135"></script>
+<script src="paper/trace.js?135"></script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+.typed canvas{display:none;margin-left:-5px}
+.punched-titles .typed canvas{display:block}
+.punched-titles .typed canvas.room{max-width:100%}
+.punched-titles .typed-real{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.punched-titles .eyebrow.typed-label canvas,.punched-titles .versus .typed-label canvas,.punched-titles .answer .typed-label canvas,.punched-titles .kind .typed-label canvas{display:inline-block;vertical-align:-7px;margin-left:0}
+.punched-titles .card .num .typed-label canvas{display:block;margin-left:-5px}
+.punched-titles .works > *,.punched-titles .next > *{min-width:0}

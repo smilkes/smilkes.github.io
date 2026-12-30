@@ -11,9 +11,14 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@800&family=League+Gothic&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=56">
 <link rel="stylesheet" href="assets/motion.css?v=15">
+<link rel="stylesheet" href="paper/paper.css?135">
+<link rel="stylesheet" href="paper/trace.css?135">
+<link rel="stylesheet" href="paper/typed.css?135">
+<link rel="stylesheet" href="paper/combos.css?135">
+<script src="paper/combos.js?135"></script>
 </head>
 <body class="pg-millipore">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,12 +31,12 @@
 </header>
 <main id="main">
 <section class="case-hero"><div class="wrap">
-  <a class="back" href="index.html#work">← All work</a>
+  <a class="back" href="index.html#projects">← Back to the archive</a>
   <div class="grid">
     <div class="media pad"><img src="assets/millipore_watercolor.jpg" alt="Watercolor sketches of future-state dashboard layouts" width="1600" height="1066"></div>
     <div>
       <p class="eyebrow">MilliporeSigma · Summer 2021</p>
-      <h1>Making centralized reporting trustworthy by <em>fixing the data foundations</em></h1>
+      <h1><span class="line">Making centralized reporting</span> <span class="wood" style="--n:11">trustworthy</span> <span class="line">by <em>fixing the data foundations</em></span> </h1>
       <dl class="facts"><dt>Role</dt><dd>Marketing Analytics Intern, UX Research &amp; Data Strategy</dd><dt>Timeline</dt><dd>Jun – Aug 2021</dd><dt>Team</dt><dd>With a fellow analytics intern, for one business unit’s marketing communications team</dd><dt>Methods</dt><dd>Data-flow mapping, heuristic evaluation, stakeholder interviews, task analysis, Python and PySpark, fuzzy matching</dd></dl>
       <p class="callout"><strong>The decision:</strong> leadership adopted the future-state design and organizational recommendation.</p><p class="nda">This work is under NDA. The details here are the level I can share; I’m happy to walk through my approach in an interview.</p>
     </div>
@@ -62,12 +67,12 @@
 <section class="wrap block"><div class="block-head reveal"><p class="eyebrow">Options I tested</p><h2 class="h2">Buy a tool, or <em>match the data</em>?</h2></div><div class="rows"><div class="row reveal"><h2 class="eyebrow">A third-party platform</h2><div class="body prose"><p>Managers asked for a marketing data platform that promised automated integration. We researched it and met with the company’s data science team, and recommended against it: it would still need consistent IDs, it would add another layer to an already opaque data flow, it would deepen dependence on one vendor, and it raised privacy concerns about the vendor learning from company data.</p></div></div><div class="row reveal"><h2 class="eyebrow">Matching names automatically</h2><div class="body prose"><p>We reviewed the literature on automated data harmonization (direct matching, fuzzy matching, NLP and machine learning) then ran a fuzzy-matching experiment linking campaign names between the CRM and the campaign plans, with the open-source library FuzzyWuzzy. Partial-ratio matching at a 70% threshold worked best, but still returned spurious pairs. It could speed up matching, not replace a person checking it.</p></div></div></div></section>
 <section class="wrap block"><div class="block-head reveal"><p class="eyebrow">Re-scoping and design</p><h2 class="h2">Fix the foundations, <em>then</em> the dashboard</h2></div><div class="rows"><div class="row reveal"><h2 class="eyebrow">The pivot</h2><div class="body prose"><p>Halfway through, it was clear the data wrangling would take longer than planned, key channel data was missing, and uneven tagging made automatic connection impossible. I re-scoped: we advanced the data infrastructure as far as it could go and delivered a design for the dashboard to build once the data was ready, instead of shipping an incomplete one.</p></div></div><div class="row reveal"><h2 class="eyebrow">Design principles</h2><div class="body prose"><ul class="plain-list"><li><span class="ast" aria-hidden="true"></span><span><strong>Useful:</strong> complement the platforms, which already show the best per-channel numbers, with a cross-channel summary.</span></li><li><span class="ast" aria-hidden="true"></span><span><strong>Usable:</strong> one long scrolling page, a few header filters and buttons, a consistent color scheme.</span></li><li><span class="ast" aria-hidden="true"></span><span><strong>Scalable:</strong> built on the existing data lake, so it grows with better tagging.</span></li><li><span class="ast" aria-hidden="true"></span><span><strong>Transparent:</strong> show where every number comes from.</span></li></ul></div></div><div class="row reveal"><h2 class="eyebrow">Questions it answers</h2><div class="body prose"><ul class="plain-list"><li><span class="ast" aria-hidden="true"></span><span>How are campaigns doing at a high level, and which are hitting targets?</span></li><li><span class="ast" aria-hidden="true"></span><span>Which tactics work best for which kinds of campaign?</span></li><li><span class="ast" aria-hidden="true"></span><span>What do leads have in common, and what are the seasonal trends?</span></li><li><span class="ast" aria-hidden="true"></span><span>How can we set benchmarks, and capture ROI beyond reach and engagement?</span></li></ul></div></div></div><figure class="fig"><div class="frame"><img src="assets/millipore/mockup_overview.jpg" alt="Dashboard mockup: summary numbers, reach by channel, metrics over time, top campaigns and a performance map, with placeholder data" width="1100" height="968" loading="lazy" decoding="async"></div><figcaption>The overview mockup, one of four designs alongside ROI, campaign scorecard and tactical breakdown views. Numbers are placeholders.</figcaption></figure></section>
 <section class="wrap block"><div class="rows"><div class="row reveal"><h2 class="eyebrow">Recommendations</h2><div class="body prose"><ul class="plain-list"><li><span class="ast" aria-hidden="true"></span><span>Standardize campaign naming across platforms first, then tactic IDs, and make the key fields mandatory.</span></li><li><span class="ast" aria-hidden="true"></span><span>Train managers on the data lake and the dashboards, including basic data visualization literacy.</span></li><li><span class="ast" aria-hidden="true"></span><span>Create a dedicated data architect role to own data quality from each platform into the lake.</span></li></ul></div></div><div class="row reveal"><h2 class="eyebrow">Impact</h2><div class="body prose"><div class="impact prose"><p>Leadership adopted the future-state design and the organizational recommendation, presented to stakeholders up to the C-suite, along with guidelines aligning the digital organization around customer personas and customer experience.</p></div></div></div><div class="row reveal"><h2 class="eyebrow">Reflection</h2><div class="body prose"><p>The dashboard friction was really a process problem. Tracing it upstream, to naming, tagging and who owns the data, mattered more than any chart I could design.</p></div></div></div></section>
-<div style="height:clamp(40px,5vw,72px)"></div><div class="wrap"><nav class="next" aria-label="More case studies">
+<div style="height:clamp(40px,5vw,72px)"></div><div class="wrap"><a class="archive-back" href="index.html#projects"><span><span class="eyebrow">More projects</span><p class="title">Back to the archive</p></span></a><nav class="next" aria-label="More case studies">
   <a href="ska.html"><span class="eyebrow">← Previous · SKA Labs</span><p class="title">Research that changed what we’re building</p></a>
   <a href="xylocode.html"><span class="eyebrow">Next · Xylocode →</span><p class="title">Learning computer science with music</p></a>
 </nav></div>
 </main>
-<section class="contact" id="contact">
+<section class="contact has-shader" id="contact"><canvas class="hero-shader" data-shader="watercolor" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h2 class="h2">Let’s talk!</h2>
@@ -76,7 +81,7 @@
       <a class="btn dark" href="mailto:milkes.sara@gmail.com">Email me <span class="arrow">→</span></a>
       <a class="btn" href="https://www.linkedin.com/in/sara-milkes/">LinkedIn <span class="arrow">↗</span></a>
       <a class="btn" href="https://scholar.google.com/citations?user=Q3S-cNwAAAAJ&hl=en">Google Scholar <span class="arrow">↗</span></a>
-      <a class="btn" href="assets/resume.pdf">Résumé <span class="arrow">↗</span></a>
+      <a class="btn" href="https://github.com/smilkes">GitHub <span class="arrow">↗</span></a>
     </div>
     <div class="foot">
       <span>© 2026 Sara Milkes Espinosa</span>
@@ -86,5 +91,12 @@
 </section>
 <script src="assets/site.js?v=32"></script>
 <script src="assets/motion.js?v=8"></script>
+<script src="paper/paper.js?135"></script>
+<script src="assets/watercolor.js?v=26"></script>
+<script src="paper/pinpoint.js?135"></script>
+<script src="paper/archive.js?135"></script>
+<script src="paper/wash.js?135"></script>
+<script src="paper/typed.js?135"></script>
+<script src="paper/trace.js?135"></script>
 </body>
 </html>

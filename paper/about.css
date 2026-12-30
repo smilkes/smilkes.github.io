@@ -1,0 +1,44 @@
+/* About: the portrait in the watercolor, and everything else on one long printout */
+.hero .about-top{grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important}
+.portrait{position:relative;width:clamp(200px,22vw,300px);aspect-ratio:1}
+.about-top .portrait img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none!important;mix-blend-mode:multiply;pointer-events:none;user-select:none}
+.pg-about .hero{padding-bottom:40px!important}
+/* one sheet of wet paper behind the whole page. The printout lies on top of it and stays dry */
+.wet{position:fixed;inset:0;z-index:-1;width:100%;height:100vh;display:block;pointer-events:none}
+.pg-about main,.pg-about .contact{background:none!important}
+
+/* one sheet: feed holes down both sides, dates and labels on the left, items on the right, the rest of the paper folded below */
+.sheet{--strip:40px;--pad:clamp(66px,6.4vw,84px);--date:clamp(132px,16vw,190px);--rule:rgba(60,45,50,.17);position:relative;margin:8px 0 30px;max-width:1000px;padding:20px var(--pad) 40px;
+  --step:30px;--hole:5.9px;isolation:isolate;                      /* the holes are cut out of the paper (::before), so the watercolor shows through them */
+  --rim:radial-gradient(circle at calc(var(--strip)/2 + 1px) calc(var(--step)/2 + 2px),transparent calc(var(--hole) - 2.6px),rgba(50,35,40,.30) calc(var(--hole) + 1.4px),transparent calc(var(--hole) + 1.9px));
+  background:var(--rim) 0 0/var(--strip) var(--step) repeat-y,var(--rim) 100% 0/var(--strip) var(--step) repeat-y;
+  box-shadow:0 0 0 1px rgba(40,25,30,.09),0 5px 0 -1px #f3f0ec,0 6px 0 -1px #bdb6b4,0 10px 0 -2px #faf8f5,0 11px 0 -2px #bdb6b4,0 26px 26px -8px rgba(40,25,30,.3)}
+.sheet::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  --ring:radial-gradient(circle at 50% 50%,transparent var(--hole),#a39d9e calc(var(--hole) + .2px) calc(var(--hole) + .8px),transparent calc(var(--hole) + 1.3px));
+  background:var(--ring) 0 0/var(--strip) var(--step) repeat-y,var(--ring) 100% 0/var(--strip) var(--step) repeat-y,repeating-linear-gradient(rgba(90,80,80,.4) 0 3px,transparent 3px 7px) var(--strip) 0/1px 100% no-repeat,repeating-linear-gradient(rgba(90,80,80,.4) 0 3px,transparent 3px 7px) calc(100% - var(--strip)) 0/1px 100% no-repeat,#fefdfb;
+  --cut:radial-gradient(circle at 50% 50%,transparent calc(var(--hole) - .3px),#000 calc(var(--hole) + .3px));
+  -webkit-mask:var(--cut) 0 0/var(--strip) var(--step) repeat-y,var(--cut) 100% 0/var(--strip) var(--step) repeat-y,linear-gradient(#000,#000) 50% 0/calc(100% - 2*var(--strip) + 1px) 100% no-repeat;mask:var(--cut) 0 0/var(--strip) var(--step) repeat-y,var(--cut) 100% 0/var(--strip) var(--step) repeat-y,linear-gradient(#000,#000) 50% 0/calc(100% - 2*var(--strip) + 1px) 100% no-repeat}
+.part{display:grid;grid-template-columns:var(--date) minmax(0,1fr);column-gap:28px;padding:44px 0 36px}
+.part > .eyebrow{grid-column:1;margin:0;padding:.15em 0 0}
+.part.listed > .eyebrow{grid-column:1/-1;padding:0 0 16px}
+.item{grid-column:2;max-width:35em}.item + .item{margin-top:34px}
+.item h3{--type:22;margin:0 0 10px!important}.item p{margin:0 0 14px}.item p:last-child{margin-bottom:0}
+.sheet .tl{grid-column:1/-1;display:grid;grid-template-columns:var(--date) minmax(0,1fr)!important;gap:2px 28px;margin:0 -14px;padding:14px 14px 13px!important;border:0;border-top:1px solid var(--rule)!important;transition:background .18s}
+.sheet .tl:last-child{border-bottom:1px solid var(--rule)!important}
+.sheet .tl:hover{background:rgba(255,221,74,.42)!important}
+.sheet .tl > *{min-width:0;margin:0!important}
+.sheet .yr{--type:20;grid-column:1;grid-row:1;color:var(--sec-ink)!important}
+.sheet .org{--type:20;grid-column:2;grid-row:1}
+.sheet .role{grid-column:2;grid-row:2;color:var(--ink);max-width:35em}
+.sheet h3.yr + .role{grid-row:1}
+.doll figure{margin:0 0 26px;max-width:400px;padding:12px 12px 0;background:#fff;box-shadow:0 0 0 1px rgba(40,25,30,.1),0 5px 14px rgba(40,25,30,.16)}
+.doll img{display:block;width:100%;height:auto}.doll figcaption{padding:10px 2px 12px;font-size:16px;line-height:1.35;color:var(--muted)}
+.item a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sec-ink);text-decoration-thickness:2px;text-underline-offset:5px}
+@media (max-width:940px){.portrait{width:200px;margin:0}.sheet{margin-inline:-6px}.part{padding:34px 0 28px;column-gap:22px}.sheet .tl{column-gap:22px}}
+@media (max-width:620px){
+  .hero .about-top{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+  .sheet{--strip:26px;--step:24px;--hole:4.4px;--pad:38px;margin-inline:-14px}
+  .part{grid-template-columns:minmax(0,1fr)}.part > .eyebrow{padding-bottom:14px}.item{grid-column:1}.item h3{--type:19}
+  .sheet .tl{grid-template-columns:minmax(0,1fr)!important;margin:0 -8px;padding:12px 8px!important}
+  .sheet .org,.sheet .role,.sheet h3.yr + .role{grid-column:1;grid-row:auto}.sheet .yr,.sheet .org{--type:18}
+}

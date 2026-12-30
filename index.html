@@ -11,11 +11,9 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@800&family=League+Gothic&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=56">
 <link rel="stylesheet" href="assets/motion.css?v=15">
-<link rel="canonical" href="https://smilkes.github.io/">
-<meta property="og:url" content="https://smilkes.github.io/">
 <meta property="og:image" content="https://smilkes.github.io/assets/og-image.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,6 +21,17 @@
 <script>
 (function(){var m={"#meta":"meta.html","#dissertation":"dissertation.html","#ska":"ska.html","#millipore":"millipore.html","#research-ops":"research-ops.html"};var t=m[location.hash];if(t)location.replace(t);})();
 </script>
+<link rel="stylesheet" href="paper/paper.css?135">
+<link rel="stylesheet" href="paper/archive.css?135">
+<link rel="stylesheet" href="paper/pinpoint.css?135">
+<link rel="stylesheet" href="paper/typed.css?135">
+<link rel="stylesheet" href="paper/combos.css?135">
+<link rel="stylesheet" href="paper/opening.css?135">
+<script src="paper/combos.js?135"></script>
+<script>/* a reload starts at the top, at the machine, not where the page was last left */
+if((performance.getEntriesByType('navigation')[0]||{}).type==='reload'){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);var mine=true,top_=function(){if(mine)scrollTo({top:0,behavior:'instant'})};['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){mine=false},{once:true,passive:true})});addEventListener('DOMContentLoaded',top_);addEventListener('load',function(){top_();setTimeout(top_,60);setTimeout(top_,300);setTimeout(function(){history.scrollRestoration='auto'},1500)})}</script>
+<link rel="canonical" href="https://smilkes.github.io/">
+<meta property="og:url" content="https://smilkes.github.io/">
 </head>
 <body class="pg-index">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,24 +44,17 @@
 </header>
 <main id="main">
 
-<section class="hero has-shader"><canvas class="hero-shader" data-shader="watercolor" aria-hidden="true"></canvas><div class="wrap"><div class="hero-grid"><div class="rise">
-  <h1 class="display">Humans and technology <em>change together.</em> I help teams build products and services that grow with people.</h1>
-  <p class="lead">I’m a human-centered researcher and product strategist. I bring together field research, behavioral data, business goals and hands-on building to connect teams that work in silos, so organizations can set people-centered goals, measure them, and ship products that respond to people’s context.</p>
-  <p class="small meta-line">Lead UX Researcher, CU Boulder OIT · Meta Integrity · PhD, Georgia Tech</p>
-  <div class="btns">
-    <a class="btn dark" href="#work">Selected work <span class="arrow">↓</span></a>
-    <a class="btn" href="assets/resume.pdf">Résumé <span class="arrow">↗</span></a>
-  </div>
-</div>
-<div class="avatar-ring"><img src="assets/avatar.jpg" alt="Hand-drawn self-portrait of Sara" width="800" height="800"></div>
-</div>
+<section class="hero"><div class="wrap"><div class="by-key"><div class="rise"><h1 class="display"><span class="wood" style="--n:6">Humans</span> <span class="line">and technology</span> <span class="wood" style="--n:14">change <span>together.</span></span></h1>
+<p class="lead">I help teams build products and services that grow with people.</p>
+<p class="who">Lead UX Researcher, CU Boulder OIT<br>PhD, Georgia Tech</p></div>
+<div class="machine" data-model="paper/model/"><img src="paper/machine.webp?5" width="1209" height="789" alt="A 1960s keypunch modeled on the IBM 029, covered in stickers like a laptop: the desk machine that typed and punched computer cards. The card it has just made reads: Sara Milkes Espinosa. Lead UX Researcher, CU Boulder OIT. PhD, Georgia Tech."><nav class="machine-nav" aria-label="Cards in the keypunch"><a href="meta.html" data-color="#d63a17" data-note="Moderation AI">Meta</a><a href="research-ops.html" data-color="#4b2fe0" data-note="Research ops">CU Boulder</a><a href="dissertation.html" data-color="#0f6d78" data-note="Resale">Dissertation</a><a href="art.html" data-color="#3f7a33">Studio</a><a href="#projects" data-color="#1f1c1b" data-note="More projects">Archive</a><a href="about.html" data-card>About</a></nav></div></div>
 </div></section>
 
-<section class="section understand-band"><div class="wrap">
-  <p class="eyebrow">What I understand</p>
-  <div class="understand reveal">
+<section class="section tape" aria-label="What I understand"><div class="wrap">
+  <div class="pinpoint">
+    <h2>What I understand</h2>
     <p>How a single shared definition changes the way a system is <em>designed</em> and <em>used</em>.</p>
-    <p>Which tasks people hand to automation, which ones they quietly work around, and why.</p>
+    <p><em>Which tasks people hand to automation, which ones they quietly work around, and why.</em></p>
     <p>What a lean team needs before research can move at product speed, and how to build it.</p>
   </div>
 </div></section>
@@ -84,37 +86,24 @@
     <div class="media pad shadow"><img src="assets/diss/journey_map.jpg" alt="Journey map of a reseller’s mostly manual workflow, from sourcing to delivery" width="1800" height="1020" loading="lazy" decoding="async"></div>
     <div>
       
-      <p class="eyebrow num"><span>03</span><span>Georgia Tech · Mixed-methods research program</span></p>
-      <h2 class="title">Where marketplace automation works against the small sellers it’s built for</h2>
-      <p class="desc">Resale platforms automate pricing, listing and ranking for millions of small sellers. My research showed which of those tools sellers rely on, which they work around, and what the mismatch costs their businesses. The work earned a Google research award and a Best Paper Award.</p>
+      <p class="eyebrow num"><span>03</span><span>Dissertation · Mixed methods (Poshmark, eBay, Depop)</span></p>
+      <h2 class="title">How microbusiness ecosystems adopt and reject forms of automation</h2>
+      <p class="desc">Resale platforms have automated AI features, increasingly with LLMs. Microentrepreneurs and small secondhand business owners adopt their own platform-specific and third-party automation tools to avoid platform control and extend the technical infrastructure, reclaiming time and money. The work earned a Google research award and a Best Paper Award.</p>
       <span class="more">Read case study <span class="arrow">→</span></span>
     </div>
   </a>
 </div></section>
 
-<section class="section" id="projects" style="scroll-margin-top:64px"><div class="wrap">
-  <div class="section-head"><div><p class="eyebrow">More projects</p><h2 class="h2">Strategy, data <em>&amp; analytics.</em></h2></div></div>
-  <div class="projects">
-    <div class="proj reveal"><p class="eyebrow">SKA Labs · Advisor, part-time</p><h3>Market strategy for a pre-seed health AI venture</h3><p>Market, competitive and product-strategy research that helped the founding team refocus a cardiovascular-monitoring product on heart failure and treatment adherence.</p><a class="more" href="ska.html">Case study <span class="arrow">→</span></a></div>
-    <div class="proj reveal"><p class="eyebrow">MilliporeSigma · NDA</p><h3>Leadership adopted the data architecture I proposed</h3><p>Traced dashboard friction across 6 platforms and 29+ dashboards upstream to inconsistent campaign naming, so data fixes and system design shipped together.</p><a class="more" href="millipore.html">Case study <span class="arrow">→</span></a></div>
-    <div class="proj reveal"><p class="eyebrow">Data visualization</p><h3>192 autism studies, one sampling gap</h3><p>Interactive Tableau analysis of a CDC meta-review (1966–2020) showing how research has under-sampled girls and women.</p><a class="more" href="autism.html">Explore the dashboards <span class="arrow">→</span></a></div>
-  </div>
-</div></section>
-
-<section class="section" id="studio-band"><div class="wrap">
-  <div class="other-side reveal">
-    <canvas data-shader="iri" aria-hidden="true"></canvas>
-    <div>
-      <p class="eyebrow">The other side</p>
-      <h2 class="h2">Studio: creative technology <em>&amp; art.</em></h2>
-      <p class="lead">Builds by day, art by night. I trained as an artist (MFA, Northwestern), and I still build things to see what people do with them.</p>
-      <div class="btns"><a class="btn" href="art.html#day">Enter the studio <span class="arrow">→</span></a></div>
-    </div>
-    <div class="thumbs" aria-hidden="true">
-      <a href="art.html#malinche-masks" tabindex="-1" style="--i:0"><img src="assets/diss/masks.jpg" alt="" loading="lazy" decoding="async"></a>
-      <a href="borderland.html" tabindex="-1" style="--i:1"><img src="assets/borderland/1.jpg" alt="" loading="lazy" decoding="async"></a>
-      <a href="art.html#techne-vanitas" tabindex="-1" style="--i:.4"><img src="assets/art/techne_5.jpg" alt="" loading="lazy" decoding="async"></a>
-    </div>
+<section class="section understand-band archive" id="projects" style="scroll-margin-top:64px"><div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">More projects</p><h2 class="h2">Strategy, data <em>&amp; interactive computing.</em></h2></div></div>
+  <div class="understand">
+    <p class="punch" data-name="SKA Labs" data-tab="Strategy" data-side="SKA Labs" data-label="SKA Labs · Advisor, part-time" data-back="Market, competitive and product-strategy research that helped the founding team refocus a cardiovascular-monitoring product on heart failure and treatment adherence." data-more="Case study →" data-href="ska.html">Market strategy for a pre-seed health AI venture</p>
+    <p class="punch" data-name="MilliporeSigma" data-tab="Data" data-side="MilliporeSigma" data-label="MilliporeSigma · NDA" data-back="Traced dashboard friction across 6 platforms and 29+ dashboards upstream to inconsistent campaign naming, so data fixes and system design shipped together." data-more="Case study →" data-href="millipore.html">Leadership adopted the data architecture I proposed</p>
+    <p class="punch" data-name="Autism data" data-tab="Data" data-side="Data visualization" data-label="Data visualization" data-back="Interactive Tableau analysis of a CDC meta-review (1966–2020) showing how research has under-sampled girls and women." data-more="Explore the dashboards →" data-href="autism.html">192 autism studies, one sampling gap</p>
+    <p class="punch" data-name="Xylocode" data-tab="Interactive computing" data-side="Xylocode" data-label="Georgia Tech · 2020–2021" data-back="Children arrange code boxes that shoot balls at a deconstructed xylophone, and the rules they set become rhythm and melody." data-more="Case study →" data-href="xylocode.html">Learning computer science with music</p>
+    <p class="punch" data-name="What The Flock?" data-tab="Interactive computing" data-side="What The Flock?" data-label="Online multiplayer game · 2021" data-back="Players fly bird avatars by moving in front of their webcams, form flocks together, and build a shared soundtrack as they migrate." data-more="See it in the Studio →" data-href="art.html#what-the-flock">A game for active breaks in online classes</p>
+    <p class="punch" data-name="Laser Harp" data-tab="Interactive computing" data-side="Laser Harp" data-label="Arduino, Processing · 2019" data-back="An Arduino reads eight light sensors; breaking a beam triggers one of eight sample tracks: kick, tom, hi-hat, tabla, piano." data-more="See it in the Studio →" data-href="art.html#laser-harp">Break a beam, trigger a track</p>
+    <p class="punch" data-name="Cellular Automata Drums" data-tab="Interactive computing" data-side="Cellular Automata Drums" data-label="Generative drums · 2019" data-back="Conway’s Game of Life driving generative drum patterns, built with students in Processing, p5.js and Sonic Pi." data-more="See it in the Studio →" data-href="art.html#cellular-automata-drums">The Game of Life drives the beat</p>
   </div>
 </div></section>
 
@@ -130,7 +119,7 @@
       <a class="btn dark" href="mailto:milkes.sara@gmail.com">Email me <span class="arrow">→</span></a>
       <a class="btn" href="https://www.linkedin.com/in/sara-milkes/">LinkedIn <span class="arrow">↗</span></a>
       <a class="btn" href="https://scholar.google.com/citations?user=Q3S-cNwAAAAJ&hl=en">Google Scholar <span class="arrow">↗</span></a>
-      <a class="btn" href="assets/resume.pdf">Résumé <span class="arrow">↗</span></a>
+      <a class="btn" href="https://github.com/smilkes">GitHub <span class="arrow">↗</span></a>
     </div>
     <div class="foot">
       <span>© 2026 Sara Milkes Espinosa</span>
@@ -141,5 +130,11 @@
 <script src="assets/site.js?v=32"></script>
 <script src="assets/watercolor.js?v=26"></script>
 <script src="assets/motion.js?v=8"></script>
+<script src="paper/paper.js?135"></script>
+<script src="paper/pinpoint.js?135"></script>
+<script src="paper/archive.js?135"></script>
+<script src="paper/typed.js?135"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="paper/machine.js?135"></script>
 </body>
 </html>

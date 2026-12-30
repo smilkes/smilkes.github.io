@@ -11,9 +11,14 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@800&family=League+Gothic&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=56">
 <link rel="stylesheet" href="assets/motion.css?v=15">
+<link rel="stylesheet" href="paper/paper.css?135">
+<link rel="stylesheet" href="paper/trace.css?135">
+<link rel="stylesheet" href="paper/typed.css?135">
+<link rel="stylesheet" href="paper/combos.css?135">
+<script src="paper/combos.js?135"></script>
 </head>
 <body class="pg-autism">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +31,7 @@
 </header>
 <main id="main">
 <section class="case-hero"><div class="wrap">
-  <a class="back" href="index.html#work">← All work</a>
+  <a class="back" href="index.html#projects">← Back to the archive</a>
   <div class="grid">
     <div class="media pad"><div style="text-align:center;padding:24px">
   <p style="font:400 clamp(5rem,10vw,9rem)/.9 var(--serif);letter-spacing:-.03em">4<span style="color:var(--accent);font-style:italic"> : </span>1</p>
@@ -34,7 +39,7 @@
 </div></div>
     <div>
       <p class="eyebrow">Data visualization · CDC meta-review · Georgia Tech (CS-6370)</p>
-      <h1>Autism: It’s not just for <em>boys</em></h1>
+      <h1><span class="wood" style="--n:6.5">Autism:</span> <span class="line">It’s not just for <em>boys</em></span> </h1>
       <dl class="facts"><dt>Role</dt><dd>Data analysis, visualization, programming</dd><dt>Partner</dt><dd>Stephanie Lee (data analysis, video)</dd><dt>Tools</dt><dd>Tableau, HTML &amp; JavaScript, literature review</dd></dl>
       <p class="callout">Shedding light on females and people AFAB with ASD “hiding in plain sight”, across 192 studies from 1966 to 2020.</p>
     </div>
@@ -51,12 +56,12 @@
 <li>Mandavilli, Apoorva. “The lost girls.” Spectrum News (2015).</li>
 <li>Rivet, Tessa Taylor, and Johnny L. Matson. “Gender differences in core symptomatology in autism spectrum disorders across the lifespan.” Journal of Developmental and Physical Disabilities 23.5 (2011): 399-420.</li>
 </ul></div></div></div></section>
-<div class="wrap"><nav class="next" aria-label="More case studies">
+<div class="wrap"><a class="archive-back" href="index.html#projects"><span><span class="eyebrow">More projects</span><p class="title">Back to the archive</p></span></a><nav class="next" aria-label="More case studies">
   <a href="xylocode.html"><span class="eyebrow">← Previous · Xylocode</span><p class="title">Learning computer science with music</p></a>
   <a href="borderland.html"><span class="eyebrow">Next · Borderland Sensorium →</span><p class="title">Learning resilience from bees and flowers</p></a>
 </nav></div>
 </main>
-<section class="contact" id="contact">
+<section class="contact has-shader" id="contact"><canvas class="hero-shader" data-shader="watercolor" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow">Contact</p>
     <h2 class="h2">Let’s talk!</h2>
@@ -65,7 +70,7 @@
       <a class="btn dark" href="mailto:milkes.sara@gmail.com">Email me <span class="arrow">→</span></a>
       <a class="btn" href="https://www.linkedin.com/in/sara-milkes/">LinkedIn <span class="arrow">↗</span></a>
       <a class="btn" href="https://scholar.google.com/citations?user=Q3S-cNwAAAAJ&hl=en">Google Scholar <span class="arrow">↗</span></a>
-      <a class="btn" href="assets/resume.pdf">Résumé <span class="arrow">↗</span></a>
+      <a class="btn" href="https://github.com/smilkes">GitHub <span class="arrow">↗</span></a>
     </div>
     <div class="foot">
       <span>© 2026 Sara Milkes Espinosa</span>
@@ -75,5 +80,12 @@
 </section>
 <script src="assets/site.js?v=32"></script>
 <script src="assets/motion.js?v=8"></script>
+<script src="paper/paper.js?135"></script>
+<script src="assets/watercolor.js?v=26"></script>
+<script src="paper/pinpoint.js?135"></script>
+<script src="paper/archive.js?135"></script>
+<script src="paper/wash.js?135"></script>
+<script src="paper/typed.js?135"></script>
+<script src="paper/trace.js?135"></script>
 </body>
 </html>

@@ -1,0 +1,21 @@
+.letters-switch{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:2px;padding:5px 6px 5px 14px;background:#fff;color:#1d1b1a;border:1.5px solid #1d1b1a;font:400 16px/1 var(--caslon)}
+.letters-switch span{margin-right:8px}
+.letters-switch button{min-width:44px;height:40px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.letters-switch button:hover{text-decoration:underline;text-underline-offset:4px}
+.letters-switch button[aria-pressed=true]{background:#1d1b1a;color:#fff}
+@media print{.letters-switch{display:none}}
+
+html[data-type]{--slab:var(--caslon)}
+html[data-type] .giant{font-family:"League Gothic",Impact,sans-serif!important;font-style:normal!important}
+
+/* a and c: small labels in Caslon bold, in the page's color */
+html:is([data-type=a],[data-type=c],[data-type=ac]) :is(.eyebrow:not(.num),.versus cite,.works h3,.answer .label,.kind h3,p.k,.tile .k,.card .num > span:nth-child(2)){font:700 17px/1.4 var(--caslon)!important;letter-spacing:0!important}
+html:is([data-type=a],[data-type=c],[data-type=ac]) body:not(.pg-index) main :is(.row > .eyebrow,.block-head .eyebrow,.section-head .eyebrow,.versus cite,.answer .label,.kind h3,p.k,.tile .k,.tile .eyebrow){color:color-mix(in srgb,var(--sec-ink) 86%,var(--ink))!important}
+
+/* a: titles in League Gothic, a clear step below the one huge word */
+html:is([data-type=a],[data-type=ac]){--t-head:66px;--t-title:46px}
+html:is([data-type=a],[data-type=ac]) :is(.h2,h2.statement,.answer .big){font:400 var(--t-head)/.98 "League Gothic",Impact,sans-serif!important;text-transform:uppercase;letter-spacing:.004em!important;max-width:18em}
+html:is([data-type=a],[data-type=ac]) :is(.card.feature,.next,.archive-back) .title{font:400 var(--t-title)/1 "League Gothic",Impact,sans-serif!important;text-transform:uppercase;letter-spacing:.006em!important}
+@media (max-width:940px){html:is([data-type=a],[data-type=ac]){--t-head:47px;--t-title:37px}}
+
+@media (min-width:1100px){.letters-switch{top:88px;bottom:auto}}

@@ -1,0 +1,23 @@
+/* The two openings being compared: the live keypunch, and only text */
+.pg-index .hero{--wood:clamp(48px,6.1vw,88px);background:var(--paper);overflow:clip;padding:0}
+.pg-index .hero h1{margin:0}
+.pg-index .hero h1 .wood{font-size:var(--wood)!important;white-space:nowrap!important}.pg-index .hero h1 .wood > span{display:inline!important}
+.pg-index .hero h1 .line{font-size:clamp(24px,2.6vw,36px);line-height:1.2}
+.pg-index .hero .lead{margin:22px 0 0;max-width:23em;font-size:clamp(18px,1.5vw,21px);line-height:1.45}
+.by-text{display:grid;align-items:center;min-height:min(calc(100svh - 76px),600px)}
+.by-text .who{margin:34px 0 0!important;color:var(--muted)}
+.by-key{--w:min(clamp(100vw,calc((100svh - 76px)*1.66),102vw),1900px);min-height:max(calc(100svh - 76px),calc(var(--w)*.68));padding:clamp(20px,3.4svh,40px) 0 0}
+.pg-index .by-key{--wood:clamp(48px,6vw,96px)}
+.pg-index .by-key h1 .line{font-size:clamp(24px,2.6vw,38px)}
+.pg-index .hero .by-key .lead{margin-top:14px}
+@media (min-width:621px) and (max-width:1000px){.machine{margin-top:22px}.pg-index .hero .by-key .lead{max-width:19em}}
+.machine{position:absolute;left:calc(50% - 50vw + (100vw - min(100vw,var(--w)))/2 + 28px);top:clamp(14px,2.4svh,28px);width:calc(var(--w)*.97);aspect-ratio:790/500}
+.machine > img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;margin:0;border:0;background:none;opacity:0;mix-blend-mode:normal!important}
+.machine.is-still > img{opacity:1}
+.machine-view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.pg-index .hero{position:relative}.pg-index .hero > .wrap{position:relative;z-index:1;pointer-events:none}.pg-index .hero .rise > *{pointer-events:auto}
+.machine-nav a{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.by-key .who{display:none}
+@media (max-width:620px){.pg-index .hero,.pg-index .by-key{--wood:62px}.by-key{padding:26px 0 0;min-height:0}.machine{position:relative;left:0;top:0;width:118vw;margin:14px 0 0 -14px;aspect-ratio:1.42}.by-key .who{display:block;margin:16px 0 0!important;color:var(--muted)}.by-text{min-height:min(calc(100svh - 76px),520px)}}
+.pg-index .hero .by-key .rise,.pg-index .hero .by-key h1{width:fit-content;max-width:100%}
+.pg-index .by-key h1 .line{white-space:nowrap}

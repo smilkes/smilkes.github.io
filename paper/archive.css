@@ -1,0 +1,40 @@
+.drawer-stage{position:relative;margin:0 auto;max-width:780px}
+.drawer-stage{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.drawer-stage.is-turning,.drawer-stage.is-turning *{cursor:grabbing!important}
+.drawer-stage canvas{position:absolute;max-width:none;pointer-events:none}
+.drawer-gl{z-index:1}
+.drawer-away{position:absolute;inset:0;z-index:3;display:none}
+.is-out .drawer-away{display:block}
+.drawer-card{position:absolute;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.drawer-card.is-held{cursor:grab;touch-action:none;touch-action:pan-down}
+.drawer-card.is-held:active{cursor:grabbing}
+.drawer-link{position:absolute;z-index:5;color:transparent!important;visibility:hidden;text-decoration:none}
+.drawer-link.is-on{visibility:visible;transition:visibility 0s .5s}
+.understand .drawer-bar{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;font-size:16px;line-height:1.4;letter-spacing:0;color:var(--muted);margin:14px auto 0;max-width:none;justify-content:center;text-wrap:balance}
+.drawer-bar .drawer-back{visibility:hidden}
+.drawer-bar.is-out .drawer-back{visibility:visible}
+.drawer-back{font:inherit;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--sec-ink);padding:10px 0 3px;cursor:pointer}
+.understand .punch-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.understand{position:relative}
+.understand-band{overflow-x:clip}
+
+/* the index card's lines, laid over the drawn ones */
+.drawer-toc{position:absolute;z-index:5;visibility:hidden}
+.drawer-toc.is-on{visibility:visible;transition:visibility 0s .8s}
+.drawer-toc button{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;touch-action:pan-y}
+.drawer-toc button:hover,.drawer-toc button:focus-visible{background:linear-gradient(color-mix(in srgb,var(--sec-ink) 14%,transparent) 0 0) no-repeat 100% 0/calc(100% - var(--x)) 100%}
+.drawer-toc button:focus-visible{outline-offset:-3px}
+
+.drawer-toc .is-kind{position:absolute;left:0;z-index:1}
+.drawer-toc .is-kind:hover,.drawer-toc .is-kind:focus-visible{background:color-mix(in srgb,var(--sec-ink) 14%,transparent)}
+/* a category fanned out */
+.drawer-fan{position:absolute;inset:0;z-index:6;pointer-events:none}
+.drawer-fan button{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;pointer-events:none;transform-origin:0 0;opacity:0;clip-path:inset(0 0 88% 0);transition:transform .8s cubic-bezier(.3,.75,.25,1),clip-path .7s ease-out,opacity .15s}
+.drawer-fan button.is-up{opacity:1;clip-path:inset(-30px);pointer-events:auto}
+.drawer-fan button:disabled{pointer-events:none}
+.drawer-fan .drawer-stage canvas,.drawer-fan canvas{position:static;display:block;width:100%;height:100%;filter:drop-shadow(0 5px 9px rgba(30,20,25,.3));transition:transform .2s}
+@media (hover:hover){.drawer-fan button:hover canvas{transform:translateY(-12px)}}
+.drawer-fan button:focus-visible canvas{transform:translateY(-12px)}
+@media (prefers-reduced-motion:reduce){.drawer-fan button,.drawer-fan canvas{transition:none}}
+
+/* this card has a back */

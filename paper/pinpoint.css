@@ -1,0 +1,10 @@
+.pinpoint{position:relative}
+.pinpoint p{font:400 var(--quote)/1.32 var(--caslon);margin:0 0 var(--gap-in);max-width:24em}
+.pinpoint em{font-style:normal;color:var(--sec-ink)}
+.pinpoint.on p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.pinpoint canvas{display:block;max-width:none}
+.tape{overflow-x:clip}
+.archive .section-head{margin-bottom:calc(var(--gap-in) + 12px)}
+/* the title at the top of the sheet */
+.pinpoint h2{font:400 44px/1 "League Gothic",Impact,sans-serif!important;letter-spacing:.005em!important;text-transform:uppercase;color:#1d1b1a;margin:0 0 20px}
+.pinpoint.on{position:relative}.pinpoint.on h2{position:absolute;z-index:1;margin:0;white-space:nowrap}

@@ -1,0 +1,31 @@
+/* the "Who is the requester?" drawing on the Meta page */
+#stage{position:relative;aspect-ratio:640/480;user-select:none;-webkit-user-select:none}
+.trying #stage{touch-action:none;cursor:crosshair}
+#ink{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none}
+#ink .piece{font:400 18px var(--caslon);fill:var(--ink);transform:translate(var(--dx),var(--dy)) rotate(var(--tilt));transition:transform 3s ease-in-out}
+[data-view=shared] #ink .piece{transform:none}
+#turn.go{animation:turn 24s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+#ink .thread{fill:none;stroke:var(--sec-ink);stroke-width:3.6;stroke-linecap:round}
+#ink .light{stroke-width:2;opacity:.55}
+#rib{filter:url(#pencil)}
+#ink .tip{fill:none;stroke:var(--sec-ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+/* the three strokes follow each other: circle, into the system, on to the labeling */
+.s1{--at:.8s;--for:3.4s}.s2{--at:4.6s;--for:1.1s}.s3{--at:6.4s;--for:.8s}
+.now .s2{--at:.3s}.now .s3{--at:2s}
+#ink .rib.go .thread{stroke-dasharray:1 1;animation:run var(--for) var(--at) ease-in-out both}
+#ink .rib.go .tip{animation:print .3s calc(var(--at) + var(--for)) both}
+#ink .rib.go .s2,#ink .rib.go .s3{animation:print .1s var(--at) both}
+@keyframes run{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#ink .off{opacity:0;transition:opacity .8s}
+.paused #ink .thread,.paused #ink .tip,.paused #ink .s2,.paused #ink .s3,.paused #turn{animation-play-state:paused!important}
+.ball{fill:var(--ink);transition:transform 3s ease-in-out}
+[data-view=shared] .ball.home{transform:translate(var(--dx),var(--dy));transition-delay:7.4s}
+[data-mode=done] .ball.home{transition-delay:0s}
+.who{position:absolute;width:18.6%;transform:translateX(-50%);border:0;background:none;padding:0;color:inherit;pointer-events:none;mix-blend-mode:multiply;transition:opacity 1s;font:400 17px/1.2 var(--caslon)}
+.who img{display:block;width:100%;height:auto}
+.who span{display:block;white-space:nowrap;margin:2px -40px 0;text-align:center}
+.who.out{opacity:.28}
+.cap{position:absolute;transform:translateX(-50%);font-size:17px;line-height:1.2;text-align:center;transition:opacity 1s}
+[data-view=shared] .many{opacity:0}
+
