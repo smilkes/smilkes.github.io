@@ -286,6 +286,8 @@ html.night .contact .hero-shader{visibility:hidden}
 /* Studio as a wall: pictures first, one line each, every project on its own page */
 .works.wall{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px}
 .wall .media{aspect-ratio:1/1;overflow:hidden}.wall .media :is(img,video){width:100%;height:100%;object-fit:cover}
+/* a word instead of a picture: sized from its card, so it always fits */
+.wall .media:has(.text-poster){container-type:inline-size}.wall .text-poster{padding:8cqw}.wall .text-poster .tp-title{font-size:15.2cqw!important}
 #builds{scroll-margin-top:70px}
 /* a Studio project on its own page */
 .pg-story .back{display:inline-block;margin:0 0 var(--gap-in)}.pg-story main > .section:first-child{margin-top:26px}
