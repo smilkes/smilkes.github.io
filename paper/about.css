@@ -42,3 +42,5 @@
   .sheet .tl{grid-template-columns:minmax(0,1fr)!important;margin:0 -8px;padding:12px 8px!important}
   .sheet .org,.sheet .role,.sheet h3.yr + .role{grid-column:1;grid-row:auto}.sheet .yr,.sheet .org{--type:18}
 }
+
+.portrait .aka{position:absolute;left:0;right:0;top:100%;margin:6px 0 0;text-align:center;font-size:16px;line-height:1.3;color:var(--muted)}

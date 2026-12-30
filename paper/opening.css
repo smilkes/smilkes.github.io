@@ -21,3 +21,17 @@
 @media (max-width:620px){.pg-index .hero,.pg-index .by-key{--wood:62px}.by-key{padding:26px 0 0;min-height:0}.machine{position:relative;left:0;top:0;width:118vw;margin:14px 0 0 -14px;aspect-ratio:1.42}.by-key .who{display:block;margin:16px 0 0!important;color:var(--muted)}.by-text{min-height:min(calc(100svh - 76px),520px)}}
 .pg-index .hero .by-key .rise,.pg-index .hero .by-key h1{width:fit-content;max-width:100%}
 .pg-index .by-key h1 .line{white-space:nowrap}
+
+/* taking the machine apart */
+.machine-knob{position:absolute;z-index:3;left:28px;top:calc(100svh - 76px - 62px);font:400 21px/1 "League Gothic",Impact,sans-serif;letter-spacing:.045em;text-transform:uppercase;color:#f3efe4;background:#17171a;border:0;border-radius:5px;box-shadow:inset 0 0 0 1px #17171a,inset 0 0 0 2px rgba(255,255,255,.45),0 1px 2px rgba(40,30,20,.35);padding:12px 16px 11px;cursor:pointer;opacity:0;transition:opacity .4s,background .15s}
+.has-machine .machine-knob{opacity:1}.machine-knob:hover{background:#c8401f}.machine-knob:active{transform:translateY(1px)}.machine-knob:focus-visible{outline:2px solid #c8401f;outline-offset:3px}.machine-knob:disabled{cursor:default}
+.pg-index .hero .rise,.pg-index .hero h1{transition:opacity .35s}.pg-index .hero.is-apart .wrap .rise,.pg-index .hero.is-apart .wrap h1{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.machine-tags{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .25s}.is-named .machine-tags{opacity:1;transition:opacity .5s}
+.machine-tags svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#1d1b1a;stroke-width:1}
+.machine-tags span{position:absolute;left:0;top:0;white-space:nowrap;font:400 19px/20px "League Gothic",Impact,sans-serif;letter-spacing:.03em;color:#1d1b1a;text-transform:uppercase}.machine-tags span,.machine-tags path{transition:opacity .2s}.machine-tags i{font-style:normal;color:#b8401f;margin-left:3px}
+@media (max-width:620px){.machine-knob{left:auto;right:14px;top:auto;bottom:14px;font-size:18px;padding:10px 13px 9px}.machine-tags{display:none}}
+@media (max-width:1000px){.machine-tags span{font-size:16px}}
+/* the switches on the machine do this now: the button is for the keyboard and for phones, where they are too small to hit */
+.machine-knob:not(:focus-visible){opacity:0!important;pointer-events:none}
+@media (max-width:620px){.has-machine:not(.is-apart) .machine-knob{opacity:1!important;pointer-events:auto}}
+.is-held .machine-tags{opacity:0!important}
