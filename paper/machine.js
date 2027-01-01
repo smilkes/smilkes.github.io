@@ -40,15 +40,16 @@ function used(m, amount, atlas) {
         float dirt=uUse.x*smoothstep(.72,.12,sky)*smoothstep(-.28,.30,cloud+fine*.5); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.60,.54,.46),dirt*.75);
         roughnessFactor=clamp(roughnessFactor+uUse.x*(cloud*.42+fine*.16)+dirt*.2,.07,1.);
         float br=(texture2D(tDetail,vec2(vW.x*.10,vW.y*5.3)).r+texture2D(tDetail,vec2(vW.x*.23,vW.y*13.1)).r)-1.; diffuseColor.rgb*=1.+uUse.w*br*.55; roughnessFactor=clamp(roughnessFactor+uUse.w*br*.45,.07,1.);
+        if(uUse.w>0.){ vec3 vn=normalize(vNormal), ve=normalize(vViewPosition); float q=vW.x*1.25+vW.y*.55+dot(vn,ve)*5.+vn.x*4.+ve.x*9.; float sheen=pow(.5+.5*sin(q),3.)+.35*pow(.5+.5*sin(q*2.3+1.4),6.); diffuseColor.rgb*=.94+sheen*.62; }      // brushed sheet catches the window in soft bands, and they slide as the machine turns
         float lum=dot(diffuseColor.rgb,vec3(.33)); diffuseColor.rgb=mix(diffuseColor.rgb,lum>.12?diffuseColor.rgb*.62:diffuseColor.rgb*2.+.035,line*uUse.y*.55); roughnessFactor=mix(roughnessFactor,.62,line*uUse.y*.6);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.40,.37),dust*uUse.x*.35);
         ${atlas ? `if(uUse.z>0.){ float e=texture2D(tWear,vAoMapUv).r*smoothstep(.45,.75,sky); float edge=smoothstep(.12,.45,e); float gone=edge*smoothstep(.60,.67,e*.62+cloud*.8+fine*.8+.10)*uUse.z;
           float rim=edge*smoothstep(.52,.62,e*.62+cloud*.8+fine*.8+.10)*uUse.z-gone; diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.66,max(rim,0.)*.8);
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.49,.47)*(1.+fine*.5),gone); metalnessFactor=mix(metalnessFactor,.9,gone); roughnessFactor=mix(roughnessFactor,.38+fine*.3,gone); }` : ''} }`); };
-  m.customProgramCacheKey = () => 'used' + atlas;
+  m.customProgramCacheKey = () => 'used2' + atlas;
 }
 const skin = (m, k) => { m.normalMap = grain; m.normalScale.set(k, k); };
-const look = {paint: m => { skin(m, .16); m.roughness = .46; }, shell: m => { skin(m, .12); m.roughness = .42; }, alu: m => { m.roughness = .40; m.color.set('#b4b4b2'); m.envMapIntensity = .8; }, dark: m => { skin(m, .20); m.roughness = .42; }, black: m => { skin(m, .14); m.color.set('#1b1b1d'); m.roughness = .52; }, steel: m => { m.roughness = .34; m.color.set('#a9aaab'); m.envMapIntensity = .8; }, chrome: m => { m.roughness = .13; m.color.set('#c9cacc'); m.envMapIntensity = .85; }, lamp: m => { m.emissive.set('#ff3a10'); m.emissiveIntensity = .15; }, key: m => { skin(m, .07); m.roughness = .34; }, keyblue: m => { skin(m, .07); m.roughness = .34; }};
+const look = {paint: m => { skin(m, .16); m.roughness = .46; }, shell: m => { skin(m, .12); m.roughness = .42; }, alu: m => { m.metalness = 1; m.roughness = .32; m.color.set('#c9c9c6'); m.envMapIntensity = 1.05; }, dark: m => { skin(m, .20); m.roughness = .42; }, black: m => { skin(m, .14); m.color.set('#1b1b1d'); m.roughness = .52; }, steel: m => { m.metalness = 1; m.roughness = .26; m.color.set('#bfc1c3'); m.envMapIntensity = 1.05; }, chrome: m => { m.metalness = 1; m.roughness = .10; m.color.set('#dcdee0'); m.envMapIntensity = 1.1; }, lamp: m => { m.emissive.set('#ff3a10'); m.emissiveIntensity = .15; }, key: m => { skin(m, .07); m.roughness = .34; }, keyblue: m => { skin(m, .07); m.roughness = .34; }};
 const part = {}, mats = {};
 gltf.scene.updateMatrixWorld(true); for (const o of [...gltf.scene.children]) { if (o.name === 'cord') continue; part[o.name] = o; scene.add(o); }
 { const lay = (r, ...p) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q => V(...q))), 90, r, 10), new THREE.MeshStandardMaterial({color: '#141416', roughness: .6})); m.name = 'cord'; return m; };
@@ -232,7 +233,7 @@ function carry() {
 }
 
 /* ---- the opening */
-const NAME = ['Sara Milkes Espinosa', 'Lead UX Researcher', 'CU Boulder OIT', 'PhD, Georgia Tech'];
+const NAME = ['Sara Milkes Espinosa', 'Lead UX Researcher', 'People, automation and AI', 'PhD, Georgia Tech'];
 const fly = [['foot', V(-9, 0, 1), 0], ['base', early ? V(13, 3.4, 0) : V(-9, 1.5, 3), 0, early ? 0 : .5], ['deck', V(-3, 5, 5), 0], ['lane', V(-2, 5, 5), 380], ['hood', V(-2.5, 6, 1), 300, -.5], ['drum', V(-1.5, 7, 4), 520], ['stacker', V(-7, 5, 2), 430], ['hopper', V(6, 6, -1), 360, .6], ['head', V(2, 5, 5), 560], ['keyboard', V(8, 1.6, 4), 480, -.6], ['cord', V(9, 0, 1), 700]];
 const keys = Object.keys(part).filter(k => k.startsWith('key') && k !== 'keyboard').map(k => part[k]), _ = Object.values(part).forEach(o => home.set(o, o.position.clone()));
 async function open() {
@@ -248,7 +249,7 @@ async function open() {
   keys.forEach((o, i) => { const f = put(o, V(5 + (i * 37 % 11) * .3, 3 + (i * 53 % 17) * .22, 3)); f(0); go.push(tween(620, f, land, 760 + lag + i * 9)); });
   guides.forEach((g, i) => { const f = k => { g.m.position.y = g.y + (1 - k) * 6; g.m.visible = k > 0; }; f(0); go.push(tween(560, f, land, 1530 + lag - i * 70)); });
   go.push(tween(700, k => { dim.material.uniforms.k.value = k; }, ease, 600)); await Promise.all([...go, ...go0]); for (const n in inner) inner[n].visible = false; ready = true;
-  const c = await feed(); for (let i = 0; i < 4; i++) { if (i) { c.row = i; c.n = 0; c.col++; target = headAt(c); await rest(90); } await write(c, NAME[i], i ? 0 : 20); }
+  const c = await feed(); for (let i = 0; i < NAME.length; i++) { if (i) { c.row = i; c.n = 0; c.col++; target = headAt(c); await rest(90); } await write(c, NAME[i], i ? 0 : 20); }
   await rest(90); await eject(c); await present(c); speed = 1; busy = false;
 }
 
